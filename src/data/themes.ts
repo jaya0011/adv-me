@@ -1,4 +1,4 @@
-export type ThemeId = "nebula" | "sunset" | "matrix" | "aurum";
+export type ThemeId = "daylight" | "nebula" | "sunset" | "matrix" | "aurum";
 
 export type Theme = {
   id: ThemeId;
@@ -9,6 +9,7 @@ export type Theme = {
 };
 
 export const THEMES: Theme[] = [
+  { id: "daylight", name: "Daylight", vibe: "Soft paper, teal and copper", unlockXp: 0, swatch: ["#f6f5f1", "#0f6b5c", "#a95f2b", "#14181f"] },
   { id: "nebula", name: "Deep Space", vibe: "Mint and amber in the dark", unlockXp: 0, swatch: ["#05070c", "#7fdcc0", "#ffb26b", "#e9eef6"] },
   { id: "sunset", name: "Sunset", vibe: "Warm Punjab evenings", unlockXp: 100, swatch: ["#0d0705", "#ff8a4c", "#ffcf7a", "#fff1e6"] },
   { id: "matrix", name: "Terminal", vibe: "Green phosphor hacker", unlockXp: 250, swatch: ["#030a06", "#5fe39a", "#b6f25a", "#d7ffe1"] },

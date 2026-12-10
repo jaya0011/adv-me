@@ -89,6 +89,7 @@ export function Stage() {
   return (
     <>
       <World />
+      <div aria-hidden className="backdrop" />
       <Readout />
     </>
   );
@@ -127,11 +128,10 @@ function Readout() {
   }, []);
 
   const c = CHAPTERS[index];
-  const light = c.id === "services";
   return (
-    <div aria-hidden className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden items-end justify-between px-6 pb-5 font-mono text-[10px] uppercase tracking-[0.28em] transition-colors duration-300 md:flex ${light ? "text-black/55" : "text-white/55"}`}>
+    <div aria-hidden className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden items-end justify-between px-6 pb-5 font-mono text-[10px] uppercase tracking-[0.28em] transition-colors duration-300 md:flex ${c.id === "work" || c.id === "services" || c.id === "contact" ? "!opacity-0" : ""} text-fg/55`}>
       <span>
-        <span className={light ? "text-black/85" : "text-white/90"}>{c.numeral}</span>
+        <span className="text-fg/90">{c.numeral}</span>
         <span className="mx-3 inline-block h-px w-8 bg-current align-middle opacity-50" />
         {c.name}
       </span>

@@ -1,25 +1,15 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { AnimatePresence, LayoutGroup, motion, useInView, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { categories, projects, type Category, type Project } from "@/data/portfolio";
-import { chime } from "@/lib/soundscape";
 import { openedProject, sfx, useHydrated, useLoop } from "@/lib/store";
 import { ICONS } from "../ui/icons";
 import { Eyebrow } from "../ui/Reveal";
 
 const domainOf = (url?: string) => (url ? url.replace(/^https?:\/\//, "").replace(/\/.*$/, "") : "private build");
-const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-
-/** Eases each step so a project holds still in front of you before the next rushes in. */
-const hold = (v: number) => {
-  const whole = Math.floor(v);
-  const f = v - whole;
-  const k = clamp((f - 0.5) / 0.5, 0, 1);
-  return whole + k * k * (3 - 2 * k);
-};
 
 export function Projects() {
   const [filter, setFilter] = useState<"All" | Category>("All");
@@ -39,15 +29,15 @@ export function Projects() {
   }, [open]);
 
   return (
-    <section id="work" data-chapter="work" className="relative">
-      <Flight key={filter} shown={shown} filter={filter} setFilter={setFilter} onOpen={open} />
+    <section id="work" data-chapter="work" className="relative bg-bg">
+      <Grid shown={shown} filter={filter} setFilter={setFilter} onOpen={open} />
       <AnimatePresence>{openId && <ProjectDrawer id={openId} onClose={() => setOpenId(null)} onNavigate={open} />}</AnimatePresence>
     </section>
   );
 }
 
-/** Scroll flies you down the tunnel; each project comes out of the dark and goes past you. */
-function Flight({
+/** Every project on one moving shelf. */
+function Grid({
   shown,
   filter,
   setFilter,
@@ -58,126 +48,147 @@ function Flight({
   setFilter: (c: "All" | Category) => void;
   onOpen: (id: string) => void;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const cards = useRef<(HTMLDivElement | null)[]>([]);
-  const [current, setCurrent] = useState(0);
-  const shownIndex = useRef(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-
-  const place = useCallback(
-    (p: number) => {
-      const n = shown.length;
-      const at = hold(p * Math.max(0, n - 1) * 0.9999);
-      cards.current.forEach((el, i) => {
-        if (!el) return;
-        const f = at - i; // <0 still ahead in the dark, 0 in front of you, >0 gone past
-        const side = i % 2 ? 1 : -1;
-        const z = f < 0 ? f * 1500 : f * 1300;
-        const x = clamp(-f, 0, 2) * side * 22;
-        const rot = clamp(f, -1, 1) * side * -16;
-        const fade = f < 0 ? clamp(1 + f / 2.4, 0, 1) : clamp(1 - f / 0.55, 0, 1);
-        el.style.transform = `translate(-50%, -50%) translate3d(${x}vw, ${Math.abs(f) * 2}vh, ${z}px) rotateY(${rot}deg)`;
-        el.style.opacity = String(fade);
-        el.style.pointerEvents = Math.abs(f) < 0.4 ? "auto" : "none";
-        el.style.visibility = fade <= 0.001 ? "hidden" : "visible";
-        el.style.zIndex = String(100 - Math.round(Math.abs(f) * 10));
-      });
-      const near = clamp(Math.round(at), 0, n - 1);
-      if (near !== shownIndex.current) {
-        shownIndex.current = near;
-        chime(near);
-      }
-      setCurrent(near);
-    },
-    [shown.length],
-  );
-
-  useMotionValueEvent(scrollYProgress, "change", place);
-  useEffect(() => {
-    // first paint, and every time a filter swaps the deck
-    const id = requestAnimationFrame(() => place(scrollYProgress.get()));
-    return () => cancelAnimationFrame(id);
-  }, [place, scrollYProgress]);
-
-  const p = shown[current];
-
   return (
-    <div ref={ref} className="relative" style={{ height: `${shown.length * 95 + 60}vh` }}>
-      <div
-        className="sticky top-0 h-[100svh] overflow-hidden"
-        onPointerMove={(e) => {
-          if (e.pointerType !== "mouse") return;
-          const s = e.currentTarget.style;
-          s.setProperty("--tx", ((e.clientX / window.innerWidth - 0.5) * 9).toFixed(2));
-          s.setProperty("--ty", ((e.clientY / window.innerHeight - 0.5) * -7).toFixed(2));
-          s.setProperty("--sx", `${((e.clientX / window.innerWidth) * 100).toFixed(1)}%`);
-          s.setProperty("--sy", `${((e.clientY / window.innerHeight) * 100).toFixed(1)}%`);
-        }}
-      >
-        <div className="absolute inset-x-0 top-0 z-[200] flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-gradient-to-b from-bg via-bg/70 to-transparent px-5 pb-8 pt-20 sm:px-8 lg:px-10">
+    <div className="mx-auto max-w-site px-5 py-24 sm:px-8 md:py-28 lg:px-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">
+        <div>
           <Eyebrow numeral="IV">The work</Eyebrow>
-          <div className="flex flex-wrap items-center gap-0.5">
-            <LayoutGroup>
-              {categories.map((c) => (
-                <button key={c} onClick={() => setFilter(c)} className={`relative isolate rounded-full px-3 py-1 text-sm transition-colors ${filter === c ? "text-bg" : "text-muted hover:text-fg"}`}>
-                  {filter === c && <motion.span layoutId="filter-pill" className="absolute inset-0 -z-10 rounded-full bg-fg" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
-                  {c}
-                </button>
-              ))}
-            </LayoutGroup>
-          </div>
+          <h2 className="poster mt-4 text-[clamp(2.4rem,5vw,4.5rem)]">
+            Selected <span className="mark">work.</span>
+          </h2>
         </div>
-
-        <div className="absolute inset-0" style={{ perspective: "1100px", transformStyle: "preserve-3d" }}>
-          {shown.map((project, i) => (
-            <div
-              key={project.id}
-              ref={(el) => {
-                cards.current[i] = el;
-              }}
-              className="absolute left-1/2 top-[46%] w-[min(88vw,62vh*1.6,60rem)] will-change-transform"
-            >
-              <button
-                onClick={() => onOpen(project.id)}
-                aria-label={`Open the ${project.name} case file`}
-                className="group relative block aspect-[16/10] w-full overflow-hidden rounded-2xl bg-bg-2 text-left shadow-[0_40px_120px_-30px_rgb(0_0_0/0.9),0_0_0_1px_var(--line)] transition-transform duration-500 ease-out"
-                style={{ transform: "rotateY(calc(var(--tx, 0) * 1deg)) rotateX(calc(var(--ty, 0) * 1deg))" }}
-              >
-                <Cover project={project} sizes="(max-width: 1024px) 90vw, 60rem" eager />
-                {/* a sheen of light that slides across the glass as the card turns */}
-                <span aria-hidden className="pointer-events-none absolute inset-0 z-10 mix-blend-soft-light" style={{ background: "radial-gradient(40rem circle at var(--sx, 50%) var(--sy, 30%), rgb(255 255 255 / 0.45), transparent 60%)" }} />
-                <span className="absolute inset-0 grid place-items-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35">
-                  <span className="translate-y-2 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                    Open case file
-                  </span>
-                </span>
+        <div className="flex flex-wrap items-center gap-0.5 rounded-3xl border border-line bg-bg-2 p-1">
+          <LayoutGroup>
+            {categories.map((c) => (
+              <button key={c} onClick={() => setFilter(c)} aria-pressed={filter === c} className={`relative isolate rounded-full px-3 py-1 text-sm transition-colors ${filter === c ? "text-bg" : "text-muted hover:text-fg"}`}>
+                {filter === c && <motion.span layoutId="filter-pill" className="absolute inset-0 -z-10 rounded-full bg-fg" transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
+                {c}
               </button>
-            </div>
-          ))}
-        </div>
-
-        <div className="absolute inset-x-0 bottom-0 z-[200] flex items-end justify-between gap-6 bg-gradient-to-t from-bg via-bg/70 to-transparent px-5 pb-14 pt-16 sm:px-8 md:pb-12 lg:px-10">
-          {p && (
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={p.id} className="min-w-0" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.22 }}>
-                <p className="font-mono text-xs text-accent">
-                  {String(current + 1).padStart(2, "0")} / {String(shown.length).padStart(2, "0")} · {p.type}
-                </p>
-                <h3 className="poster mt-1 text-[clamp(1.9rem,5vw,4.5rem)]">{p.name}</h3>
-              </motion.div>
-            </AnimatePresence>
-          )}
-          <div className="flex shrink-0 items-center gap-4">
-            <CaseCounter />
-            {p && (
-              <button onClick={() => onOpen(p.id)} aria-label={`Open the ${p.name} case file`} className="btn max-sm:!px-3">
-                <span className="hidden sm:inline">Case file</span> <ArrowRight className="h-4 w-4" />
-              </button>
-            )}
-          </div>
+            ))}
+          </LayoutGroup>
         </div>
       </div>
+
+      <Rail key={filter} shown={shown} onOpen={onOpen} />
     </div>
+  );
+}
+
+/** pixels per second the rail drifts on its own */
+const DRIFT = 40;
+
+/**
+ * Scrolls sideways by itself and loops forever. It waits while you point at it or tab
+ * through it, and can still be swiped or stepped with the arrows.
+ */
+function Rail({ shown, onOpen }: { shown: Project[]; onOpen: (id: string) => void }) {
+  const rail = useRef<HTMLUListElement>(null);
+  const hover = useRef(false);
+  const focus = useRef(false);
+  const holdUntil = useRef(0);
+  const inView = useInView(rail, { amount: 0.2 });
+  const reduce = useReducedMotion();
+  // a short list fits on screen, so repeating it would only look like a mistake
+  const loops = shown.length >= 4;
+
+  /** width of one full copy of the list */
+  const lap = () => {
+    const items = rail.current?.children;
+    return items && loops ? (items[shown.length] as HTMLElement).offsetLeft - (items[0] as HTMLElement).offsetLeft : 0;
+  };
+
+  useEffect(() => {
+    const el = rail.current;
+    if (!el || !loops || !inView || reduce) return;
+    let raf = 0;
+    let last = performance.now();
+    let x = el.scrollLeft;
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (hover.current || focus.current || now < holdUntil.current) {
+        x = el.scrollLeft;
+        return;
+      }
+      // scrollLeft rounds to whole pixels, so the real position is kept here
+      if (Math.abs(el.scrollLeft - x) > 2) x = el.scrollLeft;
+      x += DRIFT * dt;
+      const width = lap();
+      if (width && x >= width) x -= width;
+      el.scrollLeft = x;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  });
+
+  const step = (dir: 1 | -1) => {
+    const el = rail.current;
+    const card = el?.children[0] as HTMLElement | undefined;
+    if (!el || !card) return;
+    const by = card.offsetWidth + 24;
+    const width = lap();
+    // jump a whole copy first, which looks identical, so there is always room to move
+    if (width && dir < 0 && el.scrollLeft < by) el.scrollLeft += width;
+    if (width && dir > 0 && el.scrollLeft >= width) el.scrollLeft -= width;
+    holdUntil.current = performance.now() + 2500;
+    el.scrollBy({ left: dir * by, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  return (
+    <>
+      <ul
+        ref={rail}
+       
+        onPointerEnter={(e) => (hover.current = e.pointerType === "mouse")}
+        onPointerLeave={() => (hover.current = false)}
+        onPointerDown={() => (holdUntil.current = performance.now() + 4000)}
+        onTouchMove={() => (holdUntil.current = performance.now() + 4000)}
+        onFocus={() => (focus.current = true)}
+        onBlur={() => (focus.current = false)}
+        className="relative -mx-5 mt-10 flex gap-6 overflow-x-auto px-5 py-3 [mask-image:linear-gradient(to_right,transparent,black_3rem,black_calc(100%-3rem),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10"
+      >
+        {(loops ? [...shown, ...shown] : shown).map((project, i) => {
+          const copy = i >= shown.length;
+          return (
+            <li key={`${project.id}-${i}`} aria-hidden={copy || undefined} className="w-[min(82vw,26rem)] shrink-0">
+              <button
+                onClick={() => onOpen(project.id)}
+                tabIndex={copy ? -1 : undefined}
+                aria-label={`Open the ${project.name} case file`}
+                className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-2 text-left transition duration-300 hover:-translate-y-1 hover:border-accent/50"
+              >
+                <span className="relative block aspect-[16/10] w-full overflow-hidden border-b border-line">
+                  <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                    <Cover project={project} sizes="(max-width: 640px) 82vw, 26rem" bare />
+                  </span>
+                </span>
+                <span className="flex flex-1 flex-col gap-2 p-5">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">{project.type}</span>
+                  <span className="flex items-center justify-between gap-4">
+                    <span className="text-2xl tracking-[-0.025em]">{project.name}</span>
+                    <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0 text-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+                  </span>
+                  <span className="text-sm leading-relaxed text-muted">{project.tagline}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <CaseCounter />
+        <div className="ml-auto flex gap-2">
+          <button onClick={() => step(-1)} aria-label="Previous project" className="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent">
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button onClick={() => step(1)} aria-label="Next project" className="grid h-10 w-10 place-items-center rounded-full border border-line transition-colors hover:border-accent hover:text-accent">
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -186,13 +197,14 @@ function CaseCounter() {
   const opened = useLoop((s) => s.projectsOpened.length);
   if (!hydrated) return null;
   return (
-    <span className="hidden font-mono text-xs text-muted md:block">
+    <span className="font-mono text-xs text-muted">
       {opened}/{projects.length} opened
     </span>
   );
 }
 
-function Cover({ project: p, sizes, priority, eager }: { project: Project; sizes: string; priority?: boolean; eager?: boolean }) {
+/** `bare` drops the tagline from posters where it is already printed beside them. */
+function Cover({ project: p, sizes, priority, eager, bare }: { project: Project; sizes: string; priority?: boolean; eager?: boolean; bare?: boolean }) {
   if (p.shot) {
     return <Image src={p.shot} alt={`${p.name}, ${p.type.toLowerCase()}`} fill sizes={sizes} preload={priority} loading={eager ? "eager" : undefined} className="object-cover object-top" />;
   }
@@ -200,7 +212,7 @@ function Cover({ project: p, sizes, priority, eager }: { project: Project; sizes
   const { bg, fg } = p.poster ?? { bg: "#0c1118", fg: "#e9eef6" };
   return (
     <span className="absolute inset-0 flex flex-col justify-between overflow-hidden p-[5cqw] [container-type:size]" style={{ background: bg, color: fg }}>
-      <span className="relative z-10 max-w-[70%] text-[max(0.85rem,1.9cqw)] font-medium leading-snug opacity-80">{p.tagline}</span>
+      <span className="relative z-10 max-w-[70%] text-[max(0.85rem,1.9cqw)] font-medium leading-snug opacity-80">{bare ? null : p.tagline}</span>
       {Icon && <Icon aria-hidden strokeWidth={0.6} className="absolute -right-[4cqw] -top-[8cqh] h-[62cqh] w-[62cqh] opacity-20" />}
       <span className="poster relative z-10 text-[min(13cqw,32cqh)]">
         {p.name.split(" ").map((w) => (

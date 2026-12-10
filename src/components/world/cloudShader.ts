@@ -14,7 +14,7 @@ export const VERTEX = /* glsl */ `
   attribute vec3 aLoop; attribute vec3 aS1; attribute vec3 aOrbit; attribute vec3 aS2; attribute vec3 aS3; attribute vec3 aS4;
   attribute float aSeed; attribute float aLayer;
   uniform float uFrom[${SHAPES}]; uniform float uTo[${SHAPES}];
-  uniform float uMorph, uTime, uPixel, uReveal, uLayer, uStack, uBoost, uPush, uFlow;
+  uniform float uMorph, uTime, uPixel, uReveal, uLayer, uStack, uBoost, uPush, uFlow, uLight;
   uniform vec2 uMouse;
   uniform vec3 uA, uB;
   varying vec3 vColor; varying float vAlpha;
@@ -100,7 +100,9 @@ export const VERTEX = /* glsl */ `
 
     // colour flows across the form instead of being scattered through it
     float flow = smoothstep(-4.6, 4.6, p.x + p.y * 0.7 + p.z * 0.25);
-    vColor = mix(uA, uB, clamp(flow + (aSeed - 0.5) * 0.14, 0.0, 1.0)) * (lit + near * 1.4);
+    vColor = mix(uA, uB, clamp(flow + (aSeed - 0.5) * 0.14, 0.0, 1.0)) * mix(lit + near * 1.4, 1.0, uLight);
     vAlpha = clamp(1.0 - (-mv.z) / 46.0, 0.05, 1.0) * clamp(-mv.z * 0.7, 0.0, 1.0) * uReveal * uBoost;
+    // on paper a highlight means more ink, not more brightness
+    vAlpha *= mix(1.0, min(lit, 1.8), uLight);
   }
 `;
