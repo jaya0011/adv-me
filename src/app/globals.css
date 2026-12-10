@@ -1,9 +1,29 @@
 @import "tailwindcss";
 
 /* ---------- themes ----------
-   The page is always a night sky: the 3D world sits behind everything and glows through.
-   A theme only changes what the light is made of. */
+   The 3D world sits behind everything. Daylight draws it as soft ink on paper;
+   the dark themes draw it as light in a night sky. */
 :root,
+[data-theme="daylight"] {
+  --bg: #f6f5f1;
+  --bg-2: #ffffff;
+  --surface: rgb(20 30 45 / 0.035);
+  --surface-2: rgb(20 30 45 / 0.07);
+  --line: rgb(20 30 45 / 0.12);
+  --fg: #14181f;
+  --muted: #586070;
+  --accent: #0f6b5c;
+  --accent-2: #a95f2b;
+  --accent-3: #a8466a;
+  --on-accent: #ffffff;
+  --danger: #c0392b;
+  --success: #1d7a54;
+  --hue: 165;
+  --blend: normal;
+  --shade: 0.18;
+  color-scheme: light;
+}
+
 [data-theme="nebula"] {
   --bg: #05070c;
   --bg-2: #0c1118;
@@ -295,9 +315,16 @@ html.js .lit {
 
 /* ---------- arcade: a tube television ---------- */
 .crt {
-  background: #04060a;
+  background: var(--bg);
   --bg: #04060a;
   --bg-2: #0c1016;
+}
+[data-theme="daylight"] .crt {
+  --bg: #eeede8;
+  --bg-2: #ffffff;
+}
+[data-theme="daylight"] :is(.crt, .scanlines)::after {
+  display: none;
 }
 .crt::after {
   content: "";
@@ -316,6 +343,21 @@ html.js .lit {
   inset: 0;
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 3px);
+}
+
+/* a fine dot grid over the world, daylight only: structure without noise */
+.backdrop {
+  display: none;
+}
+[data-theme="daylight"] .backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(20 30 45 / 0.18) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, transparent 15%, black 90%);
 }
 
 /* Services: colour drifting slowly behind the paper */

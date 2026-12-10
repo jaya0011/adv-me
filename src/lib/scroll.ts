@@ -20,3 +20,8 @@ export function scrollToTop() {
   if (lenis) lenis.scrollTo(0, { duration: 2.4 });
   else window.scrollTo({ top: 0 });
 }
+
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y, { duration: 1 });
+  else window.scrollTo({ top: y });
+}

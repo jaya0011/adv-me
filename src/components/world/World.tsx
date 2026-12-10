@@ -34,7 +34,7 @@ const SHOTS: Record<string, Shot> = {
   top: { shape: LOOP, from: { pos: [0, 0, 8.4], look: [0, 0, 0] }, to: { pos: [0, 0.2, 4.4], look: [0, 0, 0] }, spin: 0.05 },
   about: { shape: SPARK, from: { pos: [-3.5, 0.3, 8.6], look: [-3.5, 0, 0] }, to: { pos: [-3.2, -0.2, 7.6], look: [-3.2, 0, 0] }, spin: 0.14 },
   skills: { shape: STACK, from: { pos: [-5.2, 5.8, 10], look: [-2.1, 2.6, 0] }, to: { pos: [-5.2, -1.8, 10], look: [-2.1, -2.8, 0] }, spin: 0 },
-  work: { shape: TUNNEL, from: { pos: [0, 0, 7.5], look: [0, 0, -6] }, to: { pos: [0, 0, -TUNNEL_LENGTH + 18], look: [0, 0, -TUNNEL_LENGTH] }, spin: 0 },
+  work: { shape: TUNNEL, from: { pos: [0, 0, 7.5], look: [0, 0, -6] }, to: { pos: [0, 0, -TUNNEL_LENGTH + 18], look: [0, 0, -TUNNEL_LENGTH] }, spin: 0, opaque: true },
   services: { shape: TUNNEL, from: { pos: [0, 0, -TUNNEL_LENGTH + 18], look: [0, 0, -TUNNEL_LENGTH] }, to: { pos: [0, 0, -TUNNEL_LENGTH + 18], look: [0, 0, -TUNNEL_LENGTH] }, spin: 0, opaque: true },
   process: { shape: LOOP, from: { pos: [0, -1.4, 7.4], look: [0, 0, 0] }, to: { pos: [0, 0.3, 6.2], look: [0, 0, 0] }, spin: 0 },
   arcade: { shape: LOOP, from: { pos: [0, 0, 7], look: [0, 0, 0] }, to: { pos: [0, 0, 7], look: [0, 0, 0] }, spin: 0, opaque: true },
@@ -43,12 +43,14 @@ const SHOTS: Record<string, Shot> = {
 
 const FRAGMENT = /* glsl */ `
   precision highp float;
+  uniform float uLight, uHush;
   varying vec3 vColor; varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     float glow = pow(smoothstep(0.5, 0.0, d), 2.2);
     if (glow < 0.01) discard;
-    gl_FragColor = vec4(vColor * (0.5 + glow * 0.8), glow * vAlpha * 0.62);
+    gl_FragColor = mix(vec4(vColor * (0.5 + glow * 0.8), glow * vAlpha * 0.62), vec4(vColor, glow * vAlpha * 0.5), uLight);
+    gl_FragColor.a *= uHush;
     #include <colorspace_fragment>
   }
 `;
@@ -139,6 +141,8 @@ export default function World() {
       uLayer: { value: -1 },
       uStack: { value: 0 },
       uBoost: { value: 1 },
+      uLight: { value: 0 },
+      uHush: { value: 1 },
       uPush: { value: 0 },
       uFlow: { value: 0 },
       uMouse: { value: new THREE.Vector2(99, 99) },
@@ -225,16 +229,37 @@ export default function World() {
       measure();
     };
 
+    let light = false;
+    /** Additive light vanishes on paper, so light themes blend normally instead. */
+    const setBlending = (root: THREE.Object3D) =>
+      root.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+        if (!m) return;
+        m.userData.blending ??= m.blending;
+        m.blending = light ? THREE.NormalBlending : (m.userData.blending as THREE.Blending);
+      });
+
     const readPalette = () => {
       const css = getComputedStyle(html);
+      light = css.getPropertyValue("--blend").trim() === "normal";
+      const mode = light ? 1 : 0;
+      uniforms.uLight.value = mode;
+      sky.uniforms.uLight.value = mode;
+      core.uniforms.uLight.value = mode;
+      planet.uniforms.uLight.value = mode;
+      planet.uniforms.uBase.value.set(css.getPropertyValue("--bg").trim());
+      plates.setInk(new THREE.Color(light ? css.getPropertyValue("--fg").trim() : "#ffffff"));
+      stars.points.visible = !light;
+      setBlending(scene);
       const accent = uniforms.uA.value.set(css.getPropertyValue("--accent").trim());
       const warm = uniforms.uB.value.set(css.getPropertyValue("--accent-2").trim());
       sky.uniforms.uBase.value.set(css.getPropertyValue("--bg").trim());
+      frameNo = 0; // repaint the sky on the next frame
       sky.uniforms.uA.value.copy(accent);
       sky.uniforms.uB.value.copy(warm);
       dust.uniforms.uColor.value.copy(accent).lerp(warm, 0.5);
       (loopLine.material as THREE.LineBasicMaterial).color.copy(accent);
-      comet.material.color.copy(accent).lerp(new THREE.Color(0xffffff), 0.35);
+      comet.material.color.copy(accent).lerp(new THREE.Color(0xffffff), light ? 0 : 0.35);
       sun.material.color.copy(warm);
       core.uniforms.uColor.value.copy(accent);
       planet.uniforms.uRim.value.copy(warm);
@@ -415,11 +440,13 @@ export default function World() {
       // the tunnel never stops flowing at you, and it surges when you scroll
       if (!reduce) flow += (1.5 + speed * 16) * dt;
       uniforms.uFlow.value = flow;
+      // the project screenshots are the subject here, so the tunnel stays in the background
+      uniforms.uHush.value = 1 - tunnelW * 0.72;
       warp.lines.visible = tunnelW > 0.01 && !reduce;
       warp.lines.position.z = camera.position.z;
       warp.uniforms.uTravel.value = travel;
       warp.uniforms.uStretch.value = speed * 7;
-      warp.uniforms.uOpacity.value = tunnelW * (0.2 + speed * 0.8);
+      warp.uniforms.uOpacity.value = tunnelW * (0.04 + speed * 0.3);
 
       // the sky keeps moving on its own; the rest of the frame just reads from it
       const skyA = SKY[cur.key] ?? SKY.top;
@@ -444,9 +471,10 @@ export default function World() {
       stars.points.position.copy(camera.position);
       dust.uniforms.uTime.value = reduce ? 0 : time;
       dust.uniforms.uOpacity.value = 1 - tunnelW * 0.5;
-      meteor.update(time, camera, !reduce && tunnelW < 0.05);
+      meteor.update(time, camera, !reduce && !light && tunnelW < 0.05);
 
-      if (quality === 0) composer.render();
+      // bloom would bleach a light page, so it only runs in the dark
+      if (quality === 0 && !light) composer.render();
       else renderer.render(scene, camera);
     };
 

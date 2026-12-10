@@ -21,6 +21,8 @@ export type LoopState = {
   scores: Partial<Record<GameId, number>>;
   plays: Partial<Record<GameId, number>>;
   theme: ThemeId;
+  /** false until the visitor chooses a theme themselves */
+  themePicked: boolean;
   ambient: boolean;
   dailyDone: string | null;
   projectsOpened: string[];
@@ -35,7 +37,8 @@ export const DEFAULT_STATE: LoopState = {
   achievements: {},
   scores: {},
   plays: {},
-  theme: "nebula",
+  theme: "daylight",
+  themePicked: false,
   ambient: false,
   dailyDone: null,
   projectsOpened: [],
@@ -54,6 +57,8 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) state = { ...DEFAULT_STATE, ...(JSON.parse(raw) as Partial<LoopState>) };
+    // "nebula" used to be saved as the default; only keep it if it was chosen
+    if (!state.themePicked && state.theme === "nebula") state = { ...state, theme: DEFAULT_STATE.theme };
     if (!THEMES.some((t) => t.id === state.theme)) state = { ...state, theme: DEFAULT_STATE.theme };
   } catch {
     state = DEFAULT_STATE;
@@ -194,7 +199,7 @@ export function setTheme(id: ThemeId) {
   const t = THEMES.find((x) => x.id === id);
   if (!t || getLoop().xp < t.unlockXp) return false;
   if (getLoop().theme !== id) {
-    update(() => ({ theme: id }));
+    update(() => ({ theme: id, themePicked: true }));
     unlock("stylist");
   }
   return true;

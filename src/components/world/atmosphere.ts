@@ -13,6 +13,7 @@ export function createSky() {
     uAspect: { value: 1.7 },
     uDensity: { value: 0.16 },
     uWarm: { value: 0.2 },
+    uLight: { value: 0 },
     uScroll: { value: 0 },
     uCenter: { value: new THREE.Vector2() },
     uMouse: { value: new THREE.Vector2() },
@@ -33,7 +34,7 @@ export function createSky() {
           void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
         `,
         fragmentShader: /* glsl */ `
-          uniform float uTime, uAspect, uDensity, uScroll, uWarm;
+          uniform float uTime, uAspect, uDensity, uScroll, uWarm, uLight;
           uniform vec2 uCenter, uMouse;
           uniform vec3 uBase, uA, uB;
           varying vec2 vUv;
@@ -67,6 +68,18 @@ export function createSky() {
 
             // the corners always fall away to black, so the middle has depth
             color *= 1.0 - 0.42 * clamp(dot(p, p) * 0.28, 0.0, 1.0);
+            if (uLight > 0.5) {
+              // paper: wide pastel washes that drift slowly, with the smoke only as texture
+              float t = uTime * 0.05;
+              vec2 w = p + (q - 0.5) * 0.9 + uMouse * 0.06;
+              vec2 a1 = w - vec2(-uAspect * 0.85 + 0.25 * sin(t), 0.75 + 0.2 * cos(t * 0.8));
+              vec2 a2 = w - vec2(uAspect * 0.85 + 0.25 * cos(t * 0.7), -0.45 + 0.25 * sin(t * 0.9));
+              vec2 a3 = w - vec2(uAspect * 0.35 * sin(t * 0.6), -1.25);
+              color = mix(uBase, vec3(0.55, 0.83, 0.75), 0.55 * exp(-dot(a1, a1) * 0.8));
+              color = mix(color, vec3(1.0, 0.72, 0.50), 0.50 * exp(-dot(a2, a2) * 0.8));
+              color = mix(color, vec3(0.62, 0.73, 0.96), 0.40 * exp(-dot(a3, a3) * 0.9));
+              color = mix(color, vec3(1.0), cloud * 0.22);
+            }
             gl_FragColor = vec4(color, 1.0);
           }
         `,

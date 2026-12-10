@@ -16,21 +16,21 @@ const FRESNEL_VERTEX = /* glsl */ `
 
 /** The heart of the spark: a ball of light, brightest at its rim, breathing slowly. */
 export function createCore() {
-  const uniforms = { uColor: { value: new THREE.Color() }, uOpacity: { value: 0 }, uTime: { value: 0 } };
+  const uniforms = { uColor: { value: new THREE.Color() }, uOpacity: { value: 0 }, uTime: { value: 0 }, uLight: { value: 0 } };
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(1.02, 64, 48),
     new THREE.ShaderMaterial({
       uniforms,
       vertexShader: FRESNEL_VERTEX,
       fragmentShader: /* glsl */ `
-        uniform vec3 uColor; uniform float uOpacity, uTime;
+        uniform vec3 uColor; uniform float uOpacity, uTime, uLight;
         varying vec3 vN; varying vec3 vV;
         void main() {
           float facing = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
           float rim = pow(1.0 - facing, 2.2);
           float heart = pow(facing, 5.0) * (0.55 + 0.2 * sin(uTime * 1.3));
           vec3 color = mix(uColor, vec3(1.0), rim * 0.35 + heart * 0.6) * (rim * 1.4 + heart);
-          gl_FragColor = vec4(color, (rim + heart) * uOpacity);
+          gl_FragColor = vec4(mix(color, uColor, uLight), (rim + heart) * uOpacity * mix(1.0, 0.45, uLight));
           #include <colorspace_fragment>
         }
       `,
@@ -104,14 +104,16 @@ export function createPlates() {
       p.texture.needsUpdate = true;
     });
 
-  return { group, update, redraw };
+  const setInk = (color: THREE.Color) => panes.forEach((p) => p.label.color.copy(color));
+
+  return { group, update, redraw, setInk };
 }
 
 /** A real planet under the horizon particles: a dark body and a lit atmosphere around its limb. */
 export function createPlanet(radius: number, top: number) {
   const group = new THREE.Group();
   group.position.y = top - radius;
-  const uniforms = { uRim: { value: new THREE.Color() }, uSky: { value: new THREE.Color() }, uOpacity: { value: 0 } };
+  const uniforms = { uRim: { value: new THREE.Color() }, uSky: { value: new THREE.Color() }, uOpacity: { value: 0 }, uBase: { value: new THREE.Color() }, uLight: { value: 0 } };
 
   const body = new THREE.Mesh(
     new THREE.SphereGeometry(radius, 128, 96),
@@ -119,13 +121,14 @@ export function createPlanet(radius: number, top: number) {
       uniforms,
       vertexShader: FRESNEL_VERTEX,
       fragmentShader: /* glsl */ `
-        uniform vec3 uRim, uSky; uniform float uOpacity;
+        uniform vec3 uRim, uSky, uBase; uniform float uOpacity, uLight;
         varying vec3 vN; varying vec3 vV;
         void main() {
           float facing = clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0);
           float limb = pow(1.0 - facing, 3.4);
           float dawn = pow(clamp(dot(normalize(vN), normalize(vec3(0.0, 0.9, 0.42))), 0.0, 1.0), 6.0);
           vec3 color = uSky * 0.035 + uRim * (limb * 0.5 + dawn * 0.09);
+          color = mix(color, mix(uBase, uSky, 0.05 + limb * 0.3 + dawn * 0.08), uLight);
           gl_FragColor = vec4(color, uOpacity);
           #include <colorspace_fragment>
         }

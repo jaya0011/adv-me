@@ -24,7 +24,7 @@ export function Process() {
         <Eyebrow numeral="VI">How a project runs, on loop</Eyebrow>
 
         <div className="relative flex flex-col items-center text-center">
-          <span aria-hidden className="absolute left-1/2 top-1/2 h-[170%] w-[min(92vw,62rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(5_7_12/0.7),transparent)]" />
+          <span aria-hidden className="absolute left-1/2 top-1/2 h-[170%] w-[min(92vw,62rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--bg)_70%,transparent),transparent)]" />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={s.step} className="relative" initial={{ opacity: 0, y: 26, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -20, filter: "blur(8px)" }} transition={{ duration: 0.3 }}>
               <p className="poster text-[clamp(3.6rem,11vw,11rem)]">{s.step}</p>

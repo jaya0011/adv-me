@@ -21,17 +21,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070c",
+  themeColor: "#f6f5f1",
 };
 
 // Applies the saved theme and intro state before first paint to avoid a flash.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=JSON.parse(localStorage.getItem('jaya-loop-v1')||'{}');if(s.theme&&s.theme!=='paper')d.dataset.theme=s.theme;if(sessionStorage.getItem('jaya-loop-session'))d.classList.add('intro-seen');}catch(e){}})();`;
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=JSON.parse(localStorage.getItem('jaya-loop-v1')||'{}');if(s.theme&&s.theme!=='paper'&&(s.themePicked||s.theme!=='nebula'))d.dataset.theme=s.theme;if(sessionStorage.getItem('jaya-loop-session'))d.classList.add('intro-seen');}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="nebula"
+      data-theme="daylight"
       suppressHydrationWarning
       className={`${geist.variable} ${serif.variable} ${jetbrains.variable} ${silkscreen.variable} antialiased`}
     >
