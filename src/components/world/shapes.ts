@@ -15,24 +15,19 @@ export function loopPoint(t: number): [number, number, number] {
   return [(LOOP_A * c) / d, (LOOP_A * 1.15 * s * c) / d, 0.55 * Math.sin(t * 2 + 0.6)];
 }
 
+/** Where each particle sits along the ∞: [position on the curve, offset across it, depth]. */
 export function infinity(n: number) {
   const out = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
-    const t = Math.random() * TAU;
-    const [x, y, z] = loopPoint(t);
-    const [x2, y2] = loopPoint(t + 0.01);
-    const len = Math.hypot(x2 - x, y2 - y) || 1;
-    // band across the curve, thin in depth: a ribbon, not a tube
-    const across = soft() * 0.3;
-    out[i * 3] = x + (-(y2 - y) / len) * across;
-    out[i * 3 + 1] = y + ((x2 - x) / len) * across;
-    out[i * 3 + 2] = z + soft() * 0.1;
+    out[i * 3] = Math.random() * TAU;
+    out[i * 3 + 1] = soft() * 0.3; // band across the curve, thin in depth: a ribbon, not a tube
+    out[i * 3 + 2] = soft() * 0.1;
   }
   return out;
 }
 
-/** A dense spark with three thin orbits around it. */
-export function spark(n: number) {
+/** A dense spark with three thin orbits around it. Orbit particles record [angle, radius, tilt]. */
+export function spark(n: number, orbit: Float32Array) {
   const out = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
     const kind = Math.random();
@@ -50,11 +45,7 @@ export function spark(n: number) {
       const a = Math.random() * TAU;
       const r = 2.15 + ring * 0.42 + soft() * 0.02;
       const tilt = 0.5 + ring * 0.7;
-      const x = Math.cos(a) * r;
-      const z = Math.sin(a) * r;
-      out[i * 3] = x;
-      out[i * 3 + 1] = z * Math.sin(tilt) + soft() * 0.02;
-      out[i * 3 + 2] = z * Math.cos(tilt);
+      orbit.set([a, r, tilt], i * 3);
     }
   }
   return out;

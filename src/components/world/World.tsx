@@ -7,14 +7,27 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { worldState } from "@/lib/scroll";
+import { createDust, createMeteor, createSky, createStars } from "./atmosphere";
+import { SHAPES, VERTEX } from "./cloudShader";
 import { createCore, createPlanet, createPlates, createWarp } from "./objects";
 import { TUNNEL_LENGTH, horizon, infinity, loopPoint, spark, stack, tunnel } from "./shapes";
 
-const SHAPES = 5;
 const [LOOP, SPARK, STACK, TUNNEL, HORIZON] = [0, 1, 2, 3, 4];
 
 type V3 = [number, number, number];
 type Shot = { shape: number; from: { pos: V3; look: V3 }; to: { pos: V3; look: V3 }; spin: number; opaque?: boolean };
+
+/** The smoke in each chapter: thickness, where it gathers (x, y), and how warm it runs. */
+const SKY: Record<string, [number, number, number, number]> = {
+  top: [0.26, 0, 0.1, 0.2],
+  about: [0.3, 1, 0, 0.35],
+  skills: [0.2, 0.8, -0.2, 0.1],
+  work: [0.16, 0, 0, 0.15],
+  services: [0.16, 0, 0, 0.15],
+  process: [0.26, 0, 0, 0.25],
+  arcade: [0.26, 0, 0, 0.25],
+  contact: [0.3, 0, -1, 0.95],
+};
 
 /** One camera move per chapter: where it starts, where it ends, which form the cloud holds. */
 const SHOTS: Record<string, Shot> = {
@@ -27,53 +40,6 @@ const SHOTS: Record<string, Shot> = {
   arcade: { shape: LOOP, from: { pos: [0, 0, 7], look: [0, 0, 0] }, to: { pos: [0, 0, 7], look: [0, 0, 0] }, spin: 0, opaque: true },
   contact: { shape: HORIZON, from: { pos: [0, 0.4, 11], look: [0, 0.2, 0] }, to: { pos: [0, 0.2, 9.6], look: [0, -0.1, 0] }, spin: 0.018 },
 };
-
-const VERTEX = /* glsl */ `
-  attribute vec3 aS0; attribute vec3 aS1; attribute vec3 aS2; attribute vec3 aS3; attribute vec3 aS4;
-  attribute float aSeed; attribute float aLayer;
-  uniform float uFrom[${SHAPES}]; uniform float uTo[${SHAPES}];
-  uniform float uMorph, uTime, uPixel, uReveal, uLayer, uStack, uBoost, uPush;
-  uniform vec2 uMouse;
-  uniform vec3 uA, uB;
-  varying vec3 vColor; varying float vAlpha;
-
-  void main() {
-    vec3 a = aS0 * uFrom[0] + aS1 * uFrom[1] + aS2 * uFrom[2] + aS3 * uFrom[3] + aS4 * uFrom[4];
-    vec3 b = aS0 * uTo[0] + aS1 * uTo[1] + aS2 * uTo[2] + aS3 * uTo[3] + aS4 * uTo[4];
-
-    // each particle leaves at its own moment, so forms pour into each other
-    float t = smoothstep(0.0, 1.0, clamp((uMorph * 1.5 - aSeed * 0.5), 0.0, 1.0));
-    vec3 p = mix(a, b, t);
-
-    // in flight they swirl; at rest they only breathe
-    float flight = sin(t * 3.14159);
-    float ph = aSeed * 6.2831;
-    p += vec3(sin(ph * 3.0 + uTime * 0.7), cos(ph * 2.0 + uTime * 0.6), sin(ph * 5.0 - uTime * 0.5)) * (0.02 + flight * 0.9);
-
-    // the cursor parts them like a hand through smoke
-    vec2 away = p.xy - uMouse;
-    float near = exp(-dot(away, away) * 1.5) * uPush;
-    p.xy += normalize(away + 0.0001) * near * (0.35 + aSeed * 0.85);
-    p.z += near * (aSeed - 0.5) * 1.6;
-
-    p *= uReveal;
-
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-
-    float lit = 1.0;
-    if (uLayer >= 0.0) lit = mix(1.0, abs(aLayer - uLayer) < 0.5 ? 2.0 : 0.42, uStack);
-
-    float twinkle = 0.85 + 0.15 * sin(uTime * 1.4 + ph * 7.0);
-    float size = (0.8 + aSeed * aSeed * 1.7) * twinkle * uBoost;
-    gl_PointSize = clamp(size * uPixel * 24.0 / max(0.8, -mv.z), 1.0, 20.0 * uPixel);
-
-    // colour flows across the form instead of being scattered through it
-    float flow = smoothstep(-4.6, 4.6, p.x + p.y * 0.7 + p.z * 0.25);
-    vColor = mix(uA, uB, clamp(flow + (aSeed - 0.5) * 0.14, 0.0, 1.0)) * (lit + near * 1.4);
-    vAlpha = clamp(1.0 - (-mv.z) / 46.0, 0.05, 1.0) * clamp(-mv.z * 0.7, 0.0, 1.0) * uReveal * uBoost;
-  }
-`;
 
 const FRAGMENT = /* glsl */ `
   precision highp float;
@@ -150,12 +116,18 @@ export default function World() {
     const seed = new Float32Array(COUNT);
     for (let i = 0; i < COUNT; i++) seed[i] = Math.random();
     const geometry = new THREE.BufferGeometry();
-    const forms = [infinity(COUNT), spark(COUNT), stack(COUNT, layerOf), tunnel(COUNT), horizon(COUNT)];
-    forms.forEach((f, i) => geometry.setAttribute(`aS${i}`, new THREE.BufferAttribute(f, 3)));
+    const orbit = new Float32Array(COUNT * 3);
+    const sparkForm = spark(COUNT, orbit);
+    geometry.setAttribute("aLoop", new THREE.BufferAttribute(infinity(COUNT), 3));
+    geometry.setAttribute("aS1", new THREE.BufferAttribute(sparkForm, 3));
+    geometry.setAttribute("aOrbit", new THREE.BufferAttribute(orbit, 3));
+    geometry.setAttribute("aS2", new THREE.BufferAttribute(stack(COUNT, layerOf), 3));
+    geometry.setAttribute("aS3", new THREE.BufferAttribute(tunnel(COUNT), 3));
+    geometry.setAttribute("aS4", new THREE.BufferAttribute(horizon(COUNT), 3));
     geometry.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
     geometry.setAttribute("aLayer", new THREE.BufferAttribute(layerOf, 1));
     // three needs a position attribute to size draw calls; the shader never reads it
-    geometry.setAttribute("position", new THREE.BufferAttribute(forms[0], 3));
+    geometry.setAttribute("position", new THREE.BufferAttribute(sparkForm, 3));
 
     const uniforms = {
       uFrom: { value: [1, 0, 0, 0, 0] },
@@ -168,6 +140,7 @@ export default function World() {
       uStack: { value: 0 },
       uBoost: { value: 1 },
       uPush: { value: 0 },
+      uFlow: { value: 0 },
       uMouse: { value: new THREE.Vector2(99, 99) },
       uA: { value: new THREE.Color() },
       uB: { value: new THREE.Color() },
@@ -211,25 +184,15 @@ export default function World() {
     scene.add(warp.lines);
     void document.fonts?.ready.then(plates.redraw);
 
-    /* ---------- far stars, which never morph ---------- */
-    const starCount = small ? 1400 : 3600;
-    const starPos = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const z = Math.random() * 2 - 1;
-      const r = 45 + Math.random() * 40;
-      const q = Math.sqrt(1 - z * z);
-      starPos[i * 3] = Math.cos(a) * q * r;
-      starPos[i * 3 + 1] = Math.sin(a) * q * r;
-      starPos[i * 3 + 2] = z * r - 20;
-    }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-    const stars = new THREE.Points(
-      starGeo,
-      new THREE.PointsMaterial({ size: 1.3 * pixel, sizeAttenuation: false, color: 0xbfd2ea, transparent: true, opacity: 0.55, depthWrite: false }),
-    );
-    scene.add(stars);
+    /* ---------- the sky: smoke, stars, dust and the odd shooting star ---------- */
+    const sky = createSky();
+    scene.background = sky.target.texture;
+    const stars = createStars(small ? 1400 : 3600, pixel);
+    scene.add(stars.points);
+    const dust = createDust(small ? 90 : 240, pixel);
+    scene.add(dust.points);
+    const meteor = createMeteor();
+    scene.add(meteor.mesh);
 
     /* ---------- sunrise behind the last chapter ---------- */
     const sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
@@ -255,6 +218,7 @@ export default function World() {
       composer.setPixelRatio(pixel);
       composer.setSize(w, h);
       camera.aspect = w / h;
+      sky.uniforms.uAspect.value = w / h;
       // keep the subject in frame on tall phones by pulling the lens wider
       camera.fov = camera.aspect < 1 ? 58 : 42;
       camera.updateProjectionMatrix();
@@ -265,7 +229,10 @@ export default function World() {
       const css = getComputedStyle(html);
       const accent = uniforms.uA.value.set(css.getPropertyValue("--accent").trim());
       const warm = uniforms.uB.value.set(css.getPropertyValue("--accent-2").trim());
-      scene.background = new THREE.Color(css.getPropertyValue("--bg").trim());
+      sky.uniforms.uBase.value.set(css.getPropertyValue("--bg").trim());
+      sky.uniforms.uA.value.copy(accent);
+      sky.uniforms.uB.value.copy(warm);
+      dust.uniforms.uColor.value.copy(accent).lerp(warm, 0.5);
       (loopLine.material as THREE.LineBasicMaterial).color.copy(accent);
       comet.material.color.copy(accent).lerp(new THREE.Color(0xffffff), 0.35);
       sun.material.color.copy(warm);
@@ -302,6 +269,8 @@ export default function World() {
     let slowFrames = 0;
     let sampled = 0;
     let sampleTime = 0;
+    let frameNo = 0;
+    let flow = 0;
 
     /** Gives up one level of quality; each level is cheaper than the last. */
     const stepDown = () => {
@@ -443,13 +412,40 @@ export default function World() {
       lastY = sy;
       speed += (Math.min(1, flung / 2600) - speed) * Math.min(1, dt * 6);
       travel += (2 + speed * 90) * dt;
+      // the tunnel never stops flowing at you, and it surges when you scroll
+      if (!reduce) flow += (1.5 + speed * 16) * dt;
+      uniforms.uFlow.value = flow;
       warp.lines.visible = tunnelW > 0.01 && !reduce;
       warp.lines.position.z = camera.position.z;
       warp.uniforms.uTravel.value = travel;
       warp.uniforms.uStretch.value = speed * 7;
       warp.uniforms.uOpacity.value = tunnelW * (0.2 + speed * 0.8);
 
-      stars.position.z = camera.position.z * 0.08;
+      // the sky keeps moving on its own; the rest of the frame just reads from it
+      const skyA = SKY[cur.key] ?? SKY.top;
+      const skyB = SKY[next.key] ?? skyA;
+      const su = sky.uniforms;
+      su.uDensity.value = lerp(skyA[0], skyB[0], m);
+      su.uWarm.value = lerp(skyA[3], skyB[3], m);
+      su.uCenter.value.set(lerp(skyA[1], skyB[1], m) * Math.min(1, camera.aspect), lerp(skyA[2], skyB[2], m));
+      su.uTime.value = reduce ? 0 : time;
+      su.uScroll.value = sy * 0.00005;
+      su.uMouse.value.set(mouse.sx, -mouse.sy);
+      frameNo += 1;
+      if (frameNo === 1 || frameNo % (quality >= 2 ? 4 : 2) === 0) {
+        renderer.setRenderTarget(sky.target);
+        renderer.render(sky.scene, sky.camera);
+        renderer.setRenderTarget(null);
+      }
+
+      stars.uniforms.uTime.value = reduce ? 0 : time;
+      stars.points.rotation.y = sy * 0.000055;
+      stars.points.rotation.x = sy * 0.00002;
+      stars.points.position.copy(camera.position);
+      dust.uniforms.uTime.value = reduce ? 0 : time;
+      dust.uniforms.uOpacity.value = 1 - tunnelW * 0.5;
+      meteor.update(time, camera, !reduce && tunnelW < 0.05);
+
       if (quality === 0) composer.render();
       else renderer.render(scene, camera);
     };
@@ -483,7 +479,9 @@ export default function World() {
       document.removeEventListener("visibilitychange", onVisible);
       geometry.dispose();
       material.dispose();
-      starGeo.dispose();
+      stars.points.geometry.dispose();
+      dust.points.geometry.dispose();
+      sky.target.dispose();
       glow.dispose();
       composer.dispose();
       renderer.dispose();

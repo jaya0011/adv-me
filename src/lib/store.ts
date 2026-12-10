@@ -21,7 +21,7 @@ export type LoopState = {
   scores: Partial<Record<GameId, number>>;
   plays: Partial<Record<GameId, number>>;
   theme: ThemeId;
-  sound: boolean;
+  ambient: boolean;
   dailyDone: string | null;
   projectsOpened: string[];
 };
@@ -36,7 +36,7 @@ export const DEFAULT_STATE: LoopState = {
   scores: {},
   plays: {},
   theme: "nebula",
-  sound: true,
+  ambient: false,
   dailyDone: null,
   projectsOpened: [],
 };
@@ -132,7 +132,7 @@ export function useToasts() {
 /* ---------------- actions ---------------- */
 
 export function sfx(kind: Sfx) {
-  if (getLoop().sound) playSfx(kind);
+  if (getLoop().ambient) playSfx(kind);
 }
 
 export const levelFor = (xp: number) => Math.floor(xp / 100) + 1;
@@ -200,8 +200,13 @@ export function setTheme(id: ThemeId) {
   return true;
 }
 
+/** One switch for everything audible, and it stays off until someone asks for it. */
 export function toggleSound() {
-  update((s) => ({ sound: !s.sound }));
+  update((s) => ({ ambient: !s.ambient }));
+}
+
+export function enableSound() {
+  update(() => ({ ambient: true }));
 }
 
 export function openedProject(id: string) {

@@ -4,6 +4,8 @@ import Lenis from "lenis";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { setLenis } from "@/lib/scroll";
+import { pauseScape, resumeScape, setChapter, setDuck, setSpeed, startScape, stopScape } from "@/lib/soundscape";
+import { useLoop } from "@/lib/store";
 
 // three.js is heavy and browser-only, so it loads after the page and never on the server.
 const World = dynamic(() => import("./World"), { ssr: false });
@@ -38,6 +40,52 @@ export function Stage() {
     };
   }, []);
 
+  const ambient = useLoop((s) => s.ambient);
+
+  useEffect(() => {
+    if (!ambient) {
+      stopScape();
+      return;
+    }
+    // A saved "on" still has to wait for the visitor's first gesture.
+    startScape();
+    const wake = () => resumeScape();
+    const onHidden = () => pauseScape(document.hidden);
+    window.addEventListener("pointerdown", wake);
+    window.addEventListener("keydown", wake);
+    document.addEventListener("visibilitychange", onHidden);
+    return () => {
+      window.removeEventListener("pointerdown", wake);
+      window.removeEventListener("keydown", wake);
+      document.removeEventListener("visibilitychange", onHidden);
+    };
+  }, [ambient]);
+
+  useEffect(() => {
+    // the wind follows the scroll, and dies away when it stops
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let idle = 0;
+    const onScroll = () => {
+      const now = performance.now();
+      const v = Math.abs(window.scrollY - lastY) / Math.max(8, now - lastT);
+      lastY = window.scrollY;
+      lastT = now;
+      setSpeed(Math.min(1, v / 2.6));
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => setSpeed(0), 140);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    // games and case files take over the room, so the music steps back
+    const mo = new MutationObserver(() => setDuck(document.body.style.overflow === "hidden"));
+    mo.observe(document.body, { attributes: true, attributeFilter: ["style"] });
+    return () => {
+      window.clearTimeout(idle);
+      window.removeEventListener("scroll", onScroll);
+      mo.disconnect();
+    };
+  }, []);
+
   return (
     <>
       <World />
@@ -62,6 +110,7 @@ function Readout() {
       });
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setIndex(at);
+      setChapter(CHAPTERS[at].id);
       setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
     const onScroll = () => {

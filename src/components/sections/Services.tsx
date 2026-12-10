@@ -18,7 +18,8 @@ export function Services() {
 
   return (
     <motion.section ref={ref} id="services" data-chapter="services" style={{ clipPath }} className="tone-light relative z-20 bg-bg text-fg">
-      <div aria-hidden className="overflow-hidden border-b border-line py-4">
+      <div aria-hidden className="daylight" />
+      <div aria-hidden className="relative overflow-hidden border-b border-line py-4">
         <div className="animate-marquee flex w-max">
           {[...TICKER, ...TICKER, ...TICKER, ...TICKER].map((t, i) => (
             <span key={i} className="poster px-6 text-[clamp(1.6rem,3vw,2.6rem)] text-fg/30">
@@ -28,7 +29,7 @@ export function Services() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-site px-5 py-24 sm:px-8 md:py-32 lg:px-10">
+      <div className="relative mx-auto max-w-site px-5 py-24 sm:px-8 md:py-32 lg:px-10">
         <Eyebrow numeral="V">Services</Eyebrow>
         <h2 className="poster mt-5 text-[clamp(3rem,9vw,9.5rem)]">
           <RiseWords text={["What", "I", "can"]} />

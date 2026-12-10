@@ -1,6 +1,6 @@
 "use client";
 
-import { Command, Lock, Menu, Palette, Volume2, VolumeX, X } from "lucide-react";
+import { Command, Lock, Menu, Palette, VolumeX, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { THEMES } from "@/data/themes";
@@ -76,6 +76,7 @@ export function Nav() {
               }}
               className={ICON_BTN}
               aria-label="Toggle sound"
+              title="Toggle sound"
             >
               <SoundIcon />
             </button>
@@ -127,8 +128,16 @@ export function Nav() {
 }
 
 function SoundIcon() {
-  const sound = useLoop((s) => s.sound);
-  return sound ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />;
+  const on = useLoop((s) => s.ambient);
+  if (!on) return <VolumeX className="h-4 w-4" />;
+  return (
+    <span aria-hidden className="eq">
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  );
 }
 
 function ThemeMenu({ onClose }: { onClose: () => void }) {

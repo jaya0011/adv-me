@@ -5,6 +5,7 @@ import { AnimatePresence, LayoutGroup, motion, useMotionValueEvent, useScroll } 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { categories, projects, type Category, type Project } from "@/data/portfolio";
+import { chime } from "@/lib/soundscape";
 import { openedProject, sfx, useHydrated, useLoop } from "@/lib/store";
 import { ICONS } from "../ui/icons";
 import { Eyebrow } from "../ui/Reveal";
@@ -60,6 +61,7 @@ function Flight({
   const ref = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
   const [current, setCurrent] = useState(0);
+  const shownIndex = useRef(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   const place = useCallback(
@@ -80,7 +82,12 @@ function Flight({
         el.style.visibility = fade <= 0.001 ? "hidden" : "visible";
         el.style.zIndex = String(100 - Math.round(Math.abs(f) * 10));
       });
-      setCurrent(clamp(Math.round(at), 0, n - 1));
+      const near = clamp(Math.round(at), 0, n - 1);
+      if (near !== shownIndex.current) {
+        shownIndex.current = near;
+        chime(near);
+      }
+      setCurrent(near);
     },
     [shown.length],
   );

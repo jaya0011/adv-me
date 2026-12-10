@@ -57,7 +57,7 @@ const NAV_ICONS: Record<string, LucideIcon> = {
 const GAME_ICONS: Record<GameId, LucideIcon> = { dodge: Orbit, bugs: Bug, stack: Layers, sprint: Keyboard, memory: Brain };
 
 function buildItems(close: () => void): Item[] {
-  const { xp, theme, sound } = getLoop();
+  const { xp, theme, ambient: sound } = getLoop();
   const go = (id: string) => () => {
     close();
     scrollToId(id);
@@ -138,7 +138,7 @@ function buildItems(close: () => void): Item[] {
     {
       id: "sound",
       group: "Settings",
-      label: "Toggle sound effects",
+      label: "Toggle sound",
       hint: sound ? "On" : "Off",
       icon: sound ? Volume2 : VolumeX,
       run: () => {

@@ -77,15 +77,15 @@ function RoleTicker() {
     return () => window.clearInterval(id);
   }, []);
   return (
-    <span className="inline-block min-w-[9ch] text-left align-bottom">
-      <AnimatePresence mode="wait" initial={false}>
+    <span className="inline-grid min-w-[9ch] text-left align-bottom">
+      <AnimatePresence initial={false}>
         <motion.span
           key={WORDS[i]}
-          className="mark inline-block whitespace-nowrap pr-1"
-          initial={{ y: "40%", opacity: 0, filter: "blur(6px)" }}
+          className="mark col-start-1 row-start-1 whitespace-nowrap pr-1"
+          initial={{ y: "45%", opacity: 0, filter: "blur(6px)" }}
           animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-          exit={{ y: "-40%", opacity: 0, filter: "blur(6px)" }}
-          transition={{ duration: 0.3 }}
+          exit={{ y: "-45%", opacity: 0, filter: "blur(6px)" }}
+          transition={{ duration: 0.45 }}
         >
           {WORDS[i]}
         </motion.span>

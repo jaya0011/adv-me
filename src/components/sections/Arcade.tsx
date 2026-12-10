@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Play, RotateCcw, Trophy, X } from "lucide-react";
+import { Lock, Play, RotateCcw, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
@@ -14,6 +14,7 @@ import {
   recordGame,
   setTheme,
   sfx,
+  toggleSound,
   useHydrated,
   useLoop,
   type GameId,
@@ -56,6 +57,7 @@ export function Arcade() {
       whileInView="on"
       viewport={{ once: true, margin: "0px 0px -35% 0px" }}
     >
+      <div aria-hidden className="crt-floor" />
       {/* The tube warms up: a bright line that opens into a picture. */}
       <motion.div
         className="relative mx-auto max-w-site px-5 py-24 sm:px-8 md:py-32 lg:px-10"
@@ -309,6 +311,7 @@ function GameModal({ id, onClose }: { id: GameId; onClose: () => void }) {
   const g = gameById[id];
   const Game = COMPONENTS[id];
   const best = useLoop((s) => s.scores[id]);
+  const soundOn = useLoop((s) => s.ambient);
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<GameResult | null>(null);
   const [meta, setMeta] = useState<Record<string, number>>({});
@@ -363,6 +366,9 @@ function GameModal({ id, onClose }: { id: GameId; onClose: () => void }) {
               {g.scoreLabel}: {best !== undefined ? `${best} ${g.unit}` : "-"}
             </p>
           </div>
+          <button onClick={toggleSound} className="grid h-9 w-9 place-items-center rounded-md hover:bg-surface-2" aria-label={soundOn ? "Turn sound off" : "Turn sound on"} title={soundOn ? "Turn sound off" : "Turn sound on"}>
+            {soundOn ? <Volume2 className="h-4 w-4 text-accent" /> : <VolumeX className="h-4 w-4 text-muted" />}
+          </button>
           <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-md bg-surface-2 hover:bg-accent hover:text-on-accent" aria-label="Close game">
             <X className="h-4 w-4" />
           </button>

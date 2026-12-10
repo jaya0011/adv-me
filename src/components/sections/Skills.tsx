@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useRef, useState } from "react";
 import { skillGroups } from "@/data/portfolio";
 import { worldState } from "@/lib/scroll";
+import { chime } from "@/lib/soundscape";
 import { Eyebrow, RiseWords } from "../ui/Reveal";
 
 export function Skills() {
@@ -14,6 +15,7 @@ export function Skills() {
   useMotionValueEvent(scrollYProgress, "change", (p) => {
     const i = Math.min(skillGroups.length - 1, Math.floor(p * skillGroups.length));
     worldState.layer = i;
+    if (i !== active) chime(i);
     setActive(i);
   });
 

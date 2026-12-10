@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { HELLO, HELLO_STROKE, WRITE_ANGLE } from "@/lib/pencil";
+import { enableSound, useLoop } from "@/lib/store";
 import { PencilArt } from "./ui/PencilArt";
 
 /**
@@ -25,6 +26,24 @@ const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const ringPoint = (a: number): [number, number] => [CX + R * Math.cos(a), CY + R * Math.sin(a)];
+
+/** Browsers only allow audio after a click, and music should always be the visitor's choice. */
+function SoundOffer() {
+  const on = useLoop((s) => s.ambient);
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        enableSound();
+      }}
+      disabled={on}
+      className="btn btn-line !px-4 !py-2 text-sm"
+    >
+      {on ? "Sound on" : "Enter with sound"}
+    </button>
+  );
+}
 
 export function Intro() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -218,7 +237,8 @@ export function Intro() {
         </svg>
       </div>
 
-      <div ref={hintRef} className="absolute bottom-8 text-xs text-muted transition-opacity duration-300" style={{ animation: "intro-hint 0.6s 1.2s both" }}>
+      <div ref={hintRef} className="absolute bottom-8 flex flex-col items-center gap-3 text-xs text-muted transition-opacity duration-300" style={{ animation: "intro-hint 0.6s 1.2s both" }}>
+        <SoundOffer />
         click anywhere to skip
       </div>
     </div>

@@ -13,7 +13,8 @@ npm run start
 
 ## What's inside
 
-- **The world**: one WebGL scene behind the whole page (`src/components/world/`). 64,000 particles pour between an ∞, a spark, a stack, a tunnel and a planet's horizon while the camera flies a path set per chapter in `SHOTS`. Solid objects (the core, glass plates, the planet, warp streaks) live in `objects.ts`. Particles part around the cursor. Quality steps itself down on slow devices; add `?quality=high` to hold it at full. Lenis smooths the scrolling.
+- **The world**: one WebGL scene behind the whole page (`src/components/world/`). 64,000 particles pour between an ∞, a spark, a stack, a tunnel and a planet's horizon while the camera flies a path set per chapter in `SHOTS`. Forms stay in motion on their own (`cloudShader.ts`), the sky is drifting nebula smoke with stars, dust and shooting stars (`atmosphere.ts`), and solid objects live in `objects.ts`. Particles part around the cursor. Quality steps itself down on slow devices; add `?quality=high` to hold it at full. Lenis smooths the scrolling.
+- **Sound**: a score synthesised live in the browser (`src/lib/soundscape.ts`), with no audio files. The harmony changes per chapter, wind follows scroll speed, and the Arcade gets a chiptune. Off until the visitor chooses it, from the intro or the speaker in the nav.
 - **Intro**: the pencil writes "hello", then the word lands in the hero.
 - **Chapters**: About, Skills, Work, Services, Process and Contact each have their own treatment. Work is a flight past real screenshots; Services is the one daylight chapter; Arcade powers on like a CRT.
 - **Content**: content comes from `src/data/portfolio.ts`. Each project opens as a case file, and the contact brief opens a pre-filled email. Project screenshots live in `public/work/`; a project without a `shot` gets a typographic poster from its `poster` colours.

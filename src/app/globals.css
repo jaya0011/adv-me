@@ -318,7 +318,78 @@ html.js .lit {
   background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 3px);
 }
 
+/* Services: colour drifting slowly behind the paper */
+.daylight {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.daylight::before,
+.daylight::after {
+  content: "";
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+}
+.daylight::before {
+  top: -22vmax;
+  right: -12vmax;
+  background: #ffd9a8;
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.daylight::after {
+  bottom: -26vmax;
+  left: -14vmax;
+  background: #b8e8d8;
+  animation: drift-b 31s ease-in-out infinite alternate;
+}
+
+/* Arcade: a retro floor racing towards the horizon */
+.crt-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 62vh;
+  overflow: hidden;
+  perspective: 340px;
+  pointer-events: none;
+  mask-image: linear-gradient(to top, black 10%, transparent 92%);
+}
+.crt-floor::before {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: 0;
+  height: 200%;
+  transform: rotateX(68deg);
+  transform-origin: top center;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 30%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 30%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: crt-floor 1.6s linear infinite;
+}
+
 /* ---------- keyframes ---------- */
+@keyframes drift-a {
+  to {
+    transform: translate(-14vmax, 12vmax) scale(1.2);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate(16vmax, -10vmax) scale(0.85);
+  }
+}
+@keyframes crt-floor {
+  to {
+    background-position: 0 64px;
+  }
+}
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -401,6 +472,42 @@ html.js .lit {
 }
 .animate-marquee {
   animation: marquee 34s linear infinite;
+}
+
+/* sound on: four bars dancing in the nav */
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.eq i {
+  width: 2px;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: eq 1.1s ease-in-out infinite alternate;
+}
+.eq i:nth-child(2) {
+  animation-duration: 0.8s;
+  animation-delay: -0.3s;
+}
+.eq i:nth-child(3) {
+  animation-duration: 1.3s;
+  animation-delay: -0.6s;
+}
+.eq i:nth-child(4) {
+  animation-duration: 0.95s;
+  animation-delay: -0.15s;
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
 /* the mini game previews */

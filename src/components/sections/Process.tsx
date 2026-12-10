@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { process } from "@/data/portfolio";
+import { chime } from "@/lib/soundscape";
 import { Eyebrow } from "../ui/Reveal";
 
 /** Back into the dark: scrolling rides a comet once round the ∞, one project stage at a time. */
@@ -10,7 +11,11 @@ export function Process() {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => setStep(Math.min(process.length - 1, Math.floor(p * process.length))));
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    const next = Math.min(process.length - 1, Math.floor(p * process.length));
+    if (next !== step) chime(next);
+    setStep(next);
+  });
   const s = process[step];
 
   return (
