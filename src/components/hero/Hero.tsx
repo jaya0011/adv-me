@@ -34,7 +34,7 @@ export function Hero() {
         </div>
 
         <motion.div style={{ scale, opacity, filter: blur }} className="relative flex flex-1 flex-col items-center justify-center px-5 text-center">
-          <span aria-hidden className="absolute left-1/2 top-1/2 h-[70%] w-[min(92vw,70rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(5_7_12/0.72),transparent)]" />
+          <span aria-hidden className="absolute left-1/2 top-1/2 h-[70%] w-[min(92vw,70rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--bg)_72%,transparent),transparent)]" />
           <svg id="hero-hello" viewBox="0 0 440 180" className="relative w-28 overflow-visible text-accent sm:w-36" fill="none" aria-hidden>
             <path d={HELLO} stroke="currentColor" strokeWidth={HELLO_STROKE} strokeLinecap="round" strokeLinejoin="round" />
           </svg>
