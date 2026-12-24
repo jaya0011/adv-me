@@ -1,12 +1,12 @@
 "use client";
 
-import { AppWindow, ArrowUpRight, BriefcaseBusiness, Cable, Database, Layers, Newspaper, Puzzle, ShoppingBag, Smartphone, SplitSquareHorizontal, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
+import { ServiceArt } from "./ServiceArt";
 import { process, services } from "@/data/portfolio";
 
-const ICONS: Record<string, LucideIcon> = { AppWindow, BriefcaseBusiness, Cable, Database, Layers, Newspaper, Puzzle, ShoppingBag, Smartphone, SplitSquareHorizontal, Wrench };
 const ease = [0.16, 1, 0.3, 1] as const;
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -19,7 +19,6 @@ function Showcase() {
   const [held, setHeld] = useState(false);
   const auto = visible && !held && !reduced;
   const s = services[active];
-  const Icon = ICONS[s.icon] ?? Layers;
 
   return (
     <div
@@ -75,22 +74,7 @@ function Showcase() {
         {/* drafting-paper grid */}
         <div aria-hidden className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(var(--color-cream)_1px,transparent_1px),linear-gradient(90deg,var(--color-cream)_1px,transparent_1px)] [background-size:32px_32px]" />
 
-        <div aria-hidden className="absolute left-1/2 top-[36%] -translate-x-1/2 -translate-y-1/2">
-          {[
-            { size: "size-44 lg:size-60", spin: 24, dot: "bg-tan" },
-            { size: "size-64 lg:size-88", spin: -38, dot: "bg-taupe" },
-          ].map((ring) => (
-            <motion.span
-              key={ring.spin}
-              className={`absolute left-0 top-0 rounded-full border border-dashed border-taupe/30 ${ring.size}`}
-              style={{ x: "-50%", y: "-50%" }}
-              animate={reduced ? undefined : { rotate: ring.spin > 0 ? 360 : -360 }}
-              transition={{ duration: Math.abs(ring.spin), ease: "linear", repeat: Infinity }}
-            >
-              <span className={`absolute -top-1.5 left-1/2 size-3 rounded-full ${ring.dot}`} />
-            </motion.span>
-          ))}
-        </div>
+        <div aria-hidden className="absolute left-1/2 top-[34%] size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-tan/25 blur-3xl" />
 
         <span aria-hidden className="absolute right-6 top-4 font-script text-6xl text-taupe/40">
           {two(active + 1)}
@@ -98,14 +82,8 @@ function Showcase() {
 
         <AnimatePresence mode="wait">
           <motion.div key={s.title} className="absolute inset-0 flex flex-col p-7 lg:p-10" initial="hide" animate="show" exit="exit">
-            <div className="grid flex-1 place-items-center">
-              <motion.span
-                className="grid size-28 place-items-center rounded-3xl bg-cream text-tan-deep shadow-[10px_10px_0_0_var(--color-tan)] lg:size-36"
-                variants={{ hide: { scale: 0.4, rotate: -30, opacity: 0 }, show: { scale: 1, rotate: -6, opacity: 1 }, exit: { scale: 0.7, rotate: 20, opacity: 0 } }}
-                transition={{ type: "spring", stiffness: 260, damping: 20, opacity: { duration: 0.2 } }}
-              >
-                <Icon className="size-12 lg:size-16" strokeWidth={1.4} />
-              </motion.span>
+            <div className="min-h-0 flex-1 pb-4 pt-2">
+              <ServiceArt name={s.icon} />
             </div>
             <motion.div variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -10 } }} transition={{ duration: 0.3, ease }}>
               <h3 className="text-2xl font-semibold tracking-tight lg:text-3xl">{s.title}</h3>
