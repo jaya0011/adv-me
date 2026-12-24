@@ -1,7 +1,6 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { Reveal } from "../ui/Reveal";
-import { process, projects, services, skillGroups } from "@/data/portfolio";
+import { process, services, skillGroups } from "@/data/portfolio";
 
 function Section({ id, label, title, className = "", children }: { id: string; label: string; title: string; className?: string; children: ReactNode }) {
   return (
@@ -16,38 +15,6 @@ function Section({ id, label, title, className = "", children }: { id: string; l
         </Reveal>
       </div>
     </section>
-  );
-}
-
-export function Work() {
-  return (
-    <Section id="work" label="Work" title="Selected work, built for real businesses">
-      <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-        {projects.map((p) => (
-          <li key={p.id} className="group transition-transform duration-300 hover:-translate-y-1">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-taupe">
-              {p.shot ? (
-                <Image src={p.shot} alt={`Screenshot of ${p.name}`} fill sizes="(min-width: 768px) 34rem, 90vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" />
-              ) : (
-                <div className="grid h-full place-items-center bg-ink px-6 text-center text-3xl font-semibold italic text-sand">{p.name}</div>
-              )}
-            </div>
-            <p className="mt-4 text-sm text-tan-deep">{p.type}</p>
-            <h3 className="mt-1 text-2xl font-semibold tracking-tight">
-              {p.url ? (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-tan-deep">
-                  {p.name} ↗
-                </a>
-              ) : (
-                p.name
-              )}
-            </h3>
-            <p className="mt-2 text-muted">{p.tagline}</p>
-            {p.tech.length > 0 && <p className="mt-3 text-sm text-muted">{p.tech.slice(0, 5).join(" · ")}</p>}
-          </li>
-        ))}
-      </ul>
-    </Section>
   );
 }
 
