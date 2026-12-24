@@ -2,15 +2,16 @@
 
 import { ArrowUp, Check, Copy, Send } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal, RiseWords } from "../ui/Reveal";
-import { Logo } from "./Logo";
 
 const ease = [0.16, 1, 0.3, 1] as const;
-const STARTERS = ["a website", "a web app", "a mobile app", "an online store"];
-// the red-and-blue airmail edge, redrawn in the site's browns
-const AIRMAIL = "bg-[repeating-linear-gradient(135deg,var(--color-tan)_0_14px,var(--color-cream)_14px_22px,var(--color-taupe)_22px_36px,var(--color-cream)_36px_44px)]";
+const TYPES = ["Website", "Web app", "Mobile app", "Online store", "Something else"];
+// the focus ring is drawn by the box itself, in place of the page-wide outline
+const FIELD = "peer w-full rounded-xl border border-taupe/60 bg-white/60 px-4 pb-2.5 pt-6 text-ink outline-none transition placeholder:text-transparent focus:border-tan-deep focus:bg-white focus:ring-4 focus:ring-tan/15 focus-visible:outline-none";
+// sits in the middle of an empty field, then moves up out of the way
+const LABEL = "pointer-events-none absolute left-4 top-2 text-xs font-semibold text-tan-deep transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-placeholder-shown:text-muted peer-focus:top-2 peer-focus:text-xs peer-focus:font-semibold peer-focus:text-tan-deep";
 
 function Plane({ className = "" }: { className?: string }) {
   return (
@@ -21,104 +22,79 @@ function Plane({ className = "" }: { className?: string }) {
   );
 }
 
-/** A letter to write. Sending opens the visitor's email app, and the letter leaves as a paper plane. */
-function Letter() {
-  const message = useRef<HTMLTextAreaElement>(null);
+/** The enquiry form. Sending opens the visitor's email app with the message filled in. */
+function ProjectForm() {
+  const [type, setType] = useState(TYPES[0]);
   const [sent, setSent] = useState(false);
 
   const send = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") ?? "");
-    const subject = `Project enquiry${name ? ` from ${name}` : ""}`;
-    const body = `Hi ${profile.firstName},\n\n${data.get("message")}\n\n${name}`;
+    const company = String(data.get("company") ?? "");
+    const subject = `${type} enquiry${name ? ` from ${name}` : ""}`;
+    const body = `Hi ${profile.firstName},\n\n${data.get("message")}\n\n${[name, company].filter(Boolean).join("\n")}`;
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
 
-  const start = (idea: string) => {
-    const field = message.current!;
-    field.value = `I'd like to build ${idea}. `;
-    field.focus();
-  };
-
   return (
-    <div className="relative">
-      {/* the form stays mounted while hidden, so nothing typed is lost */}
-      <motion.div
-        inert={sent}
-        initial={false}
-        animate={sent ? { scale: 0.05, rotate: -18, x: 60, y: -40, opacity: 0 } : { scale: 1, rotate: 1, x: 0, y: 0, opacity: 1 }}
-        transition={{ duration: 0.7, ease }}
-        className={`rounded-2xl p-2.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] ${AIRMAIL}`}
-      >
-        <form onSubmit={send} className="rounded-lg bg-cream p-6 text-ink sm:p-8">
-          <div className="flex items-start justify-between gap-4">
-            <p className="font-script text-4xl font-bold text-tan-deep">Dear {profile.firstName},</p>
-            {/* stamp and postmark */}
-            <div className="relative shrink-0" aria-hidden>
-              <motion.div whileHover={{ rotate: -6, scale: 1.08 }} className="rotate-6 border-4 border-dotted border-taupe bg-sand p-2">
-                <Logo className="h-10 w-16" />
-              </motion.div>
-              <svg viewBox="0 0 90 50" className="absolute -left-14 top-5 w-24 text-tan-deep/60">
-                {["M2 12q11-8 22 0t22 0t22 0", "M2 24q11-8 22 0t22 0t22 0", "M2 36q11-8 22 0t22 0t22 0"].map((d, i) => (
-                  <motion.path key={d} d={d} fill="none" stroke="currentColor" strokeWidth="1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.5 + i * 0.12 }} />
-                ))}
-              </svg>
-            </div>
-          </div>
+    <div className="relative overflow-hidden rounded-3xl bg-cream text-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)]">
+      <motion.span aria-hidden className="absolute inset-x-0 top-0 h-1.5 origin-left bg-gradient-to-r from-tan-deep via-tan to-taupe" initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.3, ease }} />
 
-          <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="text-sm text-muted">I want to build</span>
-            {STARTERS.map((s) => (
-              <button key={s} type="button" onClick={() => start(s)} className="cursor-pointer rounded-full border border-taupe px-3 py-1 text-sm font-medium transition hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-cream">
-                {s}
-              </button>
+      {/* the form stays mounted while hidden, so nothing typed is lost */}
+      <motion.form onSubmit={send} inert={sent} initial={false} animate={sent ? { opacity: 0, y: -24 } : { opacity: 1, y: 0 }} transition={{ duration: 0.4, ease }} className="space-y-5 p-6 sm:p-8">
+        <div>
+          <h3 className="text-2xl font-semibold tracking-tight">Start a project</h3>
+          <p className="mt-1 text-sm text-muted">Share a few details and I&rsquo;ll get back to you by email.</p>
+        </div>
+
+        <fieldset>
+          <legend className="text-sm font-semibold">What do you need?</legend>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            {TYPES.map((t) => (
+              <label key={t} className="relative cursor-pointer rounded-full border border-taupe/70 px-4 py-1.5 text-sm font-medium transition hover:border-ink has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-tan/30">
+                <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
+                {type === t && <motion.span layoutId="project-type" className="absolute -inset-px rounded-full bg-ink" transition={{ duration: 0.4, ease }} />}
+                <span className={`relative transition-colors ${type === t ? "text-cream" : "text-muted"}`}>{t}</span>
+              </label>
             ))}
           </div>
+        </fieldset>
 
-          {/* ruled paper: the lines repeat at the line height and scroll with the text */}
-          <textarea
-            ref={message}
-            name="message"
-            required
-            rows={5}
-            aria-label="Tell me about your project"
-            placeholder="Tell me about your project…"
-            className="mt-4 block w-full resize-none bg-[repeating-linear-gradient(transparent_0_2.25rem,var(--color-taupe)_2.25rem_calc(2.25rem+1px),transparent_calc(2.25rem+1px)_2.375rem)] bg-local text-lg leading-[2.375rem] outline-none placeholder:text-muted/70"
-          />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="relative block">
+            <input name="name" required autoComplete="name" placeholder="Your name" className={FIELD} />
+            <span className={LABEL}>Your name</span>
+          </label>
+          <label className="relative block">
+            <input name="company" autoComplete="organization" placeholder="Company (optional)" className={FIELD} />
+            <span className={LABEL}>Company (optional)</span>
+          </label>
+        </div>
+        <label className="relative block">
+          <textarea name="message" required rows={4} placeholder="Project details" className={`${FIELD} block resize-none`} />
+          <span className={LABEL}>Project details</span>
+        </label>
 
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-5">
-            <label className="min-w-40 flex-1">
-              <span className="font-script text-2xl text-tan-deep">Yours truly,</span>
-              <input name="name" autoComplete="name" placeholder="Your name" className="block w-full border-b-2 border-dashed border-taupe bg-transparent py-1 font-script text-2xl outline-none placeholder:text-muted/60 focus:border-ink" />
-            </label>
-            <button type="submit" className="group flex cursor-pointer items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-cream transition hover:bg-tan-deep active:scale-95">
-              Send letter
-              <Send className="size-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
-            </button>
-          </div>
-        </form>
-      </motion.div>
+        <button type="submit" className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-ink py-3.5 font-semibold text-cream transition hover:bg-tan-deep active:scale-[0.98]">
+          Send enquiry
+          <Send className="size-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+        </button>
+      </motion.form>
 
       <AnimatePresence>
         {sent && (
-          <motion.div className="absolute inset-0 grid place-items-center text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <motion.div
-              className="pointer-events-none absolute left-1/2 top-1/2 -ml-12 -mt-9"
-              initial={{ x: 0, y: 0, rotate: 0, scale: 0.4, opacity: 0 }}
-              animate={{ x: [0, -90, 60, 420], y: [0, 40, -110, -320], rotate: [0, -20, -8, 4], scale: [0.4, 1.4, 1.2, 0.5], opacity: [0, 1, 1, 0] }}
-              transition={{ duration: 2.2, delay: 0.35, times: [0, 0.3, 0.6, 1], ease: "easeInOut" }}
-            >
-              <Plane className="w-24" />
-            </motion.div>
-            <motion.div role="status" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.8, duration: 0.7, ease }}>
-              <p className="font-script text-5xl font-bold text-taupe">Almost there!</p>
-              <p className="mx-auto mt-3 max-w-xs text-sand/80">Your email app should open with the letter written. Press send there to reach me.</p>
-              <button type="button" onClick={() => setSent(false)} className="mt-6 cursor-pointer rounded-full border border-taupe px-5 py-2 text-sm font-semibold transition hover:bg-cream hover:text-ink">
-                Back to the letter
-              </button>
-            </motion.div>
+          <motion.div role="status" className="absolute inset-0 grid place-content-center justify-items-center px-8 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.2 }}>
+            <svg viewBox="0 0 80 80" className="size-20 text-tan-deep" aria-hidden>
+              <motion.circle cx="40" cy="40" r="36" fill="none" stroke="currentColor" strokeWidth="3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, delay: 0.3 }} />
+              <motion.path d="M25 41l11 11 20-22" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ duration: 0.45, delay: 1 }} />
+            </svg>
+            <p className="mt-5 text-2xl font-semibold tracking-tight">Your email is ready</p>
+            <p className="mt-2 max-w-xs text-muted">Your email app should open with the message filled in. Press send there to reach me.</p>
+            <button type="button" onClick={() => setSent(false)} className="mt-6 cursor-pointer rounded-full border border-taupe px-5 py-2 text-sm font-semibold transition hover:bg-ink hover:text-cream">
+              Back to the form
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -188,7 +164,7 @@ export function Contact() {
           </div>
 
           <Reveal delay={0.15}>
-            <Letter />
+            <ProjectForm />
           </Reveal>
         </div>
 
