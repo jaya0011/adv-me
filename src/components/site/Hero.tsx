@@ -72,9 +72,6 @@ export function Hero() {
                 </div>
               ))}
             </dl>
-            <p aria-hidden className="mt-3 w-fit -rotate-3 border-b-2 border-tan/60 font-script text-3xl">
-              {profile.name} ♡
-            </p>
           </div>
 
           {/* the GitHub profile, in a browser window */}
