@@ -1,5 +1,6 @@
 import { BriefcaseBusiness, CodeXml, Handshake, Heart, Rocket, Smartphone } from "lucide-react";
 import { profile, projects } from "@/data/portfolio";
+import { CursorGlow } from "./CursorGlow";
 import { Mug, Sparks, Waves } from "./Decor";
 import { GitHubWindow } from "./GitHubWindow";
 
@@ -19,6 +20,7 @@ export function Hero() {
     <section id="top">
       <div className="relative overflow-hidden bg-cream">
         <Waves />
+        <CursorGlow />
         <span aria-hidden className="pointer-events-none absolute right-0 top-2 hidden h-24 w-28 bg-[radial-gradient(#cdb193_2.5px,transparent_3px)] bg-[length:18px_18px] md:block" />
 
         <div className="relative mx-auto grid max-w-hero items-center gap-12 px-5 pb-12 pt-3 sm:px-8 lg:pb-6 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.1fr]">
