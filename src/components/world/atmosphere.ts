@@ -62,7 +62,7 @@ export function createSky() {
             float cloud = smoothstep(0.36, 0.86, n);
 
             float glow = exp(-dot(p - uCenter, p - uCenter) * 0.5);
-            vec3 cool = mix(uA, vec3(0.13, 0.22, 0.6), 0.55);
+            vec3 cool = mix(uA, vec3(0.30, 0.14, 0.45), 0.55);
             vec3 tint = mix(cool, uB, clamp(q.x * 1.5 - 0.2, 0.0, 1.0) * uWarm);
             vec3 color = uBase + tint * cloud * uDensity * (0.3 + glow);
 
@@ -75,9 +75,9 @@ export function createSky() {
               vec2 a1 = w - vec2(-uAspect * 0.85 + 0.25 * sin(t), 0.75 + 0.2 * cos(t * 0.8));
               vec2 a2 = w - vec2(uAspect * 0.85 + 0.25 * cos(t * 0.7), -0.45 + 0.25 * sin(t * 0.9));
               vec2 a3 = w - vec2(uAspect * 0.35 * sin(t * 0.6), -1.25);
-              color = mix(uBase, vec3(0.55, 0.83, 0.75), 0.55 * exp(-dot(a1, a1) * 0.8));
-              color = mix(color, vec3(1.0, 0.72, 0.50), 0.50 * exp(-dot(a2, a2) * 0.8));
-              color = mix(color, vec3(0.62, 0.73, 0.96), 0.40 * exp(-dot(a3, a3) * 0.9));
+              color = mix(uBase, vec3(0.93, 0.72, 0.84), 0.45 * exp(-dot(a1, a1) * 0.8));
+              color = mix(color, vec3(0.98, 0.76, 0.62), 0.45 * exp(-dot(a2, a2) * 0.8));
+              color = mix(color, vec3(0.80, 0.70, 0.93), 0.35 * exp(-dot(a3, a3) * 0.9));
               color = mix(color, vec3(1.0), cloud * 0.22);
             }
             gl_FragColor = vec4(color, 1.0);

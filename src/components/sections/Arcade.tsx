@@ -68,7 +68,7 @@ export function Arcade() {
         transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
       >
         <header className="mb-12 max-w-4xl md:mb-16">
-          <Eyebrow numeral="VII">The Loop Arcade</Eyebrow>
+          <Eyebrow numeral="VII">The Arcade</Eyebrow>
           <h2 className="mt-5 font-pixel text-[clamp(2.1rem,5.4vw,4.75rem)] uppercase leading-[1.05] tracking-[-0.03em]">
             Take a break.
             <br />

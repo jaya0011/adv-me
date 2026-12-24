@@ -134,7 +134,7 @@ function buildItems(close: () => void): Item[] {
     },
     { id: "gh", group: "Contact", label: "Open GitHub", hint: "jaya0011", icon: GitHubIcon, run: ext(profile.github) },
     { id: "li", group: "Contact", label: "Open LinkedIn", icon: LinkedInIcon, run: ext(profile.linkedin) },
-    { id: "ig", group: "Contact", label: "Open Instagram", hint: profile.instagramHandle, icon: InstagramIcon, run: ext(profile.instagram) },
+    { id: "ig", group: "Contact", label: "Open Instagram", hint: "Follow along", icon: InstagramIcon, run: ext(profile.instagram) },
     {
       id: "sound",
       group: "Settings",
@@ -149,13 +149,13 @@ function buildItems(close: () => void): Item[] {
     {
       id: "reset",
       group: "Settings",
-      label: "Reset my loop progress",
+      label: "Reset my progress",
       hint: "XP, scores, achievements",
       icon: RotateCcw,
       run: () => {
         if (window.confirm("Reset all XP, high scores and achievements?")) {
           resetProgress();
-          pushToast({ icon: "♻️", title: "Progress reset", desc: "A fresh loop begins." });
+          pushToast({ icon: "♻️", title: "Progress reset", desc: "Starting fresh." });
         }
         close();
       },

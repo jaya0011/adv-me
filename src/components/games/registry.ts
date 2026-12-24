@@ -18,7 +18,7 @@ export type GameMeta = {
 export const GAMES: GameMeta[] = [
   {
     id: "dodge",
-    name: "Loop Dodge",
+    name: "Orbit Dodge",
     emoji: "🪐",
     tagline: "Orbit the core. Dodge the bugs.",
     howTo: "Your dot orbits the core on its own. Tap, click or press Space to reverse direction. Dodge the bugs coming out of the core and collect the commits.",

@@ -21,7 +21,7 @@ export function Process() {
   return (
     <section ref={ref} id="process" data-chapter="process" className="relative h-[340vh]">
       <div className="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden px-5 pb-14 pt-20 sm:px-8 lg:px-10">
-        <Eyebrow numeral="VI">How a project runs, on loop</Eyebrow>
+        <Eyebrow numeral="VI">How a project runs</Eyebrow>
 
         <div className="relative flex flex-col items-center text-center">
           <span aria-hidden className="absolute left-1/2 top-1/2 h-[170%] w-[min(92vw,62rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--bg)_70%,transparent),transparent)]" />

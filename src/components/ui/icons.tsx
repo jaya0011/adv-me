@@ -68,13 +68,12 @@ export const InstagramIcon = (p: P) => (
   </svg>
 );
 
-export const LoopMark = (p: P) => (
-  <svg viewBox="0 0 64 32" fill="none" aria-hidden {...p}>
-    <path
-      d="M32 16c-5-6-9-9-13-9a9 9 0 1 0 0 18c4 0 8-3 13-9s9-9 13-9a9 9 0 1 1 0 18c-4 0-8-3-13-9z"
-      stroke="currentColor"
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
+export const Monogram = (p: P) => (
+  <svg viewBox="0 0 64 64" aria-hidden {...p}>
+    <rect width="64" height="64" rx="18" fill="var(--accent)" />
+    <g fill="none" stroke="var(--on-accent)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 18h12v22a8 8 0 0 1-16 0" />
+      <path d="M31 48 42 17l11 31M35.5 37h13" />
+    </g>
   </svg>
 );

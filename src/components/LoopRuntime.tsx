@@ -58,7 +58,7 @@ function Toasts() {
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-surface-2 text-xl">{t.icon}</span>
             <span className="min-w-0">
               <span className="block text-xs text-muted">
-                {t.kind === "achievement" ? "achievement unlocked" : t.kind === "theme" ? "new theme" : "loop update"}
+                {t.kind === "achievement" ? "achievement unlocked" : t.kind === "theme" ? "new theme" : "update"}
               </span>
               <span className="block text-sm font-semibold">{t.title}</span>
               {t.desc && <span className="block text-xs text-muted">{t.desc}</span>}

@@ -1,36 +1,20 @@
-import { CommandPalette } from "@/components/CommandPalette";
-import { Hero } from "@/components/hero/Hero";
-import { Intro } from "@/components/Intro";
-import { LoopRuntime } from "@/components/LoopRuntime";
-import { Nav } from "@/components/Nav";
-import { About } from "@/components/sections/About";
-import { Arcade } from "@/components/sections/Arcade";
-import { Contact, Footer } from "@/components/sections/Contact";
-import { Process } from "@/components/sections/Process";
-import { Projects } from "@/components/sections/Projects";
-import { Services } from "@/components/sections/Services";
-import { Skills } from "@/components/sections/Skills";
-import { Stage } from "@/components/world/Stage";
+import { Contact } from "@/components/site/Contact";
+import { Header } from "@/components/site/Header";
+import { Hero } from "@/components/site/Hero";
+import { About, Services, Skills, Work } from "@/components/site/Sections";
 
 export default function Home() {
   return (
     <>
-      <Intro />
-      <LoopRuntime />
-      <Stage />
-      <Nav />
-      <CommandPalette />
-      <main className="relative z-10 overflow-x-clip">
+      <Header />
+      <main>
         <Hero />
         <About />
-        <Skills />
-        <Projects />
+        <Work />
         <Services />
-        <Process />
-        <Arcade />
-        <Contact />
+        <Skills />
       </main>
-      <Footer />
+      <Contact />
     </>
   );
 }

@@ -259,7 +259,7 @@ export default function LoopDodge({ onGameOver }: GameProps) {
         {!playing && (
           <StartOverlay
             emoji="🪐"
-            title="Loop Dodge"
+            title="Orbit Dodge"
             hint="You orbit by yourself. Tap, click or press Space to reverse. Grab the ◆ commits and dodge the bugs."
             onStart={() => {
               sfx("click");

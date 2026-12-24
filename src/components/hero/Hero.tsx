@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUpRight, Gamepad2 } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { HELLO, HELLO_STROKE } from "@/lib/pencil";
@@ -33,21 +34,34 @@ export function Hero() {
           </p>
         </div>
 
-        <motion.div style={{ scale, opacity, filter: blur }} className="relative flex flex-1 flex-col items-center justify-center px-5 text-center">
+        <motion.div style={{ scale, opacity, filter: blur }} className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 text-center lg:flex-row-reverse lg:gap-[clamp(3rem,7vw,8rem)] lg:text-left">
           <span aria-hidden className="absolute left-1/2 top-1/2 h-[70%] w-[min(92vw,70rem)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--bg)_72%,transparent),transparent)]" />
-          <svg id="hero-hello" viewBox="0 0 440 180" className="relative w-28 overflow-visible text-accent sm:w-36" fill="none" aria-hidden>
-            <path d={HELLO} stroke="currentColor" strokeWidth={HELLO_STROKE} strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <h1 aria-label={profile.name} className="poster relative mt-1 overflow-hidden whitespace-nowrap pb-[0.12em] text-[clamp(3.6rem,12.5vw,12.5rem)] tracking-[-0.055em]">
-            {Array.from(profile.name).map((ch, i) => (
-              <span key={i} aria-hidden className="rise inline-block whitespace-pre" style={{ ["--d" as string]: 120 + i * 45, ["--from" as string]: "108%" }}>
-                {ch}
-              </span>
-            ))}
-          </h1>
-          <p className="rise relative mt-3 text-[clamp(1.25rem,2.4vw,2.2rem)] tracking-[-0.02em]" style={{ ["--d" as string]: 300 }}>
-            <span className="text-fg/85">I build</span> <RoleTicker />
-          </p>
+          {/* an arch on wide screens, a round avatar on narrow ones */}
+          <div className="rise relative shrink-0" style={{ ["--d" as string]: 200 }}>
+            <span aria-hidden className="absolute inset-0 hidden translate-x-4 translate-y-4 rounded-t-full border border-accent/40 lg:block" />
+            <div className="relative h-32 w-32 overflow-hidden rounded-full border border-line bg-gradient-to-b from-[color-mix(in_oklab,var(--accent-2)_22%,var(--bg))] to-[color-mix(in_oklab,var(--accent)_34%,var(--bg))] shadow-[0_30px_60px_-30px_var(--accent)] sm:h-40 sm:w-40 lg:h-[min(56svh,34rem)] lg:w-auto lg:rounded-b-none lg:rounded-t-full lg:[aspect-ratio:3/4]">
+              <Image src="/jaya-arora-cutout.webp" alt={`Portrait of ${profile.name}`} fill preload sizes="(min-width: 1024px) 26rem, 10rem" className="object-cover object-top" />
+            </div>
+          </div>
+          <div className="relative flex flex-col items-center lg:items-start">
+            <svg id="hero-hello" viewBox="0 0 440 180" className="relative w-24 overflow-visible text-accent sm:w-36" fill="none" aria-hidden>
+              <path d={HELLO} stroke="currentColor" strokeWidth={HELLO_STROKE} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <h1 aria-label={profile.name} className="poster relative mt-1 whitespace-nowrap text-[clamp(3.2rem,12vw,6rem)] tracking-[-0.055em] lg:text-[clamp(5rem,min(10vw,19svh),11rem)]">
+              {[profile.firstName, profile.lastName].map((word, w) => (
+                <span key={word} aria-hidden className="mr-[0.22em] inline-block overflow-hidden pb-[0.12em] align-bottom last:mr-0 lg:mr-0 lg:block">
+                  {Array.from(word).map((ch, i) => (
+                    <span key={i} className="rise inline-block" style={{ ["--d" as string]: 120 + (w * profile.firstName.length + i) * 45, ["--from" as string]: "108%" }}>
+                      {ch}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </h1>
+            <p className="rise relative mt-2 text-[clamp(1.25rem,2.4vw,2.2rem)] tracking-[-0.02em]" style={{ ["--d" as string]: 300 }}>
+              <span className="text-fg/85">I build</span> <RoleTicker />
+            </p>
+          </div>
         </motion.div>
 
         <motion.div style={{ opacity: actions }} className="flex flex-col items-center gap-5 pb-16 md:pb-14">

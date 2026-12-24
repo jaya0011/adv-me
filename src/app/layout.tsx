@@ -1,45 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif, JetBrains_Mono, Silkscreen } from "next/font/google";
+import { Caveat, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
-const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], weight: "400", style: "italic" });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
-const silkscreen = Silkscreen({ variable: "--font-silkscreen", subsets: ["latin"], weight: "400", preload: false });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], style: ["normal", "italic"] });
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], style: ["normal", "italic"] });
+
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
+
+const title = "Jaya Arora · Full-Stack Developer";
+const description =
+  "Jaya Arora is a full-stack and freelance developer from Amritsar who builds web apps, mobile apps, ecommerce stores and WordPress solutions.";
 
 export const metadata: Metadata = {
-  title: "Jaya Arora · Full-Stack Developer, on loop",
-  description:
-    "Jaya Arora is a full-stack and freelance developer from Amritsar who builds web apps, mobile apps, ecommerce stores and WordPress solutions. Explore the work, then play the arcade.",
+  title,
+  description,
   keywords: ["Jaya Arora", "Full-Stack Developer", "Freelance Developer", "Next.js", "React Native", "WordPress", "Amritsar"],
   authors: [{ name: "Jaya Arora" }],
-  openGraph: {
-    title: "Jaya Arora · Full-Stack Developer, on loop",
-    description: "Web apps, mobile apps, ecommerce and WordPress, plus an arcade you'll keep coming back to.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f5f1",
+  themeColor: "#ede6da",
 };
-
-// Applies the saved theme and intro state before first paint to avoid a flash.
-const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var s=JSON.parse(localStorage.getItem('jaya-loop-v1')||'{}');if(s.theme&&s.theme!=='paper'&&(s.themePicked||s.theme!=='nebula'))d.dataset.theme=s.theme;if(sessionStorage.getItem('jaya-loop-session'))d.classList.add('intro-seen');}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="daylight"
-      suppressHydrationWarning
-      className={`${geist.variable} ${serif.variable} ${jetbrains.variable} ${silkscreen.variable} antialiased`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-      </head>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${playfair.variable} ${caveat.variable} antialiased`}>
       {/* Browser extensions (ColorZilla, Grammarly…) add attributes to body before hydration. */}
-      <body className="min-h-screen" suppressHydrationWarning>
+      <body className="min-h-screen font-sans" suppressHydrationWarning>
         {children}
       </body>
     </html>

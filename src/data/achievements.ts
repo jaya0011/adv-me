@@ -8,9 +8,9 @@ export type Achievement = {
 };
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: "hello-world", title: "Hello, World", desc: "Visited the loop for the first time.", icon: "👋", xp: 10 },
-  { id: "back-on-loop", title: "Back on Loop", desc: "Came back for a second visit.", icon: "🔁", xp: 25 },
-  { id: "infinite-loop", title: "Infinite Loop", desc: "Visited 7 times. You're basically family.", icon: "♾️", xp: 75 },
+  { id: "hello-world", title: "Hello, World", desc: "Visited for the first time.", icon: "👋", xp: 10 },
+  { id: "back-on-loop", title: "Welcome Back", desc: "Came back for a second visit.", icon: "🔁", xp: 25 },
+  { id: "infinite-loop", title: "Regular", desc: "Visited 7 times. You're basically family.", icon: "♾️", xp: 75 },
   { id: "on-a-roll", title: "On a Roll", desc: "Visited 3 days in a row.", icon: "🔥", xp: 50 },
   { id: "night-owl", title: "Night Owl", desc: "Browsed between midnight and 5 AM.", icon: "🦉", xp: 20 },
   { id: "case-reader", title: "Case Reader", desc: "Opened 3 project case files.", icon: "📂", xp: 25 },
@@ -21,7 +21,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "fast-fingers", title: "Fast Fingers", desc: "Hit 40+ WPM in Syntax Sprint.", icon: "⌨️", xp: 40 },
   { id: "skyscraper", title: "Skyscraper", desc: "Stacked 15+ floors in Deploy Stack.", icon: "🏗️", xp: 40 },
   { id: "photographic", title: "Photographic", desc: "Solved Memory Merge in 12 moves or fewer.", icon: "🧠", xp: 40 },
-  { id: "orbiter", title: "Orbiter", desc: "Survived 30 seconds in Loop Dodge.", icon: "🪐", xp: 40 },
+  { id: "orbiter", title: "Orbiter", desc: "Survived 30 seconds in Orbit Dodge.", icon: "🪐", xp: 40 },
   { id: "daily-driver", title: "Daily Driver", desc: "Completed a daily quest.", icon: "📅", xp: 30 },
   { id: "power-user", title: "Power User", desc: "Opened the command palette.", icon: "⌘", xp: 15 },
   { id: "stylist", title: "Stylist", desc: "Switched the site theme.", icon: "🎨", xp: 10 },

@@ -41,8 +41,8 @@ const QUESTS: Quest[] = [
   { game: "stack", target: 18, label: "Stack 18+ floors in Deploy Stack" },
   { game: "memory", target: 16, label: "Clear Memory Merge in ≤ 16 moves", lowerIsBetter: true },
   { game: "memory", target: 13, label: "Clear Memory Merge in ≤ 13 moves", lowerIsBetter: true },
-  { game: "dodge", target: 150, label: "Score 150+ in Loop Dodge" },
-  { game: "dodge", target: 260, label: "Score 260+ in Loop Dodge" },
+  { game: "dodge", target: 150, label: "Score 150+ in Orbit Dodge" },
+  { game: "dodge", target: 260, label: "Score 260+ in Orbit Dodge" },
 ];
 
 export function questFor(day: string): Quest {

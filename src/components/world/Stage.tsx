@@ -16,7 +16,7 @@ const CHAPTERS = [
   { id: "skills", numeral: "III", name: "The stack" },
   { id: "work", numeral: "IV", name: "The work" },
   { id: "services", numeral: "V", name: "Services" },
-  { id: "process", numeral: "VI", name: "The loop" },
+  { id: "process", numeral: "VI", name: "Process" },
   { id: "arcade", numeral: "VII", name: "Arcade" },
   { id: "contact", numeral: "VIII", name: "Contact" },
 ];

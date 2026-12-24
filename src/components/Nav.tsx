@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { THEMES } from "@/data/themes";
 import { scrollToTop } from "@/lib/scroll";
 import { openPalette, setTheme, sfx, toggleSound, unlock, useLoop } from "@/lib/store";
-import { LoopMark } from "./ui/icons";
+import { Monogram } from "./ui/icons";
 
 export const NAV_LINKS = [
   { id: "about", label: "About" },
@@ -54,8 +54,8 @@ export function Nav() {
       <header className={`fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-bg via-bg/75 to-transparent pb-3 text-fg transition-colors duration-300`}>
         <nav className="flex w-full items-center gap-2 px-3 py-3 sm:px-6">
           <button onClick={onLogo} className="group flex items-center gap-2 rounded-lg px-2 py-1.5" aria-label="Back to top">
-            <LoopMark className="h-3.5 w-7 text-accent transition-transform duration-700 group-hover:rotate-180" />
-            <span className="font-mono text-xs uppercase tracking-[0.24em]">Jaya</span>
+            <Monogram className="h-8 w-8 transition-transform duration-300 group-hover:-rotate-6" />
+            <span className="font-mono text-xs uppercase tracking-[0.24em]">Jaya Arora</span>
           </button>
 
           <ul className="mx-auto hidden items-center gap-0.5 lg:flex">

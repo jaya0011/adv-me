@@ -6,7 +6,7 @@ import { profile } from "@/data/portfolio";
 import { confetti } from "@/lib/confetti";
 import { scrollToTop } from "@/lib/scroll";
 import { pushToast, sfx, unlock, useHydrated, useLoop } from "@/lib/store";
-import { GitHubIcon, InstagramIcon, LinkedInIcon, LoopMark } from "../ui/icons";
+import { GitHubIcon, InstagramIcon, LinkedInIcon, Monogram } from "../ui/icons";
 import { Eyebrow, Reveal, RiseWords } from "../ui/Reveal";
 
 const TYPES = ["Website", "Web app", "Mobile app", "Ecommerce", "WordPress", "Something else"];
@@ -54,8 +54,8 @@ export function Contact() {
           <Eyebrow numeral="VIII">Open to freelance projects</Eyebrow>
           <h2 className="poster mt-4 text-[clamp(2.6rem,min(6.6vw,11svh),6.75rem)]">
             <RiseWords text={["Got", "an", "idea?"]} />
-            <RiseWords text={["Let's", "put", "it"]} delay={0.14} />
-            <RiseWords text={[<span key="m" className="mark">on loop.</span>]} delay={0.28} />
+            <RiseWords text={["Let's", "build", "it"]} delay={0.14} />
+            <RiseWords text={[<span key="m" className="mark">together.</span>]} delay={0.28} />
           </h2>
 
           <Reveal delay={0.2}>
@@ -127,13 +127,13 @@ export function Footer() {
     <footer id="colophon" className="relative z-10">
       <div className="mx-auto flex max-w-site flex-col items-center justify-between gap-4 px-5 pb-8 pt-4 text-sm text-muted sm:flex-row sm:px-8 lg:h-[4.75rem] lg:px-10 lg:py-0">
         <div className="flex items-center gap-3">
-          <LoopMark className="h-3.5 w-7 text-accent" />
+          <Monogram className="h-8 w-8" />
           <span>© {profile.name}. Designed &amp; built in Amritsar.</span>
         </div>
         <button onClick={scrollToTop} className="btn btn-line group">
-          <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" /> Loop again
+          <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" /> Back to top
         </button>
-        <p>{hydrated && visits > 1 ? `Loop #${visits}. See you next time.` : "See you next loop."}</p>
+        <p>{hydrated && visits > 1 ? `Visit #${visits}. Good to see you again.` : "Thanks for visiting."}</p>
       </div>
     </footer>
   );
