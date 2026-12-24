@@ -12,8 +12,8 @@ const STATS = [
 
 const TOOLS = ["Next.js", "React", "TypeScript", "Node.js", "NestJS", "PostgreSQL", "React Native", "Expo", "Tailwind CSS", "WordPress", "PHP"];
 
-/** Staggers the entrance. */
-const delay = (s: number) => ({ animationDelay: `${s}s` });
+/** Staggers the entrance, starting as the loading screen lifts. */
+const delay = (s: number) => ({ animationDelay: `${s + 2.5}s` });
 
 export function Hero() {
   return (
@@ -25,7 +25,7 @@ export function Hero() {
 
         <div className="relative mx-auto grid max-w-hero items-center gap-12 px-5 pb-12 pt-3 sm:px-8 lg:pb-6 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="relative inline-flex animate-rise items-center gap-2.5 rounded-full border border-taupe/50 bg-cream px-5 py-2.5 text-sm font-medium shadow-soft">
+            <p className="relative inline-flex animate-rise items-center gap-2.5 rounded-full border border-taupe/50 bg-cream px-5 py-2.5 text-sm font-medium shadow-soft" style={delay(0)}>
               <span aria-hidden className="relative flex h-2.5 w-2.5">
                 <span className="absolute inset-0 animate-ping rounded-full bg-tan" />
                 <span className="relative h-2.5 w-2.5 rounded-full bg-tan-deep" />

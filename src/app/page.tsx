@@ -4,11 +4,13 @@ import { Work } from "@/components/site/Work";
 import { Contact } from "@/components/site/Contact";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
+import { Loader } from "@/components/site/Loader";
 import { Skills } from "@/components/site/Skills";
 
 export default function Home() {
   return (
     <>
+      <Loader />
       <Header />
       <main>
         <Hero />
