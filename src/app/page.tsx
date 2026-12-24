@@ -1,9 +1,10 @@
 import { About } from "@/components/site/About";
+import { Services } from "@/components/site/Services";
 import { Work } from "@/components/site/Work";
 import { Contact } from "@/components/site/Contact";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Services, Skills } from "@/components/site/Sections";
+import { Skills } from "@/components/site/Sections";
 
 export default function Home() {
   return (
