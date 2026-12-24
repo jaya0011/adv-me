@@ -4,7 +4,7 @@ import { Work } from "@/components/site/Work";
 import { Contact } from "@/components/site/Contact";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
-import { Skills } from "@/components/site/Sections";
+import { Skills } from "@/components/site/Skills";
 
 export default function Home() {
   return (
