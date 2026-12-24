@@ -26,7 +26,7 @@ export function Header() {
     <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur">
       <div className="mx-auto flex max-w-hero items-center justify-between px-5 py-4 sm:px-8">
         <a href="#top" className="flex items-center gap-3 text-lg font-bold uppercase tracking-tight">
-          <Logo className="h-9 w-9" />
+          <Logo className="h-12 w-[4.6rem]" />
           {profile.name}
         </a>
         <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="cursor-pointer rounded-full border border-taupe/50 bg-cream px-5 py-2 text-sm font-semibold uppercase tracking-wide shadow-soft hover:bg-sand">
