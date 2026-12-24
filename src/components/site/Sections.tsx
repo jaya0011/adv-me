@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Reveal } from "../ui/Reveal";
-import { education, process, profile, projects, services, skillGroups } from "@/data/portfolio";
+import { process, projects, services, skillGroups } from "@/data/portfolio";
 
 function Section({ id, label, title, className = "", children }: { id: string; label: string; title: string; className?: string; children: ReactNode }) {
   return (
@@ -16,30 +16,6 @@ function Section({ id, label, title, className = "", children }: { id: string; l
         </Reveal>
       </div>
     </section>
-  );
-}
-
-export function About() {
-  return (
-    <Section id="about" label="About" title="One developer, the whole stack." className="bg-cream">
-      <div className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
-        <div className="space-y-5 text-lg leading-relaxed text-muted">
-          {profile.summary.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-        <ul className="self-start">
-          {education.map((e) => (
-            <li key={e.degree} className="border-t border-taupe py-4">
-              <p className="font-semibold">{e.degree}</p>
-              <p className="text-muted">
-                {e.school} · {e.status}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Section>
   );
 }
 
