@@ -50,6 +50,7 @@ body {
   --animate-marquee: marquee 30s linear infinite;
   --animate-breathe: breathe 12s ease-in-out infinite;
   --animate-glow: glow 14s ease-in-out infinite;
+  --animate-drift: drift 11s ease-in-out infinite;
 
   @keyframes rise {
     from {
@@ -70,6 +71,14 @@ body {
   @keyframes glow {
     50% {
       transform: translate(-8rem, 4rem) scale(1.15);
+    }
+  }
+  @keyframes drift {
+    33% {
+      transform: translate(14px, -22px) rotate(10deg);
+    }
+    66% {
+      transform: translate(-10px, -8px) rotate(-8deg);
     }
   }
   @keyframes marquee {

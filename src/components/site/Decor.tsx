@@ -1,10 +1,24 @@
+import { CodeXml, Database, Globe, PenTool, Rocket, Smartphone, Sparkles, Terminal, type LucideIcon } from "lucide-react";
+
 /* The hero's hand-drawn extras. All decorative, so hidden from screen readers. */
+
+// [icon, left, top, size in px, seconds per drift]; placed in the gaps around the text and the window
+const ICONS: [LucideIcon, string, string, number, number][] = [
+  [CodeXml, "5%", "30%", 30, 11],
+  [Smartphone, "7%", "66%", 26, 14],
+  [Sparkles, "38%", "7%", 24, 9],
+  [Globe, "47%", "24%", 28, 13],
+  [PenTool, "46%", "68%", 26, 12],
+  [Database, "54%", "87%", 24, 10],
+  [Terminal, "92%", "58%", 28, 15],
+  [Rocket, "93%", "14%", 28, 8],
+];
 
 // one wave that repeats every 1440 units, drawn twice so that sliding it by half loops without a seam
 const LINE = "M0 90C240 20 480 20 720 90S1200 160 1440 90S1920 20 2160 90S2640 160 2880 90";
 const WAVE = `${LINE}V200H0Z`;
 
-/** The moving backdrop of the hero: corner shapes that breathe, a soft glow and a slow wave. */
+/** The moving backdrop of the hero: corner shapes that breathe, a soft glow, drifting icons and a slow wave. */
 export function Waves() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -15,6 +29,11 @@ export function Waves() {
         <path fill="#f4e9da" d="M1440 0H760c80 110 260 60 380 130s140 200 300 210Z" />
       </svg>
       <span className="absolute right-[12%] top-1/4 size-[30rem] animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(217_188_154/0.45),transparent)]" />
+      {ICONS.map(([Icon, left, top, size, seconds], i) => (
+        <span key={i} className="absolute hidden animate-drift text-tan/45 lg:block" style={{ left, top, animationDuration: `${seconds}s`, animationDelay: `${-i * 1.7}s` }}>
+          <Icon size={size} strokeWidth={1.5} />
+        </span>
+      ))}
       <svg viewBox="0 0 2880 200" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-[9%] max-h-16 w-[200%] animate-marquee [animation-direction:reverse] [animation-duration:20s]">
         <path fill="#e9d7c0" d={WAVE} />
       </svg>
