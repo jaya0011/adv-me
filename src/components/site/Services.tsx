@@ -46,7 +46,7 @@ function Showcase() {
                 }}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                 onFocus={() => setActive(i)}
-                className={`relative flex size-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-left transition duration-300 sm:px-4 ${on ? "border-tan bg-sand shadow-soft" : "border-taupe/40 hover:border-tan/70"}`}
+                className={`relative flex size-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-2 text-left transition duration-300 sm:px-4 ${on ? "border-tan bg-sand shadow-soft" : "border-taupe/40 hover:border-tan/70"}`}
               >
                 <span aria-hidden className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 sm:size-10 ${on ? "bg-tan-deep text-cream" : "bg-sand text-tan-deep"}`}>
                   <Icon className="size-5" />

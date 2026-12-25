@@ -40,9 +40,9 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-50 bg-cream/90 backdrop-blur transition-transform duration-500 ease-out motion-reduce:transition-none has-[:focus-visible]:translate-y-0 ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}>
       <div className="mx-auto flex max-w-hero items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" className="flex items-center gap-3">
-          <Logo className="h-12 w-[4.6rem]" />
-          <span className="-rotate-3 border-b-2 border-tan/60 font-script text-3xl leading-tight">
+        <a href="#top" className="flex items-center gap-2 sm:gap-3">
+          <Logo className="h-10 w-[3.85rem] sm:h-12 sm:w-[4.6rem]" />
+          <span className="-rotate-3 border-b-2 border-tan/60 whitespace-nowrap font-script text-2xl leading-tight sm:text-3xl">
             {profile.name}
           </span>
         </a>
@@ -62,7 +62,7 @@ export function Header() {
             </li>
           </ul>
         </nav>
-        <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="cursor-pointer rounded-full md:hidden border border-taupe/50 bg-cream px-5 py-2 text-sm font-semibold uppercase tracking-wide shadow-soft hover:bg-sand">
+        <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="cursor-pointer shrink-0 whitespace-nowrap rounded-full md:hidden border border-taupe/50 bg-cream px-4 sm:px-5 py-2 text-sm font-semibold uppercase tracking-wide shadow-soft hover:bg-sand">
           {open ? "Close ✕" : "Menu ☰"}
         </button>
       </div>
