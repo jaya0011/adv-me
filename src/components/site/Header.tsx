@@ -31,12 +31,28 @@ export function Header() {
             {profile.name}
           </span>
         </a>
-        <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="cursor-pointer rounded-full border border-taupe/50 bg-cream px-5 py-2 text-sm font-semibold uppercase tracking-wide shadow-soft hover:bg-sand">
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-1 lg:gap-3">
+            {LINKS.slice(0, -1).map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="relative block px-3 py-2 text-base font-medium after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-tan after:transition-transform hover:text-tan-deep hover:after:scale-x-100">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+            <li className="ml-2">
+              <a href="#contact" className="block rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition-colors hover:bg-tan-deep">
+                Contact
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <button onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="cursor-pointer rounded-full md:hidden border border-taupe/50 bg-cream px-5 py-2 text-sm font-semibold uppercase tracking-wide shadow-soft hover:bg-sand">
           {open ? "Close ✕" : "Menu ☰"}
         </button>
       </div>
       {open && (
-        <nav id="menu" className="absolute inset-x-0 top-full border-y border-taupe/60 bg-cream">
+        <nav id="menu" className="absolute inset-x-0 top-full border-y border-taupe/60 bg-cream shadow-soft md:hidden">
           <ul className="mx-auto max-w-hero px-5 py-4 sm:px-8">
             {LINKS.map((l) => (
               <li key={l.href}>
