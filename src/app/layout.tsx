@@ -16,7 +16,11 @@ export const metadata: Metadata = {
   description,
   keywords: ["Jaya Arora", "Full-Stack Developer", "Freelance Developer", "Next.js", "React Native", "WordPress", "Amritsar"],
   authors: [{ name: "Jaya Arora" }],
-  openGraph: { title, description, type: "website" },
+  // share previews need full URLs; the image itself is app/opengraph-image.jpg
+  metadataBase: new URL("https://heyjaya.dev"),
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", url: "/", siteName: "Jaya Arora", locale: "en_IN" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
