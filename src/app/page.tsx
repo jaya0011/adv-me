@@ -6,10 +6,12 @@ import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Loader } from "@/components/site/Loader";
 import { Skills } from "@/components/site/Skills";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
 
 export default function Home() {
   return (
     <>
+      <SmoothScroll />
       <Loader />
       <Header />
       <main>

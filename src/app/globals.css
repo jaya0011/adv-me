@@ -22,6 +22,11 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/* Lenis does the easing itself; native smooth scrolling would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
+
 body {
   background: var(--color-sand);
   color: var(--color-ink);
