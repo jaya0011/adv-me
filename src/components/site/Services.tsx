@@ -1,6 +1,6 @@
 "use client";
 
-import { AppWindow, ArrowUpRight, Cable, Database, Layers, Newspaper, Puzzle, ShoppingBag, Smartphone, SquareSplitHorizontal, Wrench, type LucideIcon } from "lucide-react";
+import { AppWindow, ArrowUpRight, Cable, CodeXml, Database, Layers, Newspaper, PenTool, Plug, Puzzle, Rocket, Search, ShoppingBag, Smartphone, SquareSplitHorizontal, TrendingUp, Wrench, type LucideIcon } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
@@ -102,6 +102,9 @@ function Showcase() {
   );
 }
 
+// one per step in `process`, in the same order
+const stepIcons = [Search, PenTool, CodeXml, Plug, Rocket, TrendingUp];
+
 /** A path from idea to launch that fills as the page scrolls past it. */
 function Path() {
   const ref = useRef<HTMLDivElement>(null);
@@ -116,25 +119,29 @@ function Path() {
       </Reveal>
       <div className="relative mt-8">
         {/* the line runs from the first marker to the last: down on phones, across on desktop */}
-        <div aria-hidden className="absolute bottom-5 left-5 top-5 w-0.5 bg-taupe/40 lg:bottom-auto lg:right-[calc((100%-6.25rem)/6-1.25rem)] lg:h-0.5 lg:w-auto">
+        <div aria-hidden className="absolute bottom-12 left-6 top-6 w-0.5 -translate-x-1/2 bg-taupe/40 lg:bottom-auto lg:left-[calc((100%-5rem)/12)] lg:right-[calc((100%-5rem)/12)] lg:h-0.5 lg:w-auto lg:translate-x-0">
           <motion.span className="block size-full origin-top bg-tan-deep lg:hidden" style={{ scaleY: scrollYProgress }} />
           <motion.span className="hidden size-full origin-left bg-tan-deep lg:block" style={{ scaleX: scrollYProgress }} />
         </div>
-        <ol className="grid gap-6 lg:grid-cols-6 lg:gap-5">
+        <ol className="grid gap-4 lg:grid-cols-6">
           {process.map((p, i) => {
             const done = i <= reached;
+            const current = i === reached;
+            const Icon = stepIcons[i] ?? Rocket;
             return (
-              <li key={p.step} className="relative flex gap-4 lg:block">
+              <li key={p.step} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-5">
                 <motion.span
-                  className={`relative grid size-10 shrink-0 place-items-center rounded-full border-2 text-sm font-semibold transition-colors duration-300 ${done ? "border-tan-deep bg-tan-deep text-cream" : "border-taupe bg-cream text-muted"}`}
-                  animate={{ scale: i === reached ? 1.2 : 1 }}
+                  aria-hidden
+                  className={`relative grid size-12 shrink-0 place-items-center rounded-full border-2 ring-4 ring-cream transition-colors duration-300 ${done ? "border-tan-deep bg-tan-deep text-cream" : "border-taupe bg-cream text-tan-deep"}`}
+                  animate={{ scale: current ? 1.15 : 1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 15 }}
                 >
-                  {i + 1}
+                  <Icon className="size-5" />
                 </motion.span>
-                <div className={`transition-opacity duration-300 lg:mt-4 ${done ? "opacity-100" : "opacity-70"}`}>
-                  <p className="font-semibold">{p.step}</p>
-                  <p className="text-sm text-muted">{p.desc}</p>
+                <div className={`w-full flex-1 rounded-2xl border p-4 transition duration-300 lg:text-center ${current ? "border-ink bg-ink text-cream shadow-soft lg:-translate-y-1" : done ? "border-tan/50 bg-sand" : "border-taupe/40"}`}>
+                  <p className={`font-script text-xl leading-none ${current ? "text-taupe" : "text-tan-deep"}`}>Step {two(i + 1)}</p>
+                  <p className="mt-2 font-semibold">{p.step}</p>
+                  <p className={`mt-1 text-sm ${current ? "text-sand/80" : "text-muted"}`}>{p.desc}</p>
                 </div>
               </li>
             );
