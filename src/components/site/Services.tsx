@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { AppWindow, ArrowUpRight, Cable, Database, Layers, Newspaper, Puzzle, ShoppingBag, Smartphone, SquareSplitHorizontal, Wrench, type LucideIcon } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
@@ -9,6 +9,7 @@ import { process, services } from "@/data/portfolio";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const two = (n: number) => String(n).padStart(2, "0");
+const icons: Record<string, LucideIcon> = { AppWindow, Cable, Database, Layers, Newspaper, Puzzle, ShoppingBag, Smartphone, SplitSquareHorizontal: SquareSplitHorizontal, Wrench };
 
 /** Pick a service from the list; the card shows it. It steps through them by itself until touched. */
 function Showcase() {
@@ -23,17 +24,19 @@ function Showcase() {
   return (
     <div
       ref={ref}
-      className="mt-12 grid items-start gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-12"
+      className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:gap-6"
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
     >
-      <ul className="order-2 flex flex-wrap gap-2 lg:order-1 lg:block">
+      <ul className="order-2 grid grid-cols-2 gap-2 sm:gap-3 lg:order-1 lg:auto-rows-fr">
         {services.map((item, i) => {
           const on = i === active;
+          const Icon = icons[item.icon] ?? Layers;
           return (
-            <motion.li key={item.title} initial={{ opacity: 0, x: -24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.05, ease }}>
+            // an odd one out at the end takes the whole row, so the grid stays a neat block
+            <motion.li key={item.title} className="last:odd:col-span-2" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.04, ease }}>
               <button
                 type="button"
                 aria-pressed={on}
@@ -43,21 +46,20 @@ function Showcase() {
                 }}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
                 onFocus={() => setActive(i)}
-                className="group relative flex w-full cursor-pointer items-center gap-4 rounded-full border border-taupe/60 px-4 py-2 text-left lg:rounded-xl lg:border-transparent lg:py-1.5"
+                className={`relative flex size-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 text-left transition duration-300 sm:px-4 ${on ? "border-tan bg-sand shadow-soft" : "border-taupe/40 hover:border-tan/70"}`}
               >
-                {on && <motion.span layoutId="service-highlight" className="absolute inset-0 rounded-full bg-sand lg:rounded-xl" transition={{ duration: 0.45, ease }} />}
-                <span aria-hidden className={`relative hidden w-7 font-script text-2xl lg:block ${on ? "text-tan-deep" : "text-taupe"}`}>
-                  {two(i + 1)}
+                <span aria-hidden className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 sm:size-10 ${on ? "bg-tan-deep text-cream" : "bg-sand text-tan-deep"}`}>
+                  <Icon className="size-5" />
                 </span>
-                <span className={`relative text-sm font-semibold transition-all duration-300 lg:text-lg ${on ? "text-ink lg:translate-x-1" : "text-muted"}`}>{item.title}</span>
+                <span className={`min-w-0 text-sm font-semibold leading-snug sm:text-base ${on ? "text-ink" : "text-muted"}`}>{item.title}</span>
                 <span className="sr-only">: {item.desc}</span>
-                <ArrowUpRight aria-hidden className={`relative ml-auto hidden size-5 text-tan-deep transition duration-300 lg:block ${on ? "opacity-100" : "-translate-x-2 translate-y-2 opacity-0"}`} />
+                <ArrowUpRight aria-hidden className={`ml-auto hidden size-4 shrink-0 text-tan-deep transition-opacity duration-300 sm:block ${on ? "opacity-100" : "opacity-0"}`} />
                 {on && auto && (
                   // the bar is the timer: when it finishes, move to the next service
                   <motion.span
                     key={active}
                     aria-hidden
-                    className="absolute bottom-0 left-4 right-4 h-0.5 origin-left rounded-full bg-tan"
+                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-tan-deep"
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 3.5, ease: "linear" }}
@@ -70,7 +72,7 @@ function Showcase() {
         })}
       </ul>
 
-      <div className="relative order-1 min-h-[24rem] overflow-hidden rounded-3xl bg-ink text-cream shadow-soft lg:sticky lg:top-28 lg:order-2 lg:min-h-[31.5rem]">
+      <div className="relative order-1 min-h-[24rem] overflow-hidden rounded-3xl bg-ink text-cream shadow-soft lg:order-2 lg:min-h-[31.5rem]">
         {/* drafting-paper grid */}
         <div aria-hidden className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(var(--color-cream)_1px,transparent_1px),linear-gradient(90deg,var(--color-cream)_1px,transparent_1px)] [background-size:32px_32px]" />
 
@@ -147,7 +149,7 @@ export function Services() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="services" className="bg-cream">
-        <div className="mx-auto max-w-site px-5 py-20 sm:px-8 md:py-28">
+        <div className="mx-auto max-w-site px-5 pb-20 pt-10 sm:px-8">
           <Reveal>
             <p className="flex items-center gap-3 text-sm uppercase tracking-widest text-tan-deep">
               <span className="h-px w-10 bg-tan" />

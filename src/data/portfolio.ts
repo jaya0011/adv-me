@@ -108,7 +108,6 @@ export const services = [
   { title: "API development", desc: "REST APIs, plus integrations with the services you already use.", icon: "Cable" },
   { title: "Database design", desc: "Clean schemas, migrations and queries that keep up as you grow.", icon: "Database" },
   { title: "Frontend & backend", desc: "Need one side of the stack? I can take that on.", icon: "SplitSquareHorizontal" },
-  { title: "Business & portfolio sites", desc: "A clear, fast website that presents your work well.", icon: "BriefcaseBusiness" },
   { title: "Maintenance & features", desc: "Fixes, upgrades and new features for an existing product.", icon: "Wrench" },
 ];
 
