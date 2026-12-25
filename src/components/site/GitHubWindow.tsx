@@ -1,4 +1,4 @@
-import { MapPin, UserPlus } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
 import { profile } from "@/data/portfolio";
 import { GitHubIcon } from "../ui/icons";
@@ -12,8 +12,6 @@ const REPOS = [
   { name: "First Rank", lang: "TypeScript", dot: "#3178c6" },
   { name: "Global HRBook", lang: "TypeScript", dot: "#3178c6" },
   { name: "Dhawada", lang: "Next.js", dot: "#f3ece3" },
-  { name: "BroBuzz", lang: "Next.js", dot: "#f3ece3" },
-  { name: "Gessure" },
 ];
 
 /* The graph's greens. The pattern is decorative, not day-by-day data. */
@@ -25,7 +23,7 @@ const CELLS = Array.from({ length: 26 * 7 }, (_, i) => PATTERN[(i * 7 + Math.flo
 export function GitHubWindow() {
   return (
     <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} on GitHub: ${handle}`} className="group block [perspective:1600px]">
-      <div className="rounded-3xl bg-gradient-to-br from-[#ead8bf] to-[#c8a982] p-1.5 shadow-[0_40px_60px_-25px_rgba(74,48,32,0.55)] transition-transform duration-500 group-hover:[transform:none] lg:[transform:rotateY(-9deg)_rotate(-1deg)]">
+      <div className="rounded-3xl bg-gradient-to-br from-[#ead8bf] to-[#c8a982] p-1.5 shadow-[0_40px_60px_-25px_rgba(74,48,32,0.55)] transition-transform duration-500 group-hover:[transform:none] lg:[transform:rotateY(-5deg)]">
         <div aria-hidden className="@container overflow-hidden rounded-[1.2rem] bg-[#221b16] text-[#f3ece3]">
           <div className="flex items-center gap-[1.2cqw] border-b border-[#453930] px-[2.8cqw] py-[1.8cqw] text-[2.3cqw] text-[#d8ccbe]">
             {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
@@ -47,11 +45,6 @@ export function GitHubWindow() {
               </div>
               <p className="mt-[2.5cqw] text-[3.8cqw] font-semibold leading-tight">{profile.name}</p>
               <p className="text-[2.7cqw] text-[#c4b6a6]">{handle} · she/her</p>
-              <p className="mt-[2cqw] flex items-center justify-center gap-[1cqw] rounded-lg bg-[#e3caa5] py-[1.1cqw] text-[2.4cqw] font-semibold text-[#2b2019]">
-                <UserPlus className="h-[2.8cqw] w-[2.8cqw]" />
-                Follow
-              </p>
-              <p className="mt-[2cqw] text-[2.15cqw] leading-relaxed text-[#e6dbcd]">Full-stack developer and BCA graduate, currently pursuing an MSc in Computer Science. I build reliable web and mobile apps.</p>
               <p className="mt-[2cqw] flex items-center gap-[0.8cqw] text-[2.1cqw] text-[#c4b6a6]">
                 <MapPin className="h-[2.4cqw] w-[2.4cqw]" />
                 Amritsar, Punjab
@@ -65,12 +58,8 @@ export function GitHubWindow() {
                   <li key={r.name} className="rounded-lg border border-[#4a3d33] px-[1.7cqw] py-[1cqw]">
                     <p className="truncate text-[2.4cqw] font-semibold text-[#58a6ff]">{r.name}</p>
                     <p className="mt-[0.4cqw] flex h-[2.6cqw] items-center gap-[1cqw] text-[1.9cqw] text-[#c4b6a6]">
-                      {r.lang && (
-                        <>
-                          <span className="h-[1.6cqw] w-[1.6cqw] rounded-full" style={{ background: r.dot }} />
-                          {r.lang}
-                        </>
-                      )}
+                      <span className="h-[1.6cqw] w-[1.6cqw] rounded-full" style={{ background: r.dot }} />
+                      {r.lang}
                     </p>
                   </li>
                 ))}
