@@ -25,14 +25,25 @@ export function Hero() {
 
         <div className="relative mx-auto grid max-w-hero items-center gap-12 px-5 pb-12 pt-3 sm:px-8 lg:pb-6 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="relative inline-flex animate-rise items-center gap-2.5 rounded-full border border-taupe/50 bg-cream px-5 py-2.5 text-sm font-medium shadow-soft" style={delay(0)}>
-              <span aria-hidden className="relative flex h-2.5 w-2.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-tan" />
-                <span className="relative h-2.5 w-2.5 rounded-full bg-tan-deep" />
-              </span>
-              Available for freelance work
-              <Sparks className="absolute -right-8 -top-4 h-7 w-7 text-tan-deep" />
-            </p>
+            <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+              <p className="relative inline-flex animate-rise items-center gap-2.5 rounded-full border border-taupe/50 bg-cream px-5 py-2.5 text-sm font-medium shadow-soft" style={delay(0)}>
+                <span aria-hidden className="relative flex h-2.5 w-2.5">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-tan" />
+                  <span className="relative h-2.5 w-2.5 rounded-full bg-tan-deep" />
+                </span>
+                Available for freelance work
+                <Sparks className="absolute -right-8 -top-4 h-7 w-7 text-tan-deep" />
+              </p>
+              <a
+                href="https://zlaark.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex animate-rise items-center gap-2 rounded-full border border-taupe/50 bg-cream px-5 py-2.5 text-sm font-medium shadow-soft transition-colors hover:bg-sand"
+                style={delay(0.05)}
+              >
+                Also working with <span className="font-semibold text-tan-deep">Zlaark ↗</span>
+              </a>
+            </div>
             <p className="mt-4 animate-rise text-lg text-tan-deep" style={delay(0.1)}>
               Hi, I&rsquo;m {profile.name} · {profile.title}
             </p>

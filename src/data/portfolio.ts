@@ -13,6 +13,7 @@ export const profile = {
   summary: [
     "I'm Jaya, a full-stack developer from Amritsar, Punjab. I completed my Bachelor of Computer Applications and I'm now pursuing an MSc in Computer Science at Guru Nanak Dev University.",
     "As a freelance developer I build websites, web apps, Android and iOS apps, and custom digital tools for businesses: custom-coded sites, WordPress builds, ecommerce platforms and custom PHP plugins.",
+    "I also work with Zlaark, a product studio in Amritsar, as a backend developer. The studio designs and builds web apps, mobile apps and SaaS products.",
     "I work across the whole stack: frontend, backend, API integrations, databases and responsive UI. I like taking a rough idea, working through the technical problems, and turning it into a product people actually use.",
   ],
   goal: "I want to build reliable, user-friendly, scalable applications that help businesses build and grow their presence online.",
