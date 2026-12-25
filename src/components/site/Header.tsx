@@ -14,6 +14,21 @@ const LINKS = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  // slide away when scrolling down, come back as soon as the visitor scrolls up
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      // ignore tiny movements, so the header doesn't flicker
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -23,7 +38,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur">
+    <header className={`sticky top-0 z-50 bg-cream/90 backdrop-blur transition-transform duration-500 ease-out motion-reduce:transition-none has-[:focus-visible]:translate-y-0 ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}>
       <div className="mx-auto flex max-w-hero items-center justify-between px-5 py-4 sm:px-8">
         <a href="#top" className="flex items-center gap-3">
           <Logo className="h-12 w-[4.6rem]" />
