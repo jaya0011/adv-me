@@ -55,15 +55,15 @@ export function Hero() {
             <p className="mt-6 max-w-lg animate-rise text-lg leading-relaxed text-muted" style={delay(0.5)}>
               I help turn business ideas into reality with thoughtfully designed websites, web applications, and mobile experiences.
             </p>
-            <div className="mt-8 flex animate-rise flex-wrap items-center gap-3" style={delay(0.65)}>
-              <a href="#work" className="group flex items-center gap-3 rounded-full border-2 border-[#3d2b1f] bg-[#3d2b1f] py-1.5 pl-6 pr-1.5 font-medium text-cream shadow-soft transition hover:-translate-y-0.5">
+            <div className="mt-8 flex animate-rise items-center gap-2 whitespace-nowrap sm:gap-3" style={delay(0.65)}>
+              <a href="#work" className="group flex h-12 items-center justify-center gap-2 rounded-full border-2 border-[#3d2b1f] bg-[#3d2b1f] pl-3.5 pr-1 text-[0.8rem] font-medium max-[389px]:flex-1 max-[389px]:px-2.5 sm:h-14 sm:gap-3 sm:pl-6 sm:pr-1.5 sm:text-base text-cream shadow-soft transition hover:-translate-y-0.5">
                 Explore projects
-                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-cream text-[#3d2b1f]">
+                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-cream text-[#3d2b1f] max-[389px]:hidden sm:size-10">
                   <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" />
                 </span>
               </a>
-              <a href="#contact" className="group flex items-center gap-3 rounded-full border-2 border-tan bg-[#fffdf9] py-1.5 pl-1.5 pr-6 font-medium shadow-soft transition hover:-translate-y-0.5 hover:bg-sand">
-                <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-[#f1e4d3] text-tan-deep">
+              <a href="#contact" className="group flex h-12 items-center justify-center gap-2 rounded-full border-2 border-tan bg-[#fffdf9] pl-1 pr-3 text-[0.8rem] font-medium max-[389px]:flex-1 max-[389px]:px-2.5 sm:h-14 sm:gap-3 sm:pl-1.5 sm:pr-6 sm:text-base shadow-soft transition hover:-translate-y-0.5 hover:bg-sand">
+                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-[#f1e4d3] text-tan-deep max-[389px]:hidden sm:size-10">
                   <Handshake className="h-5 w-5 transition-transform group-hover:scale-110" strokeWidth={1.75} />
                 </span>
                 Let&rsquo;s work together
