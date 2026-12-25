@@ -28,6 +28,30 @@ body {
   overflow-x: clip;
 }
 
+/* ---------- scrollbar ---------- */
+/* Chrome ignores these rules once scrollbar-width or scrollbar-color is set,
+   so the standard properties are only for browsers without them (Firefox). */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-tan);
+  border: 3px solid var(--color-sand);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-tan-deep);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-tan) var(--color-sand);
+  }
+}
+
 ::selection {
   background: var(--color-taupe);
 }

@@ -5,6 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal, RiseWords } from "../ui/Reveal";
+import { Logo } from "./Logo";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const TYPES = ["Website", "Web app", "Mobile app", "Online store", "Something else"];
@@ -168,12 +169,50 @@ export function Contact() {
           </Reveal>
         </div>
 
-        <div className="mx-auto flex max-w-site items-center justify-between border-t border-taupe/30 px-5 py-6 text-sm text-taupe sm:px-8">
-          <p>© {profile.name}</p>
-          <a href="#top" className="group flex items-center gap-2 hover:text-cream">
-            Back to top
-            <ArrowUp className="size-4 transition-transform group-hover:-translate-y-1" />
-          </a>
+        <div className="mx-auto max-w-site border-t border-taupe/30 px-5 sm:px-8">
+          <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <a href="#top" className="inline-flex items-center gap-3">
+                <Logo className="h-12 w-[4.6rem] [&_g]:stroke-cream [&>path]:fill-cream" />
+                <span className="font-script text-3xl">{profile.name}</span>
+              </a>
+              <p className="mt-4 max-w-xs text-sm text-taupe">{profile.title} from Amritsar, building websites, web apps and mobile apps.</p>
+            </div>
+
+            <nav aria-label="Footer">
+              <p className="text-sm font-semibold uppercase tracking-widest">Explore</p>
+              <ul className="mt-4 space-y-2.5 text-taupe">
+                {["About", "Work", "Services", "Skills", "Contact"].map((label) => (
+                  <li key={label}>
+                    <a href={`#${label.toLowerCase()}`} className="transition-colors hover:text-cream">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest">Connect</p>
+              <ul className="mt-4 space-y-2.5 text-taupe">
+                {[...socials, { label: "Email", href: `mailto:${profile.email}` }].map((l) => (
+                  <li key={l.label}>
+                    <a href={l.href} {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })} className="transition-colors hover:text-cream">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 border-t border-taupe/30 py-6 text-sm text-taupe">
+            <p>© {profile.name}. All rights reserved.</p>
+            <a href="#top" className="group flex shrink-0 items-center gap-2 hover:text-cream">
+              Back to top
+              <ArrowUp className="size-4 transition-transform group-hover:-translate-y-1" />
+            </a>
+          </div>
         </div>
       </footer>
     </MotionConfig>
