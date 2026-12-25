@@ -206,7 +206,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4 border-t border-taupe/30 py-6 text-sm text-taupe">
+          <div className="flex items-center justify-between gap-4 border-t border-taupe/30 py-6 text-sm text-taupe max-md:pb-28">
             <p>© {profile.name}. All rights reserved.</p>
             <a href="#top" className="group flex shrink-0 items-center gap-2 hover:text-cream">
               Back to top
