@@ -220,41 +220,46 @@ function Showcase() {
         </span>
       </h2>
 
-      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1.25rem,4.5svh,4rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
+      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1rem,3svh,3rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
         <LaptopScene view={view} />
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
-          {services.map((item, i) => {
-            const Icon = cardIcons[i] ?? CodeXml;
-            return (
-              <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
-                <a
-                  href="#contact"
-                  onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
-                  onFocus={() => hold(i)}
-                  className="group flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(11.5rem,calc(50svh-11.6rem),13.5rem)] lg:min-h-0"
-                >
-                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[46%_54%_42%_58%/55%_48%_52%_45%] bg-[#f3e2d1] text-espresso">
-                    <Icon className="size-5" />
-                  </span>
-                  <h3 className="mt-2 flex items-center gap-2 font-bold leading-snug text-espresso">
-                    <span className="min-w-0 flex-1">{item.title}</span>
-                    <ArrowRight aria-hidden className="size-4 shrink-0 text-taupe transition duration-300 group-hover:translate-x-1" />
-                  </h3>
-                  <p className="mt-1 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
-                  {/* one row of tags; any that don't fit are hidden */}
-                  <ul className="mt-auto flex h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
-                    {item.tags.map((tag) => (
-                      <li key={tag} className="rounded-full border border-taupe/40 px-2 text-[0.7rem] font-medium leading-5 text-tan-deep">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </a>
-              </motion.li>
-            );
-          })}
-        </ul>
+        <div>
+          <p className="mb-4 text-base text-muted lg:mb-[clamp(0.6rem,1.8svh,1.25rem)]">
+            From ideas to innovation — explore our key services designed to help you grow.
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+            {services.map((item, i) => {
+              const Icon = cardIcons[i] ?? CodeXml;
+              return (
+                <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
+                  <a
+                    href="#contact"
+                    onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
+                    onFocus={() => hold(i)}
+                    className="group flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(11.5rem,calc(50svh-11.6rem),13.5rem)] lg:min-h-0"
+                  >
+                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[46%_54%_42%_58%/55%_48%_52%_45%] bg-[#f3e2d1] text-espresso">
+                      <Icon className="size-5" />
+                    </span>
+                    <h3 className="mt-2 flex items-center gap-2 font-bold leading-snug text-espresso">
+                      <span className="min-w-0 flex-1">{item.title}</span>
+                      <ArrowRight aria-hidden className="size-4 shrink-0 text-taupe transition duration-300 group-hover:translate-x-1" />
+                    </h3>
+                    <p className="mt-1 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
+                    {/* one row of tags; any that don't fit are hidden */}
+                    <ul className="mt-auto flex h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
+                      {item.tags.map((tag) => (
+                        <li key={tag} className="rounded-full border border-taupe/40 px-2 text-[0.7rem] font-medium leading-5 text-tan-deep">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </a>
+                </motion.li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
 
       <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.25rem,4.5svh,3.5rem)]">
