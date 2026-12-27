@@ -87,10 +87,10 @@ export function Hero() {
       </div>
 
       {/* a slow ticker of the tools; the list is doubled so it loops without a gap */}
-      <div className="overflow-hidden bg-ink py-4 text-cream">
+      <div className="overflow-hidden bg-ink py-2 text-cream sm:py-4">
         <ul className="flex w-max animate-marquee">
           {[...TOOLS, ...TOOLS].map((t, i) => (
-            <li key={i} aria-hidden={i >= TOOLS.length} className="flex items-center gap-8 pr-8 text-lg">
+            <li key={i} aria-hidden={i >= TOOLS.length} className="flex items-center gap-4 pr-4 text-[0.8rem] sm:gap-8 sm:pr-8 sm:text-lg">
               {t}
               <span aria-hidden className="text-tan">
                 ✦
