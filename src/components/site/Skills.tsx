@@ -36,9 +36,9 @@ function Keyboard() {
   const current = keys[active];
 
   return (
-    <div ref={ref} className="mt-10 rounded-3xl bg-ink p-3 shadow-soft sm:p-5">
+    <div ref={ref} className="mt-6 rounded-3xl bg-ink p-2.5 shadow-soft sm:mt-10 sm:p-5">
       {/* the little screen above the keys */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cream/10 bg-black/30 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-cream/10 bg-black/30 px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
         <p className="min-w-0 font-mono text-sm text-taupe sm:text-base" aria-hidden>
           <span className="text-tan">~/{current.group}</span> ❯{" "}
           <span key={current.skill} className="text-cream">
@@ -50,7 +50,7 @@ function Keyboard() {
           </span>
           <span className="ml-1 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-tan" />
         </p>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="-mx-1 flex w-[calc(100%+0.5rem)] gap-1 overflow-x-auto px-1 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:gap-1.5 sm:overflow-visible sm:px-0">
           {[{ id: null, label: "All" }, ...skillGroups].map((g) => {
             const on = filter === g.id;
             return (
@@ -62,7 +62,7 @@ function Keyboard() {
                   setFilter(g.id);
                   setActive(Math.max(0, keys.findIndex((k) => k.group === g.id)));
                 }}
-                className="relative cursor-pointer rounded-full px-3 py-1 text-xs font-semibold"
+                className="relative shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold"
               >
                 {on && <motion.span layoutId="skill-filter" className="absolute inset-0 rounded-full bg-cream" transition={{ duration: 0.45, ease }} />}
                 <span className={`relative transition-colors ${on ? "text-ink" : "text-taupe hover:text-cream"}`}>{g.label}</span>
@@ -72,14 +72,14 @@ function Keyboard() {
         </div>
       </div>
 
-      <dl className="mt-5 space-y-4 lg:mt-4 lg:space-y-2.5">
+      <dl className="mt-3 space-y-2.5 sm:mt-5 sm:space-y-4 lg:mt-4 lg:space-y-2.5">
         {skillGroups.map((g, row) => {
           const dim = filter !== null && filter !== g.id;
           return (
-            <div key={g.id} className={`grid gap-2 transition-opacity duration-500 lg:grid-cols-[9rem_1fr] lg:items-center ${dim ? "opacity-25" : ""}`}>
-              <dt className="whitespace-nowrap font-script text-2xl leading-none text-taupe lg:text-xl">{g.label}</dt>
+            <div key={g.id} className={`grid gap-1.5 transition-opacity sm:gap-2 duration-500 lg:grid-cols-[9rem_1fr] lg:items-center ${dim ? "opacity-25" : ""}`}>
+              <dt className="whitespace-nowrap font-script text-lg leading-none text-taupe sm:text-2xl lg:text-xl">{g.label}</dt>
               <dd>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-x-1.5 gap-y-2 sm:gap-2">
                   {g.skills.map((skill, i) => {
                     const index = keys.findIndex((k) => k.group === g.id && k.skill === skill);
                     const down = index === active;
@@ -102,8 +102,8 @@ function Keyboard() {
                             setHeld(true);
                             setActive(index);
                           }}
-                          className={`w-full cursor-pointer whitespace-nowrap rounded-xl px-3.5 py-2 text-sm lg:py-1.5 font-semibold transition-all duration-150 ${
-                            down ? "translate-y-1 bg-tan-deep text-cream shadow-[0_1px_0_0_#4a3524]" : "bg-cream text-ink shadow-[0_5px_0_0_var(--color-taupe)]"
+                          className={`w-full cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold sm:rounded-xl sm:px-3.5 sm:py-2 sm:text-sm lg:py-1.5 transition-all duration-150 ${
+                            down ? "translate-y-0.5 bg-tan-deep text-cream shadow-[0_1px_0_0_#4a3524] sm:translate-y-1" : "bg-cream text-ink shadow-[0_3px_0_0_var(--color-taupe)] sm:shadow-[0_5px_0_0_var(--color-taupe)]"
                           }`}
                         >
                           {skill}
@@ -119,7 +119,7 @@ function Keyboard() {
       </dl>
 
       {/* the space bar */}
-      <a href="#contact" className="mx-auto mt-5 block max-w-md rounded-xl bg-tan py-2 text-center text-sm font-semibold text-white shadow-[0_5px_0_0_var(--color-tan-deep)] transition-all hover:translate-y-1 hover:shadow-[0_1px_0_0_var(--color-tan-deep)]">
+      <a href="#contact" className="mx-auto mt-4 block max-w-md sm:mt-5 rounded-xl bg-tan py-2 text-center text-sm font-semibold text-white shadow-[0_5px_0_0_var(--color-tan-deep)] transition-all hover:translate-y-1 hover:shadow-[0_1px_0_0_var(--color-tan-deep)]">
         Let&apos;s build something ↵
       </a>
     </div>
