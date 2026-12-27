@@ -132,14 +132,15 @@ export function About() {
             <div>
               <StackScene />
               <Reveal>
-                <dl className="mx-auto mt-6 grid max-w-xl grid-cols-3 divide-x divide-taupe/40 rounded-2xl border border-taupe/30 bg-[#fffaf5]/90 py-3 shadow-soft">
+                <dl className="mx-auto mt-6 grid max-w-md grid-cols-3 sm:max-w-xl sm:grid-cols-[repeat(3,auto)] divide-x divide-taupe/40 rounded-2xl border border-taupe/30 bg-[#fdf8f2]/90 py-3 shadow-soft">
                   {stats.map(({ value, label, Icon }) => (
-                    <div key={label} className="flex items-center justify-center gap-3 px-2 max-sm:flex-col max-sm:gap-1 max-sm:text-center">
-                      <Icon aria-hidden className="size-6 shrink-0" strokeWidth={1.5} />
-                      <div>
-                        <dt className="text-lg font-bold leading-tight">{value}</dt>
-                        <dd className="text-xs text-muted">{label}</dd>
-                      </div>
+                    // phone: icon and number side by side, label underneath; wider: icon beside both
+                    <div key={label} className="grid grid-cols-[auto_auto] content-center items-center justify-center gap-x-1.5 px-1 sm:gap-x-2 sm:px-2 xl:gap-x-3">
+                      <span aria-hidden className="grid size-8 place-items-center rounded-full bg-[#f1e4d3] max-sm:size-7 sm:row-span-2 sm:size-10">
+                        <Icon className="size-3.5 sm:size-5" />
+                      </span>
+                      <dt className="text-[0.95rem] font-bold leading-tight sm:self-end sm:text-xl">{value}</dt>
+                      <dd className="whitespace-nowrap text-[0.65rem] leading-tight text-muted max-sm:col-span-2 max-sm:mt-1 max-sm:text-center sm:self-start sm:text-xs">{label}</dd>
                     </div>
                   ))}
                 </dl>
