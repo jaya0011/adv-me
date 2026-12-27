@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Mr_Dafoe, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], style: ["normal", "italic"] });
 const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], style: ["normal", "italic"] });
 
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"] });
+
+const dafoe = Mr_Dafoe({ variable: "--font-dafoe", subsets: ["latin"], weight: "400" });
 
 const title = "Jaya Arora · Full-Stack Developer";
 const description =
@@ -29,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${playfair.variable} ${caveat.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} ${playfair.variable} ${caveat.variable} ${dafoe.variable} antialiased`}>
       {/* Browser extensions (ColorZilla, Grammarly…) add attributes to body before hydration. */}
       <body className="min-h-screen font-sans" suppressHydrationWarning>
         {children}

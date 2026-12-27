@@ -22,14 +22,13 @@ const CELLS = Array.from({ length: 26 * 7 }, (_, i) => PATTERN[(i * 7 + Math.flo
 /** A browser window showing the GitHub profile; the whole thing links to it. */
 export function GitHubWindow() {
   return (
-    <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} on GitHub: ${handle}`} className="group block [perspective:1600px]">
-      <div className="rounded-3xl bg-gradient-to-br from-[#ead8bf] to-[#c8a982] p-1.5 shadow-[0_40px_60px_-25px_rgba(74,48,32,0.55)] transition-transform duration-500 group-hover:[transform:none] lg:[transform:rotateY(-5deg)]">
-        <div aria-hidden className="@container overflow-hidden rounded-[1.2rem] bg-[#221b16] text-[#f3ece3]">
-          <div className="flex items-center gap-[1.2cqw] border-b border-[#453930] px-[2.8cqw] py-[1.8cqw] text-[2.3cqw] text-[#d8ccbe]">
+    <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} on GitHub: ${handle}`} className="block">
+      <div aria-hidden className="@container overflow-hidden rounded-[1.1rem] border-[3px] border-[#e2c9a8] bg-[#1c1917] text-[#f3ece3] shadow-[0_40px_60px_-25px_rgba(60,38,24,0.6)]">
+          <div className="flex items-center gap-[1.2cqw] border-b border-[#3a332e] px-[2.8cqw] py-[1.8cqw] text-[2.3cqw] text-[#d8ccbe]">
             {["#ff5f57", "#febc2e", "#28c840"].map((c) => (
               <span key={c} className="h-[1.9cqw] w-[1.9cqw] rounded-full" style={{ background: c }} />
             ))}
-            <span className="ml-[2.5cqw] flex flex-1 items-center gap-[1.6cqw] rounded-lg bg-[#362c25] px-[2cqw] py-[0.9cqw]">
+            <span className="ml-[2.5cqw] flex flex-1 items-center gap-[1.6cqw] rounded-lg bg-[#2c2724] px-[2cqw] py-[0.9cqw]">
               <GitHubIcon className="h-[3cqw] w-[3cqw]" />
               github.com/{handle}
             </span>
@@ -41,7 +40,7 @@ export function GitHubWindow() {
                 <div className="relative aspect-square overflow-hidden rounded-full border-[0.6cqw] border-[#f3ece3] bg-[#e8dccb]">
                   <Image src="/jaya-arora-cutout.webp" alt="" fill preload sizes="12rem" className="object-cover object-top" />
                 </div>
-                <span className="absolute bottom-[1.5cqw] right-[1.5cqw] h-[3.6cqw] w-[3.6cqw] rounded-full border-[0.5cqw] border-[#221b16] bg-[#39b54a]" />
+                <span className="absolute bottom-[1.5cqw] right-[1.5cqw] h-[3.6cqw] w-[3.6cqw] rounded-full border-[0.5cqw] border-[#1c1917] bg-[#39b54a]" />
               </div>
               <p className="mt-[2.5cqw] text-[3.8cqw] font-semibold leading-tight">{profile.name}</p>
               <p className="text-[2.7cqw] text-[#c4b6a6]">{handle} · she/her</p>
@@ -55,7 +54,7 @@ export function GitHubWindow() {
               <p className="text-[2.6cqw] font-medium">Popular repositories</p>
               <ul className="mt-[1.6cqw] grid grid-cols-2 gap-[1.4cqw]">
                 {REPOS.map((r) => (
-                  <li key={r.name} className="rounded-lg border border-[#4a3d33] px-[1.7cqw] py-[1cqw]">
+                  <li key={r.name} className="rounded-lg border border-[#433b35] px-[1.7cqw] py-[1cqw]">
                     <p className="truncate text-[2.4cqw] font-semibold text-[#58a6ff]">{r.name}</p>
                     <p className="mt-[0.4cqw] flex h-[2.6cqw] items-center gap-[1cqw] text-[1.9cqw] text-[#c4b6a6]">
                       <span className="h-[1.6cqw] w-[1.6cqw] rounded-full" style={{ background: r.dot }} />
@@ -65,7 +64,7 @@ export function GitHubWindow() {
                 ))}
               </ul>
               <p className="mt-[2.5cqw] text-[3cqw] font-medium">{CONTRIBUTIONS} contributions in the last year</p>
-              <div className="mt-[1.4cqw] rounded-lg border border-[#4a3d33] p-[1.4cqw]">
+              <div className="mt-[1.4cqw] rounded-lg border border-[#433b35] p-[1.4cqw]">
                 <div className="grid grid-flow-col grid-rows-7 gap-[0.5cqw]">
                   {CELLS.map((level, i) => (
                     <span key={i} className="aspect-square rounded-[1px]" style={{ background: GREENS[level] }} />
@@ -74,7 +73,6 @@ export function GitHubWindow() {
               </div>
             </div>
           </div>
-        </div>
       </div>
     </a>
   );

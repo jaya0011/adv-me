@@ -1,25 +1,18 @@
 "use client";
 
-import { CodeXml, FolderOpen, House, Layers, Mail, UserRound } from "lucide-react";
+import { BriefcaseBusiness, CodeXml, House, LayoutGrid, Mail, UserRound } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Logo } from "./Logo";
 
-const LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#work", label: "Work" },
-  { href: "#services", label: "Services" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
-];
-
-// the bar at the bottom of phone screens
+// the desktop menu, and the bar at the bottom of phone screens
 const TABS = [
   { href: "#top", label: "Home", Icon: House },
   { href: "#about", label: "About", Icon: UserRound },
-  { href: "#work", label: "Work", Icon: FolderOpen },
-  { href: "#services", label: "Services", Icon: Layers },
+  { href: "#work", label: "Work", Icon: BriefcaseBusiness },
+  { href: "#services", label: "Services", Icon: LayoutGrid },
   { href: "#skills", label: "Skills", Icon: CodeXml },
   { href: "#contact", label: "Contact", Icon: Mail },
 ];
@@ -47,30 +40,33 @@ export function Header() {
 
   return (
     <>
-    <header className={`sticky top-0 z-50 bg-cream/90 backdrop-blur transition-transform duration-500 ease-out motion-reduce:transition-none has-[:focus-visible]:translate-y-0 ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
-      <div className="mx-auto flex max-w-hero items-center justify-between px-5 py-4 sm:px-8">
-        <a href="#top" className="flex items-center gap-2 sm:gap-3">
-          <Logo className="h-10 w-[3.85rem] sm:h-12 sm:w-[4.6rem]" />
-          <span className="-rotate-3 border-b-2 border-tan/60 whitespace-nowrap font-script text-2xl leading-tight sm:text-3xl">
-            {profile.name}
-          </span>
-        </a>
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1 lg:gap-3">
-            {LINKS.slice(0, -1).map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="relative block px-3 py-2 text-base font-medium after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-tan after:transition-transform hover:text-tan-deep hover:after:scale-x-100">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-            <li className="ml-2">
-              <a href="#contact" className="block rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition-colors hover:bg-tan-deep">
-                Contact
-              </a>
-            </li>
-          </ul>
-        </nav>
+    <header className={`sticky top-0 z-50 bg-[#fbf3ea]/90 backdrop-blur transition-transform duration-500 ease-out motion-reduce:transition-none has-[:focus-visible]:translate-y-0 ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
+      <div className="mx-auto max-w-hero px-5 py-3 sm:px-8 lg:px-12">
+        <div className="relative flex items-center gap-6 lg:gap-10">
+          {/* the rule starts under her name: past the logo (4.2rem), the divider and the two gaps */}
+          <span aria-hidden className="absolute bottom-0 left-[calc(6.2rem+1px)] right-0 hidden h-px bg-taupe/50 md:block" />
+          <a href="#top" className="flex shrink-0 items-center gap-3 sm:gap-4">
+            <Logo className="h-10 w-[3.85rem] sm:h-11 sm:w-[4.2rem]" />
+            <span aria-hidden className="h-10 w-px bg-ink/30" />
+            {/* her handwritten name, taken from the design mockup */}
+            <Image src="/hero/name.webp" alt={profile.name} width={480} height={148} unoptimized loading="eager" className="h-8 w-auto sm:h-9" />
+          </a>
+          <nav aria-label="Main" className="hidden flex-1 py-2 md:block">
+            <ul className="flex items-center justify-end gap-1 xl:gap-4">
+              {TABS.map(({ href, label, Icon }) => {
+                const on = active === href;
+                return (
+                  <li key={href}>
+                    <a href={href} aria-current={on ? "location" : undefined} className={`flex items-center gap-2 rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-4 ${on ? "bg-espresso text-cream shadow-soft" : "hover:bg-[#f1e4d3]"}`}>
+                      <Icon aria-hidden className="hidden size-4 lg:block" />
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
 

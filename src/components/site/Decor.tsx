@@ -1,56 +1,26 @@
-import { CodeXml, Database, Globe, PenTool, Rocket, Smartphone, Sparkles, Terminal, type LucideIcon } from "lucide-react";
+/* The hero's backdrop. All decorative, so hidden from screen readers. */
 
-/* The hero's hand-drawn extras. All decorative, so hidden from screen readers. */
-
-// [icon, left, top, size in px, seconds per drift]; placed in the gaps around the text and the window
-const ICONS: [LucideIcon, string, string, number, number][] = [
-  [CodeXml, "5%", "30%", 30, 11],
-  [Smartphone, "7%", "66%", 26, 14],
-  [Sparkles, "38%", "7%", 24, 9],
-  [Globe, "47%", "24%", 28, 13],
-  [PenTool, "46%", "68%", 26, 12],
-  [Database, "54%", "87%", 24, 10],
-  [Terminal, "92%", "58%", 28, 15],
-  [Rocket, "93%", "14%", 28, 8],
-];
-
-// one wave that repeats every 1440 units, drawn twice so that sliding it by half loops without a seam
-const LINE = "M0 90C240 20 480 20 720 90S1200 160 1440 90S1920 20 2160 90S2640 160 2880 90";
-const WAVE = `${LINE}V200H0Z`;
-
-/** The moving backdrop of the hero: corner shapes that breathe, a soft glow, drifting icons and a slow wave. */
-export function Waves() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <svg viewBox="0 0 250 160" preserveAspectRatio="none" className="absolute left-0 top-0 h-[23%] max-h-40 w-[17%] origin-top-left animate-breathe">
-        <path fill="#f1e4d3" d="M0 0h250C210 90 110 150 0 160Z" />
-      </svg>
-      <svg viewBox="760 0 680 340" preserveAspectRatio="none" className="absolute right-0 top-0 h-[48%] max-h-32 w-[47%] lg:max-h-none origin-top-right animate-breathe [animation-delay:-6s]">
-        <path fill="#f4e9da" d="M1440 0H760c80 110 260 60 380 130s140 200 300 210Z" />
-      </svg>
-      <span className="absolute right-[12%] top-1/4 size-[30rem] animate-glow rounded-full bg-[radial-gradient(closest-side,rgb(217_188_154/0.45),transparent)]" />
-      {ICONS.map(([Icon, left, top, size, seconds], i) => (
-        <span key={i} className="absolute hidden animate-drift text-tan/45 lg:block" style={{ left, top, animationDuration: `${seconds}s`, animationDelay: `${-i * 1.7}s` }}>
-          <Icon size={size} strokeWidth={1.5} />
-        </span>
-      ))}
-      <svg viewBox="0 0 2880 200" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-[9%] max-h-16 w-[200%] animate-marquee [animation-direction:reverse] [animation-duration:20s]">
-        <path fill="#e9d7c0" d={WAVE} />
-      </svg>
-    </div>
-  );
+/** A small square of dots. */
+function Dots({ className }: { className: string }) {
+  return <span className={`absolute size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.35)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] ${className}`} />;
 }
 
-/** A mug of coffee with steam. */
-export function Mug({ className }: { className?: string }) {
+/** Soft sweeping shapes, dot grids, and the two brown hills along the bottom. */
+export function Backdrop() {
   return (
-    <svg aria-hidden viewBox="0 0 110 140" className={className}>
-      <path d="M38 38c-10-12 10-16 0-30M58 38c-10-12 10-16 0-30" fill="none" stroke="#b9956f" strokeWidth="4" strokeLinecap="round" />
-      <path d="M80 70h8a18 18 0 0 1 0 36h-10" fill="none" stroke="#c9a57f" strokeWidth="10" />
-      <path d="M10 52h74v62a22 22 0 0 1-22 22H32a22 22 0 0 1-22-22Z" fill="#d9bc9a" />
-      <ellipse cx="47" cy="52" rx="37" ry="9" fill="#ead6bd" />
-      <ellipse cx="47" cy="53" rx="30" ry="6" fill="#5a3a24" />
-      <path d="m34 84-10 11 10 11m26-22 10 11-10 11M52 80 42 110" fill="none" stroke="#4a3020" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <svg viewBox="0 0 1672 870" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+        <path fill="#f3e2d1" d="M1420 0C1360 130 1250 215 1120 270C990 325 960 420 900 520C1040 420 1150 390 1280 330C1440 250 1500 130 1672 110V0Z" />
+        <path fill="#e9d3bd" d="M1672 110C1520 125 1440 215 1330 300C1250 360 1230 450 1300 520C1400 610 1560 560 1672 470Z" />
+      </svg>
+      <Dots className="left-3 top-[12%] hidden lg:block" />
+      <Dots className="right-3 top-[14%] hidden lg:block" />
+      <Dots className="bottom-[12%] right-6 hidden lg:block" />
+      <svg viewBox="0 0 1672 130" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-16 w-full lg:h-24">
+        <path fill="#d9bfa6" d="M0 40C110 20 230 62 380 84S640 92 800 130H0Z" />
+        <path fill="#3b2a22" d="M180 130C330 112 470 108 570 72S730 30 860 62S1130 130 1420 108S1600 100 1672 84V130Z" />
+        <path fill="#29231e" d="M0 104C130 78 280 104 420 120S700 108 900 122H1672V130H0Z" />
+      </svg>
+    </div>
   );
 }

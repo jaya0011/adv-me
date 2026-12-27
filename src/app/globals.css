@@ -14,6 +14,10 @@
   --container-site: 72rem;
   --container-hero: 82rem;
   --font-script: var(--font-caveat), cursive;
+  /* the flowing handwriting of the logo "great" */
+  --font-signature: var(--font-dafoe), cursive;
+  --color-plum: #5a3a7a;
+  --color-espresso: #241a17;
   --shadow-soft: 0 8px 22px -10px rgb(74 48 32 / 0.35);
 }
 
