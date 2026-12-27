@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, Sparkle } from "lucide-react";
 import Image from "next/image";
 import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
@@ -36,22 +36,31 @@ function Card({ p, index, copy }: { p: Project; index: number; copy: boolean }) 
       </div>
 
       <div className="mt-4 flex gap-4">
-        <span aria-hidden className="font-script text-4xl leading-none text-tan">
+        <span aria-hidden className="font-script text-4xl font-bold leading-none text-plum">
           {String(index + 1).padStart(2, "0")}
         </span>
         <div className="min-w-0">
-          <p className="text-xs uppercase tracking-widest text-tan-deep">{p.type}</p>
-          <h3 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+          <p className="text-xs font-semibold uppercase tracking-widest text-plum">{p.type}</p>
+          <h3 className="mt-1 text-xl font-bold tracking-tight text-espresso sm:text-2xl">
             {p.url ? (
-              <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} className="hover:text-tan-deep">
+              <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} className="transition-colors hover:text-plum">
                 {p.name} <span className="inline-block transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
               </a>
             ) : (
               p.name
             )}
           </h3>
-          <p className="mt-1 line-clamp-2 text-muted">{p.tagline}</p>
-          {p.tech.length > 0 && <p className="mt-2 truncate text-sm text-muted">{p.tech.slice(0, 5).join(" · ")}</p>}
+          <p className="mt-1 line-clamp-2 leading-relaxed text-muted">{p.tagline}</p>
+          {p.tech.length > 0 && (
+            // one row only, so every card stays the same height
+            <ul className="mt-3 flex h-6 flex-wrap gap-1.5 overflow-hidden">
+              {p.tech.slice(0, 5).map((tech) => (
+                <li key={tech} className="rounded-full border border-taupe/50 bg-[#fffaf5] px-2.5 py-0.5 text-xs font-medium">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </li>
@@ -126,30 +135,41 @@ export function Work() {
         <div className="mx-auto flex max-w-site flex-wrap items-end justify-between gap-6 px-5 sm:px-8">
           <div>
             <Reveal>
-              <p className="flex items-center gap-3 text-sm uppercase tracking-widest text-tan-deep">
-                <span className="h-px w-10 bg-tan" />
-                Work
-              </p>
+              <div className="flex items-center gap-5">
+                <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-5 py-2 text-sm font-medium uppercase tracking-wide shadow-soft">
+                  <Sparkle aria-hidden className="size-4 fill-current" />
+                  Work
+                </p>
+                <span aria-hidden className="h-px w-40 bg-taupe/60 sm:w-80" />
+              </div>
             </Reveal>
-            <h2 className="mt-4 text-[7.8vw] font-semibold tracking-tight sm:text-4xl md:text-5xl lg:whitespace-nowrap lg:text-[min(3rem,4vw)]">
-              <RiseWords text={["Selected", "work,", "built", "for"]} className="max-sm:block max-sm:whitespace-nowrap lg:mr-3 lg:inline-block" />
-              <span className="relative mt-1 inline-block font-script text-5xl font-bold tracking-normal text-tan-deep md:text-6xl lg:text-[1.25em]">
-                <RiseWords text={["real", <span key="b" className="pr-2">businesses</span>]} delay={0.25} />
-                <svg viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-4 w-full text-tan" aria-hidden>
-                  <motion.path
-                    d="M4 14 C 70 4, 160 4, 296 9 M40 18 C 120 11, 190 11, 262 15"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    whileInView={{ pathLength: 1, opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.2, delay: 0.9 }}
-                  />
+            <h2 className="mt-5 text-[clamp(2.1rem,4.2vw,3.4rem)] font-bold leading-[1.1] tracking-tight text-espresso lg:whitespace-nowrap">
+              <RiseWords text={["Selected", "work,", "built", "for"]} className="sm:mr-[0.25em] sm:inline-block" />
+              <span className="relative inline-block -rotate-2 whitespace-nowrap font-signature text-[1.25em] font-normal leading-[0.9] tracking-normal">
+                <span className="px-[0.12em] text-plum">real businesses.</span>
+                {/* a brush swoosh, thick to thin, that wipes in from the left */}
+                <motion.svg
+                  aria-hidden
+                  viewBox="0 0 300 24"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-[0.14em] left-0 h-[0.3em] w-full"
+                  initial={{ clipPath: "inset(0 100% 0 0)" }}
+                  whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
+                >
+                  <path d="M4 17C70 6 180 1 297 6C190 6 90 11 6 21C2 21 1 18 4 17Z" className="fill-plum" />
+                  <path d="M96 20C150 14 205 13 258 15C206 16 152 18 98 23Z" className="fill-plum" />
+                </motion.svg>
+                {/* three little strokes, like a pen flick */}
+                <svg aria-hidden viewBox="0 0 24 24" className="absolute -right-[0.34em] -top-[0.06em] size-[0.38em] text-plum">
+                  <path d="M4 12L6 3M10 15L18 7M13 20L22 18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
               </span>
             </h2>
+            <Reveal delay={0.1}>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">Websites, online stores, web apps and mobile platforms I&rsquo;ve helped build.</p>
+            </Reveal>
           </div>
           <div className="ml-auto flex items-center gap-0.5 rounded-full border border-taupe/60 bg-cream p-1 shadow-soft lg:absolute lg:bottom-0 lg:right-8">
             <button type="button" aria-label="Previous project" onClick={() => step(-1)} className={button}>
