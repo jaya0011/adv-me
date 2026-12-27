@@ -104,20 +104,15 @@ export function Services() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="services" className="relative overflow-hidden bg-[#fdf4eb]">
-        {/* fades in from the sand of the section above */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-sand to-transparent" />
-        {/* corner shape and dot grids, as in About */}
+        {/* a soft glow and dot grids */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <svg viewBox="0 0 240 180" className="absolute right-0 top-0 w-40 -scale-x-100 lg:w-56">
-            <path d="M0 0h170C150 70 90 130 0 140Z" fill="#f3e2d1" />
-            <path d="M0 165C110 155 170 70 215 0" fill="none" stroke="#d9bfa6" strokeWidth="1.5" />
-          </svg>
+          <span className="absolute -right-40 top-[6%] size-[34rem] rounded-full bg-[radial-gradient(closest-side,#f3e2d1,transparent)]" />
           {["left-3 top-[18%]", "right-4 top-[45%]", "bottom-24 left-6"].map((place) => (
             <span key={place} className={`absolute hidden size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.3)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] lg:block ${place}`} />
           ))}
         </div>
 
-        <div className="relative mx-auto max-w-site px-5 pb-6 pt-14 sm:px-8 md:pt-16">
+        <div className="relative mx-auto max-w-site px-5 pb-6 pt-16 sm:px-8 lg:pt-28">
           <Reveal>
             <div className="flex items-center gap-5">
               <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-5 py-2 text-sm font-medium uppercase tracking-wide shadow-soft">

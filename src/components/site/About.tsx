@@ -84,7 +84,7 @@ export function About() {
           ))}
         </div>
 
-        <div className="relative mx-auto max-w-hero px-5 pb-4 pt-16 sm:px-8 md:pt-20 lg:px-12">
+        <div className="relative mx-auto max-w-hero px-5 pb-16 pt-16 sm:px-8 md:pt-20 lg:pb-28 lg:px-12">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
             <div>
               <Reveal>
@@ -148,8 +148,6 @@ export function About() {
           </div>
         </div>
 
-        {/* fades into the sand of the next section, so there is no hard edge */}
-        <div aria-hidden className="h-24 bg-gradient-to-b from-transparent to-sand" />
       </section>
     </MotionConfig>
   );

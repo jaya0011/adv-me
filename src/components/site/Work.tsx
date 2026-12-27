@@ -11,19 +11,13 @@ const SECONDS = 5; // how long each project stays up
 const ease = [0.16, 1, 0.3, 1] as const;
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** The Hero and About backdrop: sweeping shapes, dot grids, sparkles and a wave. Decoration only. */
+/** Soft glows, dot grids and sparkles, in the style of the Hero and About. Decoration only. */
 function Scenery() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <svg viewBox="0 0 400 300" className="absolute right-0 top-0 w-56 lg:w-[24rem]">
-        <path fill="#f3e2d1" d="M400 0H60C90 80 170 90 230 120s50 110 100 140 70 10 70 10Z" />
-        <path fill="#e9d3bd" d="M400 0H230c10 60 70 60 100 100s20 80 70 100Z" />
-        <path fill="none" stroke="#d9bfa6" strokeWidth="1.5" d="M20 0C60 110 170 110 220 150s60 120 180 135" />
-      </svg>
-      <svg viewBox="0 0 1600 120" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-14 w-full lg:h-20">
-        <path fill="#f3e2d1" d="M0 20C180 0 320 80 560 90s420-30 640-10 300 0 400-30v70H0Z" />
-        <path fill="#e9d3bd" opacity="0.7" d="M0 70C200 50 380 110 620 112s400-40 640-20 260 10 340-10v38H0Z" />
-      </svg>
+      {/* soft glows that fade out by themselves, so there is no edge to see while scrolling */}
+      <span className="absolute -right-40 top-[8%] size-[34rem] rounded-full bg-[radial-gradient(closest-side,#f1dfcc,transparent)]" />
+      <span className="absolute -left-48 bottom-[4%] size-[30rem] rounded-full bg-[radial-gradient(closest-side,#f3e2d1,transparent)]" />
       {["left-4 top-[14%]", "right-5 top-[46%]", "bottom-14 left-[6%]"].map((place) => (
         <span key={place} className={`absolute hidden size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.32)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] lg:block ${place}`} />
       ))}
@@ -69,7 +63,7 @@ export function Work() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="work" className="relative overflow-clip bg-gradient-to-b from-sand via-[#fbf1e6] to-sand py-12 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:py-4">
+      <section id="work" className="relative overflow-clip bg-[#fdf4eb] py-12 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:py-4">
         <Scenery />
         <div
           className="relative mx-auto w-full max-w-[80rem] px-5 sm:px-8"

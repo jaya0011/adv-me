@@ -5,7 +5,7 @@ function Dots({ className }: { className: string }) {
   return <span className={`absolute size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.35)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] ${className}`} />;
 }
 
-/** Soft sweeping shapes, dot grids, and the two brown hills along the bottom. */
+/** Soft sweeping shapes, dot grids, and two brown waves along the bottom. */
 export function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -17,9 +17,8 @@ export function Backdrop() {
       <Dots className="right-3 top-[14%] hidden lg:block" />
       <Dots className="bottom-[12%] right-6 hidden lg:block" />
       <svg viewBox="0 0 1672 130" preserveAspectRatio="none" className="absolute bottom-0 left-0 h-16 w-full lg:h-24">
-        <path fill="#d9bfa6" d="M0 40C110 20 230 62 380 84S640 92 800 130H0Z" />
-        <path fill="#3b2a22" d="M180 130C330 112 470 108 570 72S730 30 860 62S1130 130 1420 108S1600 100 1672 84V130Z" />
-        <path fill="#29231e" d="M0 104C130 78 280 104 420 120S700 108 900 122H1672V130H0Z" />
+        <path fill="#d9bfa6" d="M0 54C220 12 430 40 660 66S1100 108 1340 76S1580 30 1672 40V130H0Z" />
+        <path fill="#29231e" d="M0 100C240 70 470 92 700 108S1130 124 1360 104S1580 80 1672 84V130H0Z" />
       </svg>
     </div>
   );
