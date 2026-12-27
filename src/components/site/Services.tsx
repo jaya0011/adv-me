@@ -40,7 +40,7 @@ function LaptopScene({ view }: { view: number }) {
   const shown = view >= 0 ? services[view] : null;
   const shot = view >= 0 ? SHOTS[view] : null;
   return (
-    <div className="relative mx-auto aspect-[500/470] w-full max-w-[32rem] lg:max-w-[min(32rem,calc((100svh-22rem)*1.08))]">
+    <div className="relative mx-auto aspect-[500/470] w-full max-w-[32rem] xl:max-w-[min(32rem,calc((100svh-22rem)*1.08))]">
       <svg viewBox="0 0 500 470" aria-hidden className="absolute inset-0 h-full w-full overflow-visible">
         <defs>
           <radialGradient id="glow">
@@ -220,7 +220,7 @@ function Showcase() {
         </span>
       </h2>
 
-      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1.5rem,4.2svh,3.5rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
+      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1.5rem,4.2svh,3.5rem)] xl:grid-cols-[1fr_1.55fr] xl:gap-10">
         <LaptopScene view={view} />
 
         <div>
@@ -264,7 +264,7 @@ function Showcase() {
       <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.5rem,4.2svh,3.5rem)]">
         <span aria-hidden className="hidden h-px w-52 bg-taupe/60 sm:block" />
         <Flicks />
-        <a href="#contact" className="group flex h-12 items-center gap-3 rounded-full bg-espresso px-8 text-sm font-medium text-cream shadow-[0_16px_30px_-12px_rgba(74,48,32,0.6)] transition hover:-translate-y-0.5">
+        <a href="#contact" className="group flex h-12 shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-espresso px-8 text-sm font-medium text-cream shadow-[0_16px_30px_-12px_rgba(74,48,32,0.6)] transition hover:-translate-y-0.5">
           Start a project
           <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
         </a>

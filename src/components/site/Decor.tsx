@@ -9,7 +9,18 @@ function Dots({ className }: { className: string }) {
 export function Backdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <svg viewBox="0 0 1672 870" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+      {/* phones and tablets: shapes that keep their proportions, since the wide sweep below would be squashed into streaks */}
+      <div className="lg:hidden">
+        <svg viewBox="0 0 200 200" className="absolute right-0 top-0 w-44 sm:w-72">
+          <path fill="#f3e2d1" d="M40 0C55 50 100 55 135 75S170 140 200 160V0Z" />
+          <path fill="#e9d3bd" d="M105 0C110 35 145 35 165 52S180 90 200 98V0Z" />
+        </svg>
+        <span className="absolute -left-40 top-[30%] size-80 rounded-full bg-[radial-gradient(closest-side,#f1dcc8,transparent)]" />
+        {/* a warm glow for the desk to sit in */}
+        <span className="absolute bottom-6 left-1/2 aspect-square w-[140%] max-w-[44rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#eed7c0,transparent)]" />
+        <Dots className="-right-2 top-[44%] opacity-60" />
+      </div>
+      <svg viewBox="0 0 1672 870" preserveAspectRatio="none" className="absolute inset-0 hidden h-full w-full lg:block">
         <path fill="#f3e2d1" d="M1420 0C1360 130 1250 215 1120 270C990 325 960 420 900 520C1040 420 1150 390 1280 330C1440 250 1500 130 1672 110V0Z" />
         <path fill="#e9d3bd" d="M1672 110C1520 125 1440 215 1330 300C1250 360 1230 450 1300 520C1400 610 1560 560 1672 470Z" />
       </svg>

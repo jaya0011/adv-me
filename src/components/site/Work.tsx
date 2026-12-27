@@ -170,7 +170,7 @@ export function Work() {
                   <span className="size-2.5 rounded-full bg-taupe/40" />
                   <span className="ml-3 truncate rounded-full bg-sand px-3 py-0.5 text-xs text-muted">{host}</span>
                 </div>
-                <div className="relative aspect-[16/10] bg-ink lg:aspect-auto lg:h-[clamp(15rem,calc(100svh-22.5rem),28rem)]">
+                <div className="relative aspect-[16/10] bg-ink xl:aspect-auto xl:h-[clamp(15rem,calc(100svh-22.5rem),28rem)]">
                   <AnimatePresence initial={false}>
                     <motion.div key={p.id} className="absolute inset-0" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6, ease }}>
                       {p.shot ? (
