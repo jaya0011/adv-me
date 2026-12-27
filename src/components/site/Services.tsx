@@ -287,34 +287,77 @@ function Path() {
 
   return (
     <div ref={ref} className="mt-16 lg:mt-20">
+      {/* the same heading as Services and Work */}
       <Reveal>
-        <h3 className="font-script text-4xl font-bold text-tan-deep">How a project runs</h3>
+        <div className="flex items-center gap-5">
+          <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-4 py-1 text-xs font-medium uppercase tracking-wide shadow-soft">
+            <Sparkle aria-hidden className="size-3.5 fill-current" />
+            Process
+          </p>
+          <span aria-hidden className="h-px w-40 bg-taupe/60 sm:w-80" />
+        </div>
       </Reveal>
+      <h3 className="mt-2 text-[clamp(2rem,min(3.5vw,6.6svh),3.2rem)] font-bold leading-[1.1] tracking-tight text-espresso lg:whitespace-nowrap">
+        <RiseWords text={["How", "a", "project"]} className="sm:mr-[0.25em] sm:inline-block" />
+        <span className="relative inline-block -rotate-2 whitespace-nowrap font-signature text-[1.25em] font-normal leading-[0.9] tracking-normal">
+          <span className="px-[0.12em] text-plum">comes to life.</span>
+          <motion.svg
+            aria-hidden
+            viewBox="0 0 300 24"
+            preserveAspectRatio="none"
+            className="absolute -bottom-[0.14em] left-0 h-[0.3em] w-full"
+            initial={{ clipPath: "inset(0 100% 0 0)" }}
+            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
+          >
+            <path d="M4 17C70 6 180 1 297 6C190 6 90 11 6 21C2 21 1 18 4 17Z" className="fill-plum" />
+            <path d="M96 20C150 14 205 13 258 15C206 16 152 18 98 23Z" className="fill-plum" />
+          </motion.svg>
+        </span>
+      </h3>
       <div className="relative mt-8">
         {/* the line runs from the first marker to the last: down on phones, across on desktop */}
-        <div aria-hidden className="absolute bottom-12 left-6 top-6 w-0.5 -translate-x-1/2 bg-taupe/40 lg:bottom-auto lg:left-[calc((100%-5rem)/12)] lg:right-[calc((100%-5rem)/12)] lg:h-0.5 lg:w-auto lg:translate-x-0">
-          <motion.span className="block size-full origin-top bg-tan-deep lg:hidden" style={{ scaleY: scrollYProgress }} />
-          <motion.span className="hidden size-full origin-left bg-tan-deep lg:block" style={{ scaleX: scrollYProgress }} />
+        <div aria-hidden className="absolute bottom-10 left-5 top-5 w-0.5 -translate-x-1/2 bg-taupe/40 lg:bottom-auto lg:top-6 lg:left-[calc((100%-5rem)/12)] lg:right-[calc((100%-5rem)/12)] lg:h-0.5 lg:w-auto lg:translate-x-0">
+          <motion.span className="block size-full origin-top bg-gradient-to-b from-tan to-espresso lg:hidden" style={{ scaleY: scrollYProgress }} />
+          <motion.span className="hidden size-full origin-left bg-gradient-to-r from-tan to-espresso lg:block" style={{ scaleX: scrollYProgress }} />
         </div>
-        <ol className="grid gap-4 lg:grid-cols-6">
+        <ol className="grid gap-2.5 lg:grid-cols-6 lg:gap-4">
           {process.map((p, i) => {
             const done = i <= reached;
             const current = i === reached;
             const Icon = stepIcons[i] ?? Rocket;
+            // the card's surface, its decoration, and the little pointer that joins it to its marker
+            const card = current
+              ? "border-2 border-tan-deep bg-white shadow-[0_18px_34px_-14px_rgba(117,85,57,0.55)] lg:-translate-y-1.5"
+              : done
+                ? "border-tan/40 bg-white shadow-[0_12px_28px_-14px_rgba(117,85,57,0.4)] hover:-translate-y-1"
+                : "border-dashed border-tan/50 bg-white/80";
+            const notch = current ? "border-tan-deep bg-white" : done ? "border-tan/40 bg-white" : "border-tan/50 bg-white";
             return (
-              <li key={p.step} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-5">
+              <li key={p.step} className="relative flex gap-3 lg:flex-col lg:items-center lg:gap-5">
                 <motion.span
                   aria-hidden
-                  className={`relative grid size-12 shrink-0 place-items-center rounded-full border-2 ring-4 ring-[#fdf4eb] transition-colors duration-300 ${done ? "border-tan-deep bg-tan-deep text-cream" : "border-taupe bg-[#fdf4eb] text-tan-deep"}`}
+                  className={`relative grid size-10 shrink-0 place-items-center rounded-full ring-4 lg:size-12 transition-colors duration-300 ${current ? "bg-espresso text-cream ring-tan/30" : done ? "bg-gradient-to-br from-tan to-tan-deep text-cream ring-[#fdf4eb]" : "border-2 border-dashed border-taupe bg-[#fdf4eb] text-tan-deep ring-[#fdf4eb]"}`}
                   animate={{ scale: current ? 1.15 : 1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 15 }}
                 >
-                  <Icon className="size-5" />
+                  <Icon className="size-4 lg:size-5" />
                 </motion.span>
-                <div className={`w-full flex-1 rounded-2xl border p-4 transition duration-300 lg:text-center ${current ? "border-ink bg-ink text-cream shadow-soft lg:-translate-y-1" : done ? "border-tan/50 bg-sand" : "border-taupe/40"}`}>
-                  <p className={`font-script text-xl leading-none ${current ? "text-taupe" : "text-tan-deep"}`}>Step {two(i + 1)}</p>
-                  <p className="mt-2 font-semibold">{p.step}</p>
-                  <p className={`mt-1 text-sm ${current ? "text-sand/80" : "text-muted"}`}>{p.desc}</p>
+                <div className={`relative w-full flex-1 rounded-2xl border transition duration-300 hover:shadow-soft lg:text-center ${card}`}>
+                  <span aria-hidden className={`absolute -left-1.5 top-3.5 size-3 rotate-45 border-b border-l lg:-top-1.5 lg:left-[calc(50%-0.375rem)] lg:border-b-0 lg:border-t ${notch}`} />
+                  {/* a small background design, clipped to the card: a corner curve, dots and the step's icon */}
+                  <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+                    <span className="absolute -right-6 -top-6 size-12 rounded-full lg:size-16 bg-[#f8ecdf]" />
+                    <span className="absolute -right-9 -top-9 size-20 rounded-full lg:size-24 border border-tan/20" />
+                    <span className="absolute bottom-2.5 left-3 hidden h-4 w-10 lg:block bg-[radial-gradient(circle,var(--color-taupe)_1px,transparent_1.5px)] bg-[length:8px_8px]" />
+                    <Icon strokeWidth={1.5} className="absolute -bottom-2 -right-1 size-10 -rotate-12 lg:size-12 text-tan/20" />
+                  </div>
+                  <div className="relative px-3 py-2.5 lg:pb-8 lg:pt-4">
+                    <p className="absolute right-3 top-2.5 font-script text-base font-bold leading-none text-tan-deep lg:static lg:text-xl">Step {two(i + 1)}</p>
+                    <p className="text-base font-extrabold leading-snug text-espresso lg:mt-1.5 lg:text-lg">{p.step}</p>
+                    <p className="mt-0.5 text-[0.8rem] font-medium leading-snug text-espresso/85 lg:mt-1 lg:text-sm">{p.desc}</p>
+                  </div>
                 </div>
               </li>
             );
