@@ -40,15 +40,15 @@ export function Header() {
   return (
     <>
     <header className={`sticky top-0 z-50 bg-[#fbf3ea]/90 backdrop-blur transition-transform duration-500 ease-out motion-reduce:transition-none has-[:focus-visible]:translate-y-0 ${hidden ? "-translate-y-full" : "translate-y-0"}`}>
-      <div className="mx-auto max-w-hero px-5 py-3 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-hero px-5 py-2 sm:px-8 sm:py-3 lg:px-12">
         <div className="relative flex items-center gap-6 lg:gap-10">
           {/* the rule starts under her name: past the logo (4.2rem), the divider and the two gaps */}
           <span aria-hidden className="absolute bottom-0 left-[calc(6.2rem+1px)] right-0 hidden h-px bg-taupe/50 md:block" />
           <a href="#top" className="flex shrink-0 items-center gap-3 sm:gap-4">
-            <Logo className="h-10 w-[3.85rem] sm:h-11 sm:w-[4.2rem]" />
-            <span aria-hidden className="h-10 w-px bg-ink/30" />
+            <Logo className="h-8 w-[3.08rem] sm:h-11 sm:w-[4.2rem]" />
+            <span aria-hidden className="h-7 w-px bg-ink/30 sm:h-10" />
             {/* her handwritten name, taken from the design mockup */}
-            <Image src="/hero/name.webp" alt={profile.name} width={480} height={148} unoptimized loading="eager" className="h-8 w-auto sm:h-9" />
+            <Image src="/hero/name.webp" alt={profile.name} width={480} height={148} unoptimized loading="eager" className="h-6 w-auto sm:h-9" />
           </a>
           <nav aria-label="Main" className="hidden flex-1 py-2 md:block">
             <ul className="flex items-center justify-end gap-1 xl:gap-4">
