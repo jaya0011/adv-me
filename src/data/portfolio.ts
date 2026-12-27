@@ -99,16 +99,12 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const services = [
-  { title: "Full-stack websites", desc: "Frontend, backend and database, built and launched by one developer.", icon: "Layers" },
-  { title: "Custom web apps", desc: "Dashboards, portals and SaaS tools shaped around how your team works.", icon: "AppWindow" },
-  { title: "Android & iOS apps", desc: "Cross-platform mobile apps built with React Native and Expo.", icon: "Smartphone" },
-  { title: "WordPress websites", desc: "Content sites your team can update without calling a developer.", icon: "Newspaper" },
-  { title: "Custom PHP plugins", desc: "WordPress features that no off-the-shelf plugin provides.", icon: "Puzzle" },
-  { title: "Ecommerce stores", desc: "Products, cart, checkout, payments and order tracking.", icon: "ShoppingBag" },
-  { title: "API development", desc: "REST APIs, plus integrations with the services you already use.", icon: "Cable" },
-  { title: "Database design", desc: "Clean schemas, migrations and queries that keep up as you grow.", icon: "Database" },
-  { title: "Frontend & backend", desc: "Need one side of the stack? I can take that on.", icon: "SplitSquareHorizontal" },
-  { title: "Maintenance & features", desc: "Fixes, upgrades and new features for an existing product.", icon: "Wrench" },
+  { title: "Websites", desc: "Fast, responsive sites built from scratch, from frontend to database.", image: "websites", icon: "Layers", tags: ["Next.js", "React", "Tailwind CSS"] },
+  { title: "Web apps & SaaS", desc: "Dashboards, portals and tools shaped around how your team works.", image: "web-apps", icon: "AppWindow", tags: ["NestJS", "PostgreSQL", "Auth & RBAC"] },
+  { title: "Mobile apps", desc: "Android and iOS apps built with React Native and Expo.", image: "mobile", icon: "Smartphone", tags: ["Android", "iOS", "Expo"] },
+  { title: "Ecommerce stores", desc: "Products, cart, checkout, payments and order tracking.", image: "ecommerce", icon: "ShoppingBag", tags: ["Checkout", "Payments", "Orders"] },
+  { title: "WordPress & PHP", desc: "Sites your team can update, plus custom plugins when you need more.", image: "wordpress", icon: "Newspaper", tags: ["WordPress", "PHP plugins", "Headless"] },
+  { title: "APIs & integrations", desc: "REST APIs, databases and connections to the services you already use.", image: "api", icon: "Cable", tags: ["REST APIs", "Database design", "Third-party"] },
 ];
 
 export type Category = "Web Apps" | "SaaS" | "Ecommerce" | "Websites" | "Mobile" | "AI";

@@ -1,104 +1,52 @@
 "use client";
 
-import { AppWindow, ArrowUpRight, Cable, CodeXml, Database, Layers, Newspaper, PenTool, Plug, Puzzle, Rocket, Search, ShoppingBag, Smartphone, SquareSplitHorizontal, TrendingUp, Wrench, type LucideIcon } from "lucide-react";
-import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { ArrowUpRight, CodeXml, PenTool, Plug, Rocket, Search, Sparkle, TrendingUp } from "lucide-react";
+import { MotionConfig, motion, useMotionValueEvent, useScroll } from "motion/react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
-import { ServiceArt } from "./ServiceArt";
 import { process, services } from "@/data/portfolio";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const two = (n: number) => String(n).padStart(2, "0");
-const icons: Record<string, LucideIcon> = { AppWindow, Cable, Database, Layers, Newspaper, Puzzle, ShoppingBag, Smartphone, SplitSquareHorizontal: SquareSplitHorizontal, Wrench };
 
-/** Pick a service from the list; the card shows it. It steps through them by itself until touched. */
-function Showcase() {
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref, { margin: "-120px" });
-  const reduced = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
-  const auto = visible && !held && !reduced;
-  const s = services[active];
-
+/** One card per service: its 3D picture on a soft stage, then what it is and what it's built with. */
+function Cards() {
   return (
-    <div
-      ref={ref}
-      className="mt-10 grid gap-5 lg:grid-cols-[1.1fr_1fr] lg:gap-6"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-      onPointerLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
-      onBlur={() => setHeld(false)}
-    >
-      <ul className="order-2 grid grid-cols-2 gap-2 sm:gap-3 lg:order-1 lg:auto-rows-fr">
-        {services.map((item, i) => {
-          const on = i === active;
-          const Icon = icons[item.icon] ?? Layers;
-          return (
-            // an odd one out at the end takes the whole row, so the grid stays a neat block
-            <motion.li key={item.title} className="last:odd:col-span-2" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.04, ease }}>
-              <button
-                type="button"
-                aria-pressed={on}
-                onClick={() => {
-                  setActive(i);
-                  setHeld(true);
-                }}
-                onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
-                onFocus={() => setActive(i)}
-                className={`relative flex size-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 max-[359px]:flex-col max-[359px]:items-start max-[359px]:gap-2 text-left transition duration-300 sm:px-4 ${on ? "border-tan bg-sand shadow-soft" : "border-taupe/40 hover:border-tan/70"}`}
-              >
-                <span aria-hidden className={`grid size-9 shrink-0 place-items-center rounded-xl transition-colors duration-300 sm:size-10 ${on ? "bg-tan-deep text-cream" : "bg-sand text-tan-deep"}`}>
-                  <Icon className="size-5" />
-                </span>
-                <span className={`min-w-0 text-sm font-semibold leading-snug sm:text-base ${on ? "text-ink" : "text-muted"}`}>{item.title}</span>
-                <span className="sr-only">: {item.desc}</span>
-                <ArrowUpRight aria-hidden className={`ml-auto hidden size-4 shrink-0 text-tan-deep transition-opacity duration-300 sm:block ${on ? "opacity-100" : "opacity-0"}`} />
-                {on && auto && (
-                  // the bar is the timer: when it finishes, move to the next service
-                  <motion.span
-                    key={active}
-                    aria-hidden
-                    className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-tan-deep"
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 3.5, ease: "linear" }}
-                    onAnimationComplete={() => setActive((a) => (a + 1) % services.length)}
-                  />
-                )}
-              </button>
-            </motion.li>
-          );
-        })}
-      </ul>
-
-      <div className="relative order-1 min-h-[24rem] overflow-hidden rounded-3xl bg-ink text-cream shadow-soft lg:order-2 lg:min-h-[31.5rem]">
-        {/* drafting-paper grid */}
-        <div aria-hidden className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(var(--color-cream)_1px,transparent_1px),linear-gradient(90deg,var(--color-cream)_1px,transparent_1px)] [background-size:32px_32px]" />
-
-        <div aria-hidden className="absolute left-1/2 top-[34%] size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-tan/25 blur-3xl" />
-
-        <span aria-hidden className="absolute right-6 top-4 font-script text-6xl text-taupe/40">
-          {two(active + 1)}
-        </span>
-
-        <AnimatePresence mode="wait">
-          <motion.div key={s.title} className="absolute inset-0 flex flex-col p-7 lg:p-10" initial="hide" animate="show" exit="exit">
-            <div className="min-h-0 flex-1 pb-4 pt-2">
-              <ServiceArt name={s.icon} />
-            </div>
-            <motion.div variants={{ hide: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -10 } }} transition={{ duration: 0.3, ease }}>
-              <h3 className="text-2xl font-semibold tracking-tight lg:text-3xl">{s.title}</h3>
-              <p className="mt-2 max-w-md text-sand/80 lg:text-lg">{s.desc}</p>
-              <a href="#contact" className="group mt-5 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2 text-sm font-semibold text-ink transition hover:bg-sand">
-                Start a project
-                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </motion.div>
+    <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      {services.map((s, i) => (
+        <motion.li key={s.title} initial="hide" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
+          <motion.div className="h-full" variants={{ hide: { opacity: 0, y: 32 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.8, delay: (i % 3) * 0.12, ease }}>
+            <a href="#contact" className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-taupe/30 bg-[#fffaf5] shadow-soft transition duration-500 hover:-translate-y-1.5 hover:border-tan/50 hover:shadow-[0_28px_40px_-22px_rgba(74,48,32,0.45)]">
+              {/* the stage: a sun behind the picture and one thin orbit, as around the stack in About */}
+              <div aria-hidden className="relative m-2 overflow-hidden rounded-2xl bg-gradient-to-b from-[#fbefe3] to-[#f5e3d1] px-4 pt-3">
+                <span className="absolute left-1/2 top-1/2 size-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f0d9c2] transition-transform duration-700 group-hover:scale-125" />
+                <span className="absolute left-1/2 top-1/2 h-16 w-[110%] -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-[50%] border border-plum/30 transition-transform duration-700 group-hover:rotate-6" />
+                <span className="absolute left-4 top-2 font-script text-2xl font-bold text-tan-deep">{two(i + 1)}</span>
+                <Sparkle className="absolute right-4 top-4 size-3.5 fill-espresso text-espresso transition-transform duration-700 group-hover:rotate-180" />
+                <Image src={`/services/${s.image}.webp`} alt="" width={520} height={460} unoptimized className="relative mx-auto h-auto w-full max-w-[11.5rem] pb-2 drop-shadow-[0_14px_14px_rgba(74,48,32,0.18)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105" />
+              </div>
+              <div className="flex flex-1 flex-col px-4 pb-4 pt-2">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-bold leading-snug text-espresso">{s.title}</h3>
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-espresso transition duration-300 group-hover:rotate-45 group-hover:bg-espresso group-hover:text-cream">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                </div>
+                <p className="mb-3 mt-1 text-sm leading-relaxed text-muted">{s.desc}</p>
+                <ul className="mt-auto flex flex-wrap gap-1.5">
+                  {s.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-taupe/40 bg-[#fdf4eb] px-2.5 py-0.5 text-xs font-medium">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </a>
           </motion.div>
-        </AnimatePresence>
-      </div>
-    </div>
+        </motion.li>
+      ))}
+    </ul>
   );
 }
 
@@ -132,7 +80,7 @@ function Path() {
               <li key={p.step} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-5">
                 <motion.span
                   aria-hidden
-                  className={`relative grid size-12 shrink-0 place-items-center rounded-full border-2 ring-4 ring-cream transition-colors duration-300 ${done ? "border-tan-deep bg-tan-deep text-cream" : "border-taupe bg-cream text-tan-deep"}`}
+                  className={`relative grid size-12 shrink-0 place-items-center rounded-full border-2 ring-4 ring-[#fdf4eb] transition-colors duration-300 ${done ? "border-tan-deep bg-tan-deep text-cream" : "border-taupe bg-[#fdf4eb] text-tan-deep"}`}
                   animate={{ scale: current ? 1.15 : 1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 15 }}
                 >
@@ -155,26 +103,47 @@ function Path() {
 export function Services() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="services" className="bg-cream">
-        <div className="mx-auto max-w-site px-5 pb-20 pt-10 sm:px-8">
+      <section id="services" className="relative overflow-hidden bg-[#fdf4eb]">
+        {/* fades in from the sand of the section above */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-sand to-transparent" />
+        {/* corner shape and dot grids, as in About */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <svg viewBox="0 0 240 180" className="absolute right-0 top-0 w-40 -scale-x-100 lg:w-56">
+            <path d="M0 0h170C150 70 90 130 0 140Z" fill="#f3e2d1" />
+            <path d="M0 165C110 155 170 70 215 0" fill="none" stroke="#d9bfa6" strokeWidth="1.5" />
+          </svg>
+          {["left-3 top-[18%]", "right-4 top-[45%]", "bottom-24 left-6"].map((place) => (
+            <span key={place} className={`absolute hidden size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.3)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] lg:block ${place}`} />
+          ))}
+        </div>
+
+        <div className="relative mx-auto max-w-site px-5 pb-6 pt-14 sm:px-8 md:pt-16">
           <Reveal>
-            <p className="flex items-center gap-3 text-sm uppercase tracking-widest text-tan-deep">
-              <span className="h-px w-10 bg-tan" />
-              Services
-            </p>
+            <div className="flex items-center gap-5">
+              <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-5 py-2 text-sm font-medium uppercase tracking-wide shadow-soft">
+                <Sparkle aria-hidden className="size-4 fill-current" />
+                Services
+              </p>
+              <span aria-hidden className="h-px flex-1 bg-taupe/50 sm:max-w-80" />
+            </div>
           </Reveal>
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl lg:whitespace-nowrap lg:text-[min(3rem,4vw)]">
-            <RiseWords text={["Services", "that", "take", "you", "from"]} className="lg:mr-3 lg:inline-block" />
-            <span className="relative mt-1 inline-block font-script text-5xl font-bold tracking-normal text-tan-deep md:text-6xl lg:text-[1.25em]">
-              <RiseWords text={["idea", "to", <span key="l" className="pr-2">launch</span>]} delay={0.3} />
-              <svg viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-4 w-full text-tan" aria-hidden>
-                <motion.path d="M4 14 C 70 4, 160 4, 296 9 M40 18 C 120 11, 190 11, 262 15" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.9 }} />
-              </svg>
+          <h2 className="mt-5 text-[clamp(2.1rem,4.2vw,3.6rem)] font-bold leading-[1.1] tracking-tight text-espresso lg:whitespace-nowrap">
+            <RiseWords text={["What", "I", "can", "build"]} className="sm:mr-[0.25em] sm:inline-block" />
+            <span className="block sm:inline-block">
+              for{" "}
+              <span className="relative inline-block font-signature text-[1.3em] font-normal leading-[0.9] tracking-normal text-plum">
+                you.
+                <svg aria-hidden viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -bottom-[0.08em] left-0 h-[0.16em] w-full">
+                  <path d="M3 17C55 8 120 3 197 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                </svg>
+              </span>
             </span>
           </h2>
-          <Showcase />
+          <Cards />
           <Path />
         </div>
+        {/* and back out to sand */}
+        <div aria-hidden className="h-24 bg-gradient-to-b from-transparent to-sand" />
       </section>
     </MotionConfig>
   );
