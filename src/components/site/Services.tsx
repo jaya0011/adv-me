@@ -220,14 +220,14 @@ function Showcase() {
         </span>
       </h2>
 
-      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1rem,3svh,3rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
+      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1.5rem,4.2svh,3.5rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
         <LaptopScene view={view} />
 
         <div>
-          <p className="mb-4 text-base text-muted lg:mb-[clamp(0.6rem,1.8svh,1.25rem)]">
+          <p className="mb-4 text-base text-muted lg:mb-6">
             From ideas to innovation — explore our key services designed to help you grow.
           </p>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:gap-5 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
             {services.map((item, i) => {
               return (
                 <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
@@ -235,16 +235,16 @@ function Showcase() {
                     href="#contact"
                     onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
                     onFocus={() => hold(i)}
-                    className="group relative flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-3 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(11.25rem,calc(50svh-11.9rem),12.5rem)] lg:min-h-0"
+                    className="group relative flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:min-h-0"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="block size-16 shrink-0 overflow-hidden rounded-2xl bg-[#f6e9dc]">
+                      <span className="block size-12 shrink-0 overflow-hidden rounded-2xl bg-[#f6e9dc]">
                         <ServiceScene index={i} />
                       </span>
                       <h3 className="min-w-0 flex-1 text-[0.95rem] font-bold leading-snug text-espresso">{item.title}</h3>
                     </div>
                     <ArrowRight aria-hidden className="absolute right-3 top-3 size-4 text-taupe transition duration-300 group-hover:translate-x-0.5" />
-                    <p className="mt-2 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
+                    <p className="mb-2.5 mt-2 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
                     {/* one row of tags; any that don't fit are hidden */}
                     <ul className="mt-auto flex h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
                       {item.tags.map((tag) => (
@@ -261,7 +261,7 @@ function Showcase() {
         </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1rem,2.5svh,3rem)]">
+      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.5rem,4.2svh,3.5rem)]">
         <span aria-hidden className="hidden h-px w-52 bg-taupe/60 sm:block" />
         <Flicks />
         <a href="#contact" className="group flex h-12 items-center gap-3 rounded-full bg-espresso px-8 text-sm font-medium text-cream shadow-[0_16px_30px_-12px_rgba(74,48,32,0.6)] transition hover:-translate-y-0.5">
@@ -342,7 +342,7 @@ export function Services() {
         </div>
 
         <div className="relative mx-auto max-w-[80rem] px-5 pb-6 pt-16 sm:px-8 lg:pt-14">
-          <div className="lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:pt-4">
+          <div className="lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center">
           <Showcase />
           </div>
           <Path />
