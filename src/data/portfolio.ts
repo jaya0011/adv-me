@@ -212,7 +212,7 @@ export const projects: Project[] = [
     name: "First Rank",
     type: "School Management SaaS",
     tagline: "Multi-tenant edtech for schools, teachers and parents",
-    url: "https://firstrank.zlaark.com/",
+    url: "https://firstrank.si/",
     categories: ["SaaS", "AI"],
     overview:
       "An edtech platform built around school management, academic workflows, school discovery, and connected experiences for teachers and parents.",

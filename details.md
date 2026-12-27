@@ -139,7 +139,7 @@ Node.js, JavaScript, Vite, Tailwind CSS, jsPDF, and payment and messaging integr
 
 PROJECT 4: FIRST RANK
 Project Type: Education and School Management SaaS
-Website: https://firstrank.zlaark.com/
+Website: https://firstrank.si/
 
 Project Overview
 First Rank is an education technology platform designed around school management, academic workflows, school discovery, and connected experiences for teachers and parents.
