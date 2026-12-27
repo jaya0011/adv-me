@@ -138,7 +138,7 @@ const CAPS = [
 /** Loose keys that have jumped off the keyboard, floating beside the heading. */
 function LooseKeys() {
   return (
-    <div aria-hidden className="pointer-events-none absolute right-8 top-8 hidden h-44 w-72 xl:block">
+    <div aria-hidden className="pointer-events-none absolute right-3 top-36 h-44 w-72 origin-top-right scale-[0.42] sm:scale-[0.6] xl:right-8 xl:top-8 xl:scale-100">
       {/* the path they took up from the board */}
       <svg viewBox="0 0 288 176" className="absolute inset-0 h-full w-full overflow-visible" fill="none" stroke="#c9ab8f" strokeWidth="1.5" strokeLinecap="round">
         <path d="M8 170C30 120 90 190 150 140S210 30 284 40" strokeDasharray="2 9" />
