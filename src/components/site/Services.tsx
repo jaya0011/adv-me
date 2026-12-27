@@ -1,52 +1,270 @@
 "use client";
 
-import { ArrowUpRight, CodeXml, PenTool, Plug, Rocket, Search, Sparkle, TrendingUp } from "lucide-react";
-import { MotionConfig, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AppWindow, ArrowRight, CodeXml, Newspaper, PenTool, Plug, Rocket, Search, ShoppingCart, Smartphone, Sparkle, TrendingUp } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
+import { Logo } from "./Logo";
 import { process, services } from "@/data/portfolio";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const two = (n: number) => String(n).padStart(2, "0");
 
-/** One card per service: its 3D picture on a soft stage, then what it is and what it's built with. */
-function Cards() {
+// one per service, in the same order
+const cardIcons = [CodeXml, AppWindow, Smartphone, ShoppingCart, Newspaper, Plug];
+
+/* ---------- the laptop scene ---------- */
+
+// a real project for each service, in the same order as `services`
+const SHOTS = [
+  { src: "/work/electricmarshmallow.webp", name: "Electric Marshmallow" },
+  { src: "/work/firstrank-home.webp", name: "First Rank" },
+  { src: "/work/hrbook-home.webp", name: "Global HRBook" },
+  { src: "/work/dhawada.webp", name: "Dhawada Jewellery" },
+  { src: "/work/dentistpitampura.webp", name: "Dentist Pitampura" },
+  { src: "/work/mendingminds.webp", name: "MendingMinds" },
+];
+
+const TOOLS = [
+  ["code", "left-[13%] top-[5%] w-[15%]"],
+  ["wordpress", "right-[13%] top-[4%] w-[15%]"],
+  ["react", "left-[-2%] top-[29%] w-[14%]"],
+  ["php", "right-[-1%] top-[31%] w-[12%]"],
+] as const;
+
+const fade = { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0, transition: { delay: 0.45, duration: 0 } }, transition: { duration: 0.45 } };
+
+/** A laptop and a phone on a podium, ringed by the tools. The laptop shows real work, the phone the service. */
+function LaptopScene({ view }: { view: number }) {
+  const shown = view >= 0 ? services[view] : null;
+  const shot = view >= 0 ? SHOTS[view] : null;
   return (
-    <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-      {services.map((s, i) => (
-        <motion.li key={s.title} initial="hide" whileInView="show" viewport={{ once: true, margin: "-60px" }}>
-          <motion.div className="h-full" variants={{ hide: { opacity: 0, y: 32 }, show: { opacity: 1, y: 0 } }} transition={{ duration: 0.8, delay: (i % 3) * 0.12, ease }}>
-            <a href="#contact" className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-taupe/30 bg-[#fffaf5] shadow-soft transition duration-500 hover:-translate-y-1.5 hover:border-tan/50 hover:shadow-[0_28px_40px_-22px_rgba(74,48,32,0.45)]">
-              {/* the stage: a sun behind the picture and one thin orbit, as around the stack in About */}
-              <div aria-hidden className="relative m-2 overflow-hidden rounded-2xl bg-gradient-to-b from-[#fbefe3] to-[#f5e3d1] px-4 pt-3">
-                <span className="absolute left-1/2 top-1/2 size-32 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f0d9c2] transition-transform duration-700 group-hover:scale-125" />
-                <span className="absolute left-1/2 top-1/2 h-16 w-[110%] -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-[50%] border border-plum/30 transition-transform duration-700 group-hover:rotate-6" />
-                <span className="absolute left-4 top-2 font-script text-2xl font-bold text-tan-deep">{two(i + 1)}</span>
-                <Sparkle className="absolute right-4 top-4 size-3.5 fill-espresso text-espresso transition-transform duration-700 group-hover:rotate-180" />
-                <Image src={`/services/${s.image}.webp`} alt="" width={520} height={460} unoptimized className="relative mx-auto h-auto w-full max-w-[11.5rem] pb-2 drop-shadow-[0_14px_14px_rgba(74,48,32,0.18)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:scale-105" />
-              </div>
-              <div className="flex flex-1 flex-col px-4 pb-4 pt-2">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-bold leading-snug text-espresso">{s.title}</h3>
-                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] border-espresso transition duration-300 group-hover:rotate-45 group-hover:bg-espresso group-hover:text-cream">
-                    <ArrowUpRight className="size-4" />
-                  </span>
-                </div>
-                <p className="mb-3 mt-1 text-sm leading-relaxed text-muted">{s.desc}</p>
-                <ul className="mt-auto flex flex-wrap gap-1.5">
-                  {s.tags.map((tag) => (
-                    <li key={tag} className="rounded-full border border-taupe/40 bg-[#fdf4eb] px-2.5 py-0.5 text-xs font-medium">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </a>
-          </motion.div>
-        </motion.li>
+    <div className="relative mx-auto aspect-[500/470] w-full max-w-[32rem] lg:max-w-[min(32rem,calc((100svh-22rem)*1.08))]">
+      <svg viewBox="0 0 500 470" aria-hidden className="absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <radialGradient id="glow">
+            <stop offset="0" stopColor="#8a68b0" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#8a68b0" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f6f0ea" />
+            <stop offset="0.55" stopColor="#d9cdc2" />
+            <stop offset="1" stopColor="#efe7df" />
+          </linearGradient>
+          <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#4a2f66" />
+            <stop offset="0.6" stopColor="#2b1d22" />
+            <stop offset="1" stopColor="#1d1613" />
+          </linearGradient>
+          <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#5a3a7a" stopOpacity="0.15" />
+            <stop offset="0.5" stopColor="#5a3a7a" />
+            <stop offset="1" stopColor="#9b7655" stopOpacity="0.4" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="265" cy="215" r="195" fill="#f3e2d1" opacity="0.8" />
+        <circle cx="265" cy="215" r="225" fill="none" stroke="#c9ab8f" strokeWidth="1.5" strokeDasharray="1 11" strokeLinecap="round" />
+        <ellipse cx="270" cy="215" rx="230" ry="160" fill="url(#glow)" />
+        {/* podium: two discs with a brass rim */}
+        <ellipse cx="270" cy="437" rx="215" ry="32" fill="#d9bfa6" />
+        <ellipse cx="270" cy="425" rx="215" ry="32" fill="#fbf0e4" />
+        <ellipse cx="270" cy="411" rx="168" ry="23" fill="#c9a98a" />
+        <ellipse cx="270" cy="402" rx="168" ry="23" fill="#fffaf3" />
+        <ellipse cx="295" cy="399" rx="130" ry="13" fill="#4a3020" opacity="0.16" />
+        {/* the far half of the orbit passes behind the laptop */}
+        <path d="M28 276C66 200 434 220 484 306" fill="none" stroke="#5a3a7a" strokeOpacity="0.3" strokeWidth="2" />
+
+        <g className="animate-float">
+          {/* lid: aluminium edge, thin black bezel, then the screen */}
+          <rect x="68" y="118" width="364" height="240" rx="18" fill="url(#metal)" />
+          <rect x="71" y="121" width="358" height="236" rx="15" fill="#161110" />
+          <rect x="80" y="131" width="340" height="214" rx="4" fill="url(#night)" />
+          <AnimatePresence initial={false}>
+            <motion.g key={view} {...fade}>
+              {shot ? (
+                <>
+                  <rect x="80" y="131" width="340" height="214" fill="#1d1613" />
+                  <image href={shot.src} x="80" y="131" width="340" height="214" preserveAspectRatio="xMidYMin slice" />
+                </>
+              ) : (
+                <>
+                  <rect x="80" y="131" width="340" height="214" rx="4" fill="url(#night)" />
+                  <foreignObject x="192" y="168" width="116" height="90">
+                    <Logo className="h-full w-full brightness-0 invert" />
+                  </foreignObject>
+                  <text x="250" y="300" textAnchor="middle" fill="#f8f5ef" fontSize="30" className="font-signature">
+                    Jaya Arora
+                  </text>
+                </>
+              )}
+            </motion.g>
+          </AnimatePresence>
+          {/* camera notch and a soft reflection */}
+          <path d="M224 130h52v5a5 5 0 0 1-5 5h-42a5 5 0 0 1-5-5Z" fill="#161110" />
+          <circle cx="250" cy="134" r="2" fill="#5d5049" />
+          <path d="M80 131H212L112 345H80Z" fill="#fff" opacity="0.06" />
+          {/* base: the deck's front lip, with the thumb notch */}
+          <path d="M30 357H470V362C470 370 458 375 444 376H56C42 375 30 370 30 362Z" fill="url(#metal)" />
+          <path d="M30 364C34 372 44 375 56 376H444C456 375 466 372 470 364C455 368 440 369 420 369H80C60 369 45 368 30 364Z" fill="#a9978a" />
+          <path d="M212 357H288C286 363 282 365 274 365H226C218 365 214 363 212 357Z" fill="#bfafa1" />
+          <rect x="30" y="356" width="440" height="1.5" fill="#fff" opacity="0.7" />
+        </g>
+
+        {/* and the near half passes in front */}
+        <path d="M484 306C516 408 60 402 28 276" fill="none" stroke="url(#orbit)" strokeWidth="2.5" strokeLinecap="round" />
+
+        {/* the phone, standing in front on the right */}
+        <ellipse cx="432" cy="424" rx="46" ry="8" fill="#4a3020" opacity="0.2" />
+        <g transform="rotate(7 430 340)">
+          <rect x="390" y="262" width="84" height="164" rx="17" fill="url(#metal)" />
+          <rect x="393" y="265" width="78" height="158" rx="14" fill="#1d1613" />
+          <rect x="397" y="269" width="70" height="150" rx="11" fill="#fdf4eb" />
+          <rect x="420" y="274" width="24" height="7" rx="3.5" fill="#1d1613" />
+          <AnimatePresence initial={false}>
+            <motion.g key={view} {...fade}>
+              {shown ? (
+                <image href={`/services/${shown.image}.webp`} x="399" y="300" width="66" height="60" />
+              ) : (
+                <path d="M432 309l5 17 17 5-17 5-5 17-5-17-17-5 17-5z" fill="#5a3a7a" />
+              )}
+            </motion.g>
+          </AnimatePresence>
+          <rect x="407" y="372" width="50" height="6" rx="3" fill="#241a17" />
+          <rect x="414" y="383" width="36" height="5" rx="2.5" fill="#b9a995" />
+          <rect x="408" y="396" width="48" height="13" rx="6.5" fill="#5a3a7a" />
+        </g>
+      </svg>
+
+      {/* the flowers from the Hero's desk */}
+      <Image src="/hero/vase.webp" alt="" width={142} height={282} unoptimized className="absolute bottom-[8%] left-0 h-auto w-[16%]" />
+      {TOOLS.map(([name, place], i) => (
+        <Image key={name} src={`/about/${name}.webp`} alt="" width={110} height={110} unoptimized className={`absolute h-auto animate-float drop-shadow-[0_12px_12px_rgba(74,48,32,0.28)] ${place}`} style={{ animationDelay: `${-i * 1.4}s` }} />
       ))}
-    </ul>
+      {/* what is on the screen right now */}
+      <p className="absolute bottom-[-1%] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-taupe/40 bg-[#fffaf5] px-4 py-1.5 text-xs font-semibold shadow-soft">
+        <span aria-hidden className="size-2 rounded-full bg-plum" />
+        {shot ? `From my work: ${shot.name}` : "Jaya Arora · Full-Stack Developer"}
+      </p>
+      <Sparkle aria-hidden className="absolute right-[4%] top-[18%] size-5 animate-float fill-espresso text-espresso" />
+      <Sparkle aria-hidden className="absolute left-[2%] top-[22%] size-3.5 animate-float fill-espresso text-espresso [animation-delay:-2s]" />
+    </div>
+  );
+}
+
+/* ---------- the section's first screen ---------- */
+
+/** Three short pen strokes, either side of the button. */
+function Flicks({ flip }: { flip?: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 40 40" className={`size-10 text-plum ${flip ? "-scale-x-100" : ""}`}>
+      <path d="M32 12L14 4M30 21H6M32 30L18 38" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Showcase() {
+  const ref = useRef<HTMLDivElement>(null);
+  const visible = useInView(ref, { amount: 0.3 });
+  const reduced = useReducedMotion();
+  // -1 is the monogram, 0 and up are the services
+  const [view, setView] = useState(-1);
+  const [held, setHeld] = useState(false);
+
+  useEffect(() => {
+    if (!visible || held || reduced) return;
+    const timer = setInterval(() => setView((v) => (v + 2 > services.length ? -1 : v + 1)), 2800);
+    return () => clearInterval(timer);
+  }, [visible, held, reduced]);
+
+  const hold = (i: number) => {
+    setView(i);
+    setHeld(true);
+  };
+
+  return (
+    <div ref={ref}>
+      {/* the same heading as Work, so the two sections read as a pair */}
+      <Reveal>
+        <div className="flex items-center gap-5">
+          <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-4 py-1 text-xs font-medium uppercase tracking-wide shadow-soft">
+            <Sparkle aria-hidden className="size-3.5 fill-current" />
+            Services
+          </p>
+          <span aria-hidden className="h-px w-40 bg-taupe/60 sm:w-80" />
+        </div>
+      </Reveal>
+      <h2 className="mt-2 text-[clamp(2rem,min(3.5vw,6.6svh),3.2rem)] font-bold leading-[1.1] tracking-tight text-espresso lg:whitespace-nowrap">
+        <RiseWords text={["Crafting", "digital", "solutions", "for", "a"]} className="sm:mr-[0.25em] sm:inline-block" />
+        <span className="relative inline-block -rotate-2 whitespace-nowrap font-signature text-[1.25em] font-normal leading-[0.9] tracking-normal">
+          <span className="px-[0.12em] text-plum">smarter tomorrow.</span>
+          {/* a brush swoosh, thick to thin, that wipes in from the left */}
+          <motion.svg
+            aria-hidden
+            viewBox="0 0 300 24"
+            preserveAspectRatio="none"
+            className="absolute -bottom-[0.14em] left-0 h-[0.3em] w-full"
+            initial={{ clipPath: "inset(0 100% 0 0)" }}
+            whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
+          >
+            <path d="M4 17C70 6 180 1 297 6C190 6 90 11 6 21C2 21 1 18 4 17Z" className="fill-plum" />
+            <path d="M96 20C150 14 205 13 258 15C206 16 152 18 98 23Z" className="fill-plum" />
+          </motion.svg>
+          {/* three little strokes, like a pen flick */}
+          <svg aria-hidden viewBox="0 0 24 24" className="absolute -right-[0.34em] -top-[0.06em] size-[0.38em] text-plum">
+            <path d="M4 12L6 3M10 15L18 7M13 20L22 18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+        </span>
+      </h2>
+
+      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(2rem,6.5svh,4.5rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
+        <LaptopScene view={view} />
+
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+          {services.map((item, i) => {
+            const Icon = cardIcons[i] ?? CodeXml;
+            const on = i === view;
+            return (
+              <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
+                <a
+                  href="#contact"
+                  onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
+                  onFocus={() => hold(i)}
+                  className={`group relative flex h-full min-h-44 flex-col overflow-hidden rounded-3xl border bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(10rem,calc(50svh-12.5rem),12.5rem)] lg:min-h-0 ${on ? "border-plum/50" : "border-white"}`}
+                >
+                  {/* a soft fold of light across the top corner */}
+                  <span aria-hidden className="absolute -right-8 -top-12 h-32 w-28 rotate-[24deg] rounded-[45%] bg-[#fbefe3]" />
+                  <span aria-hidden className={`relative grid size-12 shrink-0 place-items-center rounded-[46%_54%_42%_58%/55%_48%_52%_45%] transition duration-300 ${on ? "bg-plum text-cream" : "bg-[#f3e2d1] text-espresso"}`}>
+                    <Icon className="size-6" strokeWidth={2} />
+                  </span>
+                  <h3 className="relative mt-auto pt-2 font-bold leading-snug text-espresso">{item.title}</h3>
+                  <div className="relative mt-1 flex items-end gap-2">
+                    <p className="min-h-[2.75em] flex-1 text-[0.8rem] leading-snug text-muted">{item.short}</p>
+                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-espresso transition-colors duration-300 group-hover:bg-espresso group-hover:text-cream">
+                      <ArrowRight className="size-4" />
+                    </span>
+                  </div>
+                </a>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.75rem,5.5svh,4rem)]">
+        <span aria-hidden className="hidden h-px w-52 bg-taupe/60 sm:block" />
+        <Flicks />
+        <a href="#contact" className="group flex h-12 items-center gap-3 rounded-full bg-espresso px-8 text-sm font-medium text-cream shadow-[0_16px_30px_-12px_rgba(74,48,32,0.6)] transition hover:-translate-y-0.5">
+          Start a project
+          <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+        <Flicks flip />
+        <span aria-hidden className="hidden h-px w-52 bg-taupe/60 sm:block" />
+      </div>
+    </div>
   );
 }
 
@@ -104,37 +322,25 @@ export function Services() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="services" className="relative overflow-hidden bg-[#fdf4eb]">
-        {/* a soft glow and dot grids */}
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <span className="absolute -right-40 top-[6%] size-[34rem] rounded-full bg-[radial-gradient(closest-side,#f3e2d1,transparent)]" />
-          {["left-3 top-[18%]", "right-4 top-[45%]", "bottom-24 left-6"].map((place) => (
+        {/* corner sweeps and dot grids; faded at both ends so no edge shows while scrolling */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-screen [mask-image:linear-gradient(transparent,black_14%,black_80%,transparent)]">
+          <svg viewBox="0 0 320 260" className="absolute left-0 top-0 w-52 lg:w-72">
+            <path d="M0 0h260C230 60 150 70 100 130S60 230 0 240Z" fill="#f5e6d7" />
+            <path d="M0 0h150C120 50 60 60 40 100S20 150 0 160Z" fill="#efdccb" />
+          </svg>
+          <svg viewBox="0 0 320 260" className="absolute right-0 top-0 w-52 -scale-x-100 lg:w-72">
+            <path d="M0 0h260C230 60 150 70 100 130S60 230 0 240Z" fill="#f5e6d7" />
+            <path d="M0 265C90 250 130 170 170 120S260 50 320 40" fill="none" stroke="#e3ccb6" strokeWidth="1.5" />
+          </svg>
+          {["left-5 top-[16%]", "right-6 top-[12%]", "bottom-[24%] right-5"].map((place) => (
             <span key={place} className={`absolute hidden size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.3)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] lg:block ${place}`} />
           ))}
         </div>
 
-        <div className="relative mx-auto max-w-site px-5 pb-6 pt-16 sm:px-8 lg:pt-28">
-          <Reveal>
-            <div className="flex items-center gap-5">
-              <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-5 py-2 text-sm font-medium uppercase tracking-wide shadow-soft">
-                <Sparkle aria-hidden className="size-4 fill-current" />
-                Services
-              </p>
-              <span aria-hidden className="h-px flex-1 bg-taupe/50 sm:max-w-80" />
-            </div>
-          </Reveal>
-          <h2 className="mt-5 text-[clamp(2.1rem,4.2vw,3.6rem)] font-bold leading-[1.1] tracking-tight text-espresso lg:whitespace-nowrap">
-            <RiseWords text={["What", "I", "can", "build"]} className="sm:mr-[0.25em] sm:inline-block" />
-            <span className="block sm:inline-block">
-              for{" "}
-              <span className="relative inline-block font-signature text-[1.3em] font-normal leading-[0.9] tracking-normal text-plum">
-                you.
-                <svg aria-hidden viewBox="0 0 200 20" preserveAspectRatio="none" className="absolute -bottom-[0.08em] left-0 h-[0.16em] w-full">
-                  <path d="M3 17C55 8 120 3 197 5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-              </span>
-            </span>
-          </h2>
-          <Cards />
+        <div className="relative mx-auto max-w-[80rem] px-5 pb-6 pt-16 sm:px-8 lg:pt-0">
+          <div className="lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:pt-4">
+          <Showcase />
+          </div>
           <Path />
         </div>
         {/* and back out to sand */}
