@@ -1,18 +1,18 @@
 "use client";
 
-import { AppWindow, ArrowRight, CodeXml, Newspaper, PenTool, Plug, Rocket, Search, ShoppingCart, Smartphone, Sparkle, TrendingUp } from "lucide-react";
+import { ArrowRight, CodeXml, PenTool, Plug, Rocket, Search, Sparkle, TrendingUp } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
 import { Logo } from "./Logo";
+import { ServiceScene } from "./ServiceScenes";
 import { process, services } from "@/data/portfolio";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const two = (n: number) => String(n).padStart(2, "0");
 
 // one per service, in the same order
-const cardIcons = [CodeXml, AppWindow, Smartphone, ShoppingCart, Newspaper, Plug];
 
 /* ---------- the laptop scene ---------- */
 
@@ -227,25 +227,24 @@ function Showcase() {
           <p className="mb-4 text-base text-muted lg:mb-[clamp(0.6rem,1.8svh,1.25rem)]">
             From ideas to innovation — explore our key services designed to help you grow.
           </p>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
             {services.map((item, i) => {
-              const Icon = cardIcons[i] ?? CodeXml;
               return (
                 <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
                   <a
                     href="#contact"
                     onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
                     onFocus={() => hold(i)}
-                    className="group flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(11.5rem,calc(50svh-11.6rem),13.5rem)] lg:min-h-0"
+                    className="group relative flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-3 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(11.25rem,calc(50svh-11.9rem),12.5rem)] lg:min-h-0"
                   >
-                    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[46%_54%_42%_58%/55%_48%_52%_45%] bg-[#f3e2d1] text-espresso">
-                      <Icon className="size-5" />
-                    </span>
-                    <h3 className="mt-2 flex items-center gap-2 font-bold leading-snug text-espresso">
-                      <span className="min-w-0 flex-1">{item.title}</span>
-                      <ArrowRight aria-hidden className="size-4 shrink-0 text-taupe transition duration-300 group-hover:translate-x-1" />
-                    </h3>
-                    <p className="mt-1 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
+                    <div className="flex items-center gap-3">
+                      <span className="block size-16 shrink-0 overflow-hidden rounded-2xl bg-[#f6e9dc]">
+                        <ServiceScene index={i} />
+                      </span>
+                      <h3 className="min-w-0 flex-1 text-[0.95rem] font-bold leading-snug text-espresso">{item.title}</h3>
+                    </div>
+                    <ArrowRight aria-hidden className="absolute right-3 top-3 size-4 text-taupe transition duration-300 group-hover:translate-x-0.5" />
+                    <p className="mt-2 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
                     {/* one row of tags; any that don't fit are hidden */}
                     <ul className="mt-auto flex h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
                       {item.tags.map((tag) => (
@@ -262,7 +261,7 @@ function Showcase() {
         </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.25rem,4.5svh,3.5rem)]">
+      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1rem,2.5svh,3rem)]">
         <span aria-hidden className="hidden h-px w-52 bg-taupe/60 sm:block" />
         <Flicks />
         <a href="#contact" className="group flex h-12 items-center gap-3 rounded-full bg-espresso px-8 text-sm font-medium text-cream shadow-[0_16px_30px_-12px_rgba(74,48,32,0.6)] transition hover:-translate-y-0.5">
@@ -330,7 +329,7 @@ export function Services() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="services" className="relative overflow-hidden bg-[#fdf4eb] lg:scroll-mt-[-3.5rem]">
-        {/* corner sweeps and dot grids; faded at both ends so no edge shows while scrolling */}
+        {/* corner sweeps; faded at both ends so no edge shows while scrolling */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-screen [mask-image:linear-gradient(transparent,black_14%,black_80%,transparent)]">
           <svg viewBox="0 0 320 260" className="absolute left-0 top-0 w-52 lg:w-72">
             <path d="M0 0h260C230 60 150 70 100 130S60 230 0 240Z" fill="#f5e6d7" />
@@ -340,9 +339,6 @@ export function Services() {
             <path d="M0 0h260C230 60 150 70 100 130S60 230 0 240Z" fill="#f5e6d7" />
             <path d="M0 265C90 250 130 170 170 120S260 50 320 40" fill="none" stroke="#e3ccb6" strokeWidth="1.5" />
           </svg>
-          {["left-5 top-[16%]", "right-6 top-[12%]", "bottom-[24%] right-5"].map((place) => (
-            <span key={place} className={`absolute hidden size-24 bg-[radial-gradient(circle,rgb(155_118_85/0.3)_2px,transparent_2.5px)] bg-[length:1.25rem_1.25rem] lg:block ${place}`} />
-          ))}
         </div>
 
         <div className="relative mx-auto max-w-[80rem] px-5 pb-6 pt-16 sm:px-8 lg:pt-14">
