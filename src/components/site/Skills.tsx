@@ -129,7 +129,7 @@ export function Skills() {
   return (
     <MotionConfig reducedMotion="user">
       <section id="skills">
-        <div className="mx-auto max-w-site px-5 py-20 sm:px-8 md:py-28">
+        <div className="mx-auto max-w-site px-5 py-16 sm:px-8 lg:py-20">
           <Reveal>
             <p className="flex items-center gap-3 text-sm uppercase tracking-widest text-tan-deep">
               <span className="h-px w-10 bg-tan" />

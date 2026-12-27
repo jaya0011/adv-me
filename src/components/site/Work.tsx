@@ -63,7 +63,7 @@ export function Work() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="work" className="relative overflow-clip bg-[#fdf4eb] py-12 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:py-4">
+      <section id="work" className="relative overflow-clip bg-[#fdf4eb] py-16 lg:scroll-mt-[-4rem] lg:py-20">
         <Scenery />
         <div
           className="relative mx-auto w-full max-w-[80rem] px-5 sm:px-8"

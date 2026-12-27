@@ -121,7 +121,7 @@ export function Contact() {
   return (
     <MotionConfig reducedMotion="user">
       <footer id="contact" className="overflow-clip bg-ink text-cream">
-        <div className="mx-auto grid max-w-site items-center gap-14 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-[1fr_1.15fr]">
+        <div className="mx-auto grid max-w-site items-center gap-14 px-5 py-16 sm:px-8 lg:py-20 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">
               <RiseWords text={["Got", "an", "idea?"]} />

@@ -286,7 +286,7 @@ function Path() {
   useMotionValueEvent(scrollYProgress, "change", (v) => setReached(Math.floor(v * (process.length - 1) + 0.05)));
 
   return (
-    <div ref={ref} className="mt-24">
+    <div ref={ref} className="mt-16 lg:mt-20">
       <Reveal>
         <h3 className="font-script text-4xl font-bold text-tan-deep">How a project runs</h3>
       </Reveal>
@@ -328,7 +328,7 @@ function Path() {
 export function Services() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="services" className="relative overflow-hidden bg-[#fdf4eb] lg:scroll-mt-[-3.5rem]">
+      <section id="services" className="relative overflow-hidden bg-[#fdf4eb] lg:scroll-mt-[-4rem]">
         {/* corner sweeps; faded at both ends so no edge shows while scrolling */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-screen [mask-image:linear-gradient(transparent,black_14%,black_80%,transparent)]">
           <svg viewBox="0 0 320 260" className="absolute left-0 top-0 w-52 lg:w-72">
@@ -341,14 +341,13 @@ export function Services() {
           </svg>
         </div>
 
-        <div className="relative mx-auto max-w-[80rem] px-5 pb-6 pt-16 sm:px-8 lg:pt-14">
-          <div className="lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center">
+        {/* and back out to sand */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-sand" />
+
+        <div className="relative mx-auto max-w-[80rem] px-5 py-16 sm:px-8 lg:py-20">
           <Showcase />
-          </div>
           <Path />
         </div>
-        {/* and back out to sand */}
-        <div aria-hidden className="h-24 bg-gradient-to-b from-transparent to-sand" />
       </section>
     </MotionConfig>
   );

@@ -84,7 +84,7 @@ export function About() {
           ))}
         </div>
 
-        <div className="relative mx-auto max-w-hero px-5 pb-16 pt-16 sm:px-8 md:pt-20 lg:pb-28 lg:px-12">
+        <div className="relative mx-auto max-w-hero px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
             <div>
               <Reveal>
