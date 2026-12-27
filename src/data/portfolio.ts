@@ -99,12 +99,12 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const services = [
-  { title: "Websites", desc: "Fast, responsive sites built from scratch, from frontend to database.", short: "Fast, responsive sites built from scratch.", image: "websites", icon: "Layers", tags: ["Next.js", "React", "Tailwind CSS"] },
-  { title: "Web apps & SaaS", desc: "Dashboards, portals and tools shaped around how your team works.", short: "Dashboards, portals and SaaS tools.", image: "web-apps", icon: "AppWindow", tags: ["NestJS", "PostgreSQL", "Auth & RBAC"] },
-  { title: "Mobile apps", desc: "Android and iOS apps built with React Native and Expo.", short: "Android and iOS apps with React Native.", image: "mobile", icon: "Smartphone", tags: ["Android", "iOS", "Expo"] },
-  { title: "Ecommerce stores", desc: "Products, cart, checkout, payments and order tracking.", short: "Cart, checkout, payments and tracking.", image: "ecommerce", icon: "ShoppingBag", tags: ["Checkout", "Payments", "Orders"] },
-  { title: "WordPress & PHP", desc: "Sites your team can update, plus custom plugins when you need more.", short: "Easy-to-edit sites and custom plugins.", image: "wordpress", icon: "Newspaper", tags: ["WordPress", "PHP plugins", "Headless"] },
-  { title: "APIs & integrations", desc: "REST APIs, databases and connections to the services you already use.", short: "Connect your services and data with ease.", image: "api", icon: "Cable", tags: ["REST APIs", "Database design", "Third-party"] },
+  { title: "Websites", desc: "Fast, responsive sites built from scratch, from the first screen to the database.", image: "websites", icon: "Layers", tags: ["Next.js", "React", "Tailwind CSS"] },
+  { title: "Web apps & SaaS", desc: "Dashboards, portals and SaaS tools shaped around how your team really works.", image: "web-apps", icon: "AppWindow", tags: ["NestJS", "PostgreSQL", "Auth & RBAC"] },
+  { title: "Mobile apps", desc: "Android and iOS apps from one codebase, built with React Native and Expo.", image: "mobile", icon: "Smartphone", tags: ["Android", "iOS", "Expo"] },
+  { title: "Ecommerce stores", desc: "Online stores with products, cart, checkout, payments and order tracking.", image: "ecommerce", icon: "ShoppingBag", tags: ["Checkout", "Payments", "Orders"] },
+  { title: "WordPress & PHP", desc: "Sites your team can update itself, with custom PHP plugins when needed.", image: "wordpress", icon: "Newspaper", tags: ["WordPress", "PHP plugins", "Headless"] },
+  { title: "APIs & integrations", desc: "REST APIs, databases and links to the services your business already uses.", image: "api", icon: "Cable", tags: ["REST APIs", "Database design", "Third-party"] },
 ];
 
 export type Category = "Web Apps" | "SaaS" | "Ecommerce" | "Websites" | "Mobile" | "AI";

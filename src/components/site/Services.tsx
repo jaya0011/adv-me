@@ -220,33 +220,36 @@ function Showcase() {
         </span>
       </h2>
 
-      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(2rem,6.5svh,4.5rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
+      <div className="mt-8 grid items-center gap-8 lg:mt-[clamp(1.25rem,4.5svh,4rem)] lg:grid-cols-[1fr_1.55fr] lg:gap-10">
         <LaptopScene view={view} />
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
           {services.map((item, i) => {
             const Icon = cardIcons[i] ?? CodeXml;
-            const on = i === view;
             return (
               <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
                 <a
                   href="#contact"
                   onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
                   onFocus={() => hold(i)}
-                  className={`group relative flex h-full min-h-44 flex-col overflow-hidden rounded-3xl border bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(10rem,calc(50svh-12.5rem),12.5rem)] lg:min-h-0 ${on ? "border-plum/50" : "border-white"}`}
+                  className="group flex h-full min-h-48 flex-col rounded-3xl border border-taupe/25 bg-[#fffaf5] p-4 shadow-soft transition duration-300 hover:-translate-y-1 lg:h-[clamp(11.5rem,calc(50svh-11.6rem),13.5rem)] lg:min-h-0"
                 >
-                  {/* a soft fold of light across the top corner */}
-                  <span aria-hidden className="absolute -right-8 -top-12 h-32 w-28 rotate-[24deg] rounded-[45%] bg-[#fbefe3]" />
-                  <span aria-hidden className={`relative grid size-12 shrink-0 place-items-center rounded-[46%_54%_42%_58%/55%_48%_52%_45%] transition duration-300 ${on ? "bg-plum text-cream" : "bg-[#f3e2d1] text-espresso"}`}>
-                    <Icon className="size-6" strokeWidth={2} />
+                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[46%_54%_42%_58%/55%_48%_52%_45%] bg-[#f3e2d1] text-espresso">
+                    <Icon className="size-5" />
                   </span>
-                  <h3 className="relative mt-auto pt-2 font-bold leading-snug text-espresso">{item.title}</h3>
-                  <div className="relative mt-1 flex items-end gap-2">
-                    <p className="min-h-[2.75em] flex-1 text-[0.8rem] leading-snug text-muted">{item.short}</p>
-                    <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-espresso transition-colors duration-300 group-hover:bg-espresso group-hover:text-cream">
-                      <ArrowRight className="size-4" />
-                    </span>
-                  </div>
+                  <h3 className="mt-2 flex items-center gap-2 font-bold leading-snug text-espresso">
+                    <span className="min-w-0 flex-1">{item.title}</span>
+                    <ArrowRight aria-hidden className="size-4 shrink-0 text-taupe transition duration-300 group-hover:translate-x-1" />
+                  </h3>
+                  <p className="mt-1 line-clamp-3 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
+                  {/* one row of tags; any that don't fit are hidden */}
+                  <ul className="mt-auto flex h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
+                    {item.tags.map((tag) => (
+                      <li key={tag} className="rounded-full border border-taupe/40 px-2 text-[0.7rem] font-medium leading-5 text-tan-deep">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
                 </a>
               </motion.li>
             );
@@ -254,7 +257,7 @@ function Showcase() {
         </ul>
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.75rem,5.5svh,4rem)]">
+      <div className="mt-8 flex items-center justify-center gap-5 lg:mt-[clamp(1.25rem,4.5svh,3.5rem)]">
         <span aria-hidden className="hidden h-px w-52 bg-taupe/60 sm:block" />
         <Flicks />
         <a href="#contact" className="group flex h-12 items-center gap-3 rounded-full bg-espresso px-8 text-sm font-medium text-cream shadow-[0_16px_30px_-12px_rgba(74,48,32,0.6)] transition hover:-translate-y-0.5">
@@ -321,7 +324,7 @@ function Path() {
 export function Services() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="services" className="relative overflow-hidden bg-[#fdf4eb]">
+      <section id="services" className="relative overflow-hidden bg-[#fdf4eb] lg:scroll-mt-[-3.5rem]">
         {/* corner sweeps and dot grids; faded at both ends so no edge shows while scrolling */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-screen [mask-image:linear-gradient(transparent,black_14%,black_80%,transparent)]">
           <svg viewBox="0 0 320 260" className="absolute left-0 top-0 w-52 lg:w-72">
@@ -337,7 +340,7 @@ export function Services() {
           ))}
         </div>
 
-        <div className="relative mx-auto max-w-[80rem] px-5 pb-6 pt-16 sm:px-8 lg:pt-0">
+        <div className="relative mx-auto max-w-[80rem] px-5 pb-6 pt-16 sm:px-8 lg:pt-14">
           <div className="lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center lg:pt-4">
           <Showcase />
           </div>
