@@ -1,5 +1,6 @@
 "use client";
 
+import { Sparkle } from "lucide-react";
 import { MotionConfig, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
@@ -130,19 +131,33 @@ export function Skills() {
     <MotionConfig reducedMotion="user">
       <section id="skills">
         <div className="mx-auto max-w-site px-5 py-16 sm:px-8 lg:py-20">
+          {/* the same heading as Work and Services */}
           <Reveal>
-            <p className="flex items-center gap-3 text-sm uppercase tracking-widest text-tan-deep">
-              <span className="h-px w-10 bg-tan" />
-              Skills
-            </p>
+            <div className="flex items-center gap-5">
+              <p className="inline-flex items-center gap-3 rounded-full border border-taupe/50 bg-[#fdf6ee] px-4 py-1 text-xs font-medium uppercase tracking-wide shadow-soft">
+                <Sparkle aria-hidden className="size-3.5 fill-current" />
+                Skills
+              </p>
+              <span aria-hidden className="h-px w-40 bg-taupe/60 sm:w-80" />
+            </div>
           </Reveal>
-          <h2 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl lg:whitespace-nowrap lg:text-[min(3rem,4vw)]">
-            <RiseWords text={["The", "technology", "behind"]} className="lg:mr-3 lg:inline-block" />
-            <span className="relative mt-1 inline-block font-script text-5xl font-bold tracking-normal text-tan-deep md:text-6xl lg:text-[1.25em]">
-              <RiseWords text={["the", <span key="w" className="pr-2">work</span>]} delay={0.2} />
-              <svg viewBox="0 0 300 20" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-4 w-full text-tan" aria-hidden>
-                <motion.path d="M4 14 C 70 4, 160 4, 296 9 M40 18 C 120 11, 190 11, 262 15" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.8 }} />
-              </svg>
+          <h2 className="mt-2 text-[clamp(2rem,min(3.5vw,6.6svh),3.2rem)] font-bold leading-[1.1] tracking-tight text-espresso lg:whitespace-nowrap">
+            <RiseWords text={["The", "technology", "behind"]} className="sm:mr-[0.25em] sm:inline-block" />
+            <span className="relative inline-block -rotate-2 whitespace-nowrap font-signature text-[1.25em] font-normal leading-[0.9] tracking-normal">
+              <span className="px-[0.12em] text-plum">the work.</span>
+              <motion.svg
+                aria-hidden
+                viewBox="0 0 300 24"
+                preserveAspectRatio="none"
+                className="absolute -bottom-[0.14em] left-0 h-[0.3em] w-full"
+                initial={{ clipPath: "inset(0 100% 0 0)" }}
+                whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.9, delay: 0.5, ease: "easeInOut" }}
+              >
+                <path d="M4 17C70 6 180 1 297 6C190 6 90 11 6 21C2 21 1 18 4 17Z" className="fill-plum" />
+                <path d="M96 20C150 14 205 13 258 15C206 16 152 18 98 23Z" className="fill-plum" />
+              </motion.svg>
             </span>
           </h2>
           <Keyboard />
