@@ -108,7 +108,7 @@ export function Work() {
 
           <div ref={stage} className="mt-5 grid items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
             {/* the story */}
-            <div className="order-2 flex min-h-[23rem] flex-col lg:order-1 lg:min-h-0">
+            <div className="order-2 flex min-h-[23rem] flex-col max-sm:min-h-[21rem] lg:order-1 lg:min-h-0">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div key={p.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3, ease }} className="lg:min-h-[19rem]">
                   <p className="flex items-center gap-3">
@@ -120,8 +120,9 @@ export function Work() {
                   <h3 className="mt-3 text-3xl font-bold tracking-tight text-espresso lg:text-4xl">{p.name}</h3>
                   <p className="mt-2 leading-relaxed text-muted lg:text-lg">{p.tagline}</p>
                   <ul className="mt-3 space-y-1.5 text-sm lg:text-base">
+                    {/* phones get a shorter story: two features, three tools */}
                     {p.features.slice(0, 3).map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
+                      <li key={f} className="flex items-start gap-2.5 max-sm:[&:nth-child(n+3)]:hidden">
                         <span aria-hidden className="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-tan-deep text-cream">
                           <Check className="size-2.5" strokeWidth={3} />
                         </span>
@@ -131,7 +132,7 @@ export function Work() {
                   </ul>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
                     {(p.tech.length > 0 ? p.tech : p.categories).slice(0, 4).map((tech) => (
-                      <li key={tech} className="rounded-full border border-tan/50 bg-[#fffaf5] px-3 py-0.5 text-xs font-semibold text-tan-deep">
+                      <li key={tech} className="max-sm:[&:nth-child(n+4)]:hidden rounded-full border border-tan/50 bg-[#fffaf5] px-3 py-0.5 text-xs font-semibold text-tan-deep">
                         {tech}
                       </li>
                     ))}

@@ -110,7 +110,8 @@ export function About() {
               </h2>
               <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-muted">
                 {profile.summary.map((p, i) => (
-                  <Reveal key={p} delay={0.1 + i * 0.1}>
+                  // phones drop the last paragraph, which mostly repeats the heading
+                  <Reveal key={p} delay={0.1 + i * 0.1} className={i > 2 ? "max-sm:hidden" : undefined}>
                     <p>{p}</p>
                   </Reveal>
                 ))}
