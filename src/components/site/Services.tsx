@@ -228,7 +228,7 @@ function Showcase() {
           <p className="mb-4 text-sm text-muted sm:text-base lg:mb-6">
             From ideas to innovation — explore our key services designed to help you grow.
           </p>
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-5 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-5 lg:grid-cols-3" onPointerLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
             {services.map((item, i) => {
               return (
                 <motion.li key={item.title} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: (i % 3) * 0.1, ease }}>
@@ -236,18 +236,18 @@ function Showcase() {
                     href="#contact"
                     onPointerEnter={(e) => e.pointerType === "mouse" && hold(i)}
                     onFocus={() => hold(i)}
-                    className="group relative flex h-full flex-col rounded-2xl sm:min-h-48 sm:rounded-3xl border border-taupe/25 bg-[#fffaf5] p-3 shadow-soft transition duration-300 hover:-translate-y-1 sm:p-4 lg:min-h-0"
+                    className="group relative flex h-full flex-col max-sm:aspect-square rounded-2xl sm:min-h-48 sm:rounded-3xl border border-taupe/25 bg-[#fffaf5] p-3 shadow-soft transition duration-300 hover:-translate-y-1 sm:p-4 lg:min-h-0"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="block size-10 shrink-0 overflow-hidden rounded-xl sm:size-12 sm:rounded-2xl bg-[#f6e9dc]">
+                    <div className="flex items-center gap-3 max-sm:flex-col max-sm:items-start max-sm:gap-1.5">
+                      <span className="block size-10 max-sm:size-9 shrink-0 overflow-hidden rounded-xl sm:size-12 sm:rounded-2xl bg-[#f6e9dc]">
                         <ServiceScene index={i} />
                       </span>
-                      <h3 className="min-w-0 flex-1 text-[0.95rem] font-bold leading-snug text-espresso">{item.title}</h3>
+                      <h3 className="min-w-0 flex-1 text-[0.95rem] font-bold leading-snug text-espresso max-sm:flex-none max-sm:text-sm max-sm:leading-tight">{item.title}</h3>
                     </div>
                     <ArrowRight aria-hidden className="absolute right-3 top-3 size-4 text-taupe transition duration-300 group-hover:translate-x-0.5" />
-                    <p className="mb-2 mt-1.5 line-clamp-3 sm:mb-2.5 sm:mt-2 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
-                    {/* one row of tags; any that don't fit are hidden */}
-                    <ul className="mt-auto flex h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
+                    <p className="mb-2 mt-1.5 line-clamp-3 max-sm:mb-0 max-sm:mt-1 max-sm:text-[0.72rem] sm:mb-2.5 sm:mt-2 text-[0.8rem] leading-snug text-muted">{item.desc}</p>
+                    {/* one row of tags; any that don't fit are hidden. Phones have no room for them in the square card */}
+                    <ul className="mt-auto flex max-sm:hidden h-[1.35rem] shrink-0 flex-wrap gap-1 overflow-hidden">
                       {item.tags.map((tag) => (
                         <li key={tag} className="rounded-full border border-taupe/40 px-2 text-[0.7rem] font-medium leading-5 text-tan-deep">
                           {tag}
