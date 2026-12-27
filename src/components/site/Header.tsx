@@ -1,6 +1,6 @@
 "use client";
 
-import { BriefcaseBusiness, CodeXml, House, LayoutGrid, Mail, UserRound } from "lucide-react";
+import { BriefcaseBusiness, CodeXml, LayoutGrid, Mail, UserRound } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -9,7 +9,6 @@ import { Logo } from "./Logo";
 
 // the desktop menu, and the bar at the bottom of phone screens
 const TABS = [
-  { href: "#top", label: "Home", Icon: House },
   { href: "#about", label: "About", Icon: UserRound },
   { href: "#work", label: "Work", Icon: BriefcaseBusiness },
   { href: "#services", label: "Services", Icon: LayoutGrid },
