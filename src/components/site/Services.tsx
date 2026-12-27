@@ -5,6 +5,7 @@ import { AnimatePresence, MotionConfig, motion, useInView, useMotionValueEvent, 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
+import { Flourish } from "./Decor";
 import { Logo } from "./Logo";
 import { ServiceScene } from "./ServiceScenes";
 import { process, services } from "@/data/portfolio";
@@ -384,8 +385,8 @@ export function Services() {
           </svg>
         </div>
 
-        {/* and back out to sand */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-sand" />
+        {/* behind the process timeline */}
+        <Flourish flip className="inset-x-0 bottom-0 h-[34rem]" />
 
         <div className="relative mx-auto max-w-[80rem] px-5 py-16 sm:px-8 lg:py-20">
           <Showcase />

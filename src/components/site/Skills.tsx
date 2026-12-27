@@ -4,6 +4,7 @@ import { Sparkle } from "lucide-react";
 import { MotionConfig, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Reveal, RiseWords } from "../ui/Reveal";
+import { Flourish } from "./Decor";
 import { skillGroups } from "@/data/portfolio";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -126,11 +127,41 @@ function Keyboard() {
   );
 }
 
+// [symbol, position, tilt, key face, symbol colour, float delay]
+const CAPS = [
+  ["</>", "left-0 top-12 size-20", "-rotate-12", "bg-[#4a3326] shadow-[0_8px_0_0_#241a17]", "text-[#f3dcc0]", "0s"],
+  ["{ }", "left-24 top-2 size-16", "rotate-6", "bg-[#f3e2d1] shadow-[0_6px_0_0_#d9bfa6]", "text-tan-deep", "-1.4s"],
+  ["\u21b5", "right-4 top-16 size-[4.5rem]", "rotate-12", "bg-tan shadow-[0_7px_0_0_#755539]", "text-cream", "-2.8s"],
+  [";", "left-28 top-28 size-12", "-rotate-6", "bg-white shadow-[0_5px_0_0_#d9bfa6]", "text-espresso", "-4s"],
+] as const;
+
+/** Loose keys that have jumped off the keyboard, floating beside the heading. */
+function LooseKeys() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute right-8 top-8 hidden h-44 w-72 xl:block">
+      {/* the path they took up from the board */}
+      <svg viewBox="0 0 288 176" className="absolute inset-0 h-full w-full overflow-visible" fill="none" stroke="#c9ab8f" strokeWidth="1.5" strokeLinecap="round">
+        <path d="M8 170C30 120 90 190 150 140S210 30 284 40" strokeDasharray="2 9" />
+        <path d="M205 22l4-14M218 28l12-9M222 42h14" />
+      </svg>
+      {CAPS.map(([symbol, place, tilt, face, ink, wait]) => (
+        <span key={symbol} className={`absolute animate-float ${place}`} style={{ animationDelay: wait }}>
+          <span className={`grid size-full place-items-center rounded-2xl border border-tan/30 font-mono text-xl font-bold ${tilt} ${face} ${ink}`}>{symbol}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function Skills() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="skills">
-        <div className="mx-auto max-w-site px-5 py-16 sm:px-8 lg:py-20">
+      <section id="skills" className="relative overflow-hidden bg-[#fdf4eb]">
+        <Flourish bars={false} />
+        {/* and back out to sand */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-sand" />
+        <div className="relative mx-auto max-w-site px-5 py-16 sm:px-8 lg:py-20">
+          <LooseKeys />
           {/* the same heading as Work and Services */}
           <Reveal>
             <div className="flex items-center gap-5">

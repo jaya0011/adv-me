@@ -34,3 +34,25 @@ export function Backdrop() {
     </div>
   );
 }
+
+/**
+ * Flat bars and dots for a lower section, kept well inside it so nothing is cut off where two
+ * sections meet. `flip` mirrors it.
+ */
+export function Flourish({ flip, bars = true, className = "inset-0" }: { flip?: boolean; bars?: boolean; className?: string }) {
+  return (
+    <div aria-hidden className={`pointer-events-none absolute overflow-hidden ${className} ${flip ? "-scale-x-100" : ""}`}>
+      {/* flat bars stepping in from the side */}
+      {bars && (
+        <div className="absolute right-0 top-[20%] hidden flex-col items-end gap-3 sm:flex">
+          <span className="h-5 w-16 rounded-l-full bg-[#f3e2d1] lg:w-24" />
+          <span className="h-5 w-24 rounded-l-full bg-[#ecd8c3] lg:w-36" />
+          <span className="h-5 w-10 rounded-l-full bg-[#f3e2d1] lg:w-16" />
+          <span className="mr-6 h-px w-20 bg-[#d9bfa6] lg:w-28" />
+        </div>
+      )}
+      <Dots className="left-3 top-[22%] hidden lg:block" />
+      <Dots className="bottom-[14%] right-4 opacity-60 lg:opacity-100" />
+    </div>
+  );
+}
